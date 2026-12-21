@@ -1,0 +1,42 @@
+version: "3.9"
+services:
+  frontend:
+    image: ${PORTFOLIO_IMAGE:?Defina PORTFOLIO_IMAGE}
+    networks: [edge, tunnel]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      replicas: 2
+      placement:
+        constraints: ["node.hostname == ${DEPLOY_NODE_HOSTNAME:?Defina DEPLOY_NODE_HOSTNAME}"]
+      resources:
+        reservations: {cpus: "0.05", memory: 32M}
+        limits: {cpus: "0.25", memory: 128M}
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+        monitor: 45s
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 5
+      labels:
+        - com.cristianoborges.service=portfolio
+        - com.cristianoborges.environment=production
+
+networks:
+  edge:
+    external: true
+    name: prod_edge
+  tunnel:
+    external: true
+    name: edge_public
