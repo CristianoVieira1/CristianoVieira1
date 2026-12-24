@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Magnetic from '@/components/core/Magnetic';
 import { STATS, MILESTONES } from '@/data/profile';
+import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 
@@ -29,6 +30,7 @@ const CinematicStage = () => {
   const progress = useRef(0);
   const lastIdx = useRef(0);
   const [active, setActive] = useState(0);
+  const { entered } = useUIMode();
   const t = useT();
   const acts = copy.hero.acts.map(label => t(label));
 
@@ -61,7 +63,7 @@ const CinematicStage = () => {
     <section className="stage" ref={stageRef}>
       <div className="stage__pin">
         <Suspense fallback={null}>
-          <CinematicScene progress={progress} />
+          {entered && <CinematicScene progress={progress} />}
         </Suspense>
 
         <div className="stage__vignette" aria-hidden="true" />

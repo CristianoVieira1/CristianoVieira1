@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconArrowUpRight, IconMenu2, IconX, IconDeviceGamepad2 } from '@tabler/icons-react';
 import Magnetic from '@/components/core/Magnetic';
 import { useGame } from '@/components/game/gameContext';
+import { useAssistant } from '@/components/assistant/assistantContext';
 import { useUIMode } from '@/components/core/uiModeContext';
 import { useLang, useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
@@ -10,6 +11,7 @@ import { PERSON } from '@/data/profile';
 
 const LINK_DEFS = [
   { to: '/', key: 'home' },
+  { to: '/servicos', key: 'services' },
   { to: '/projects', key: 'work' },
   { to: '/about', key: 'about' },
   { to: '/contact', key: 'contact' },
@@ -22,7 +24,9 @@ const Navbar = () => {
   const { active: playing, toggle: togglePlay } = useGame();
   const { recruiter, toggleRecruiter } = useUIMode();
   const { lang, toggle: toggleLang } = useLang();
+  const { openAssistant } = useAssistant();
   const t = useT();
+  const selling = location.pathname === '/servicos';
   const links = LINK_DEFS.map(link => ({ ...link, label: t(copy.nav[link.key]) }));
 
   useEffect(() => {
@@ -80,10 +84,17 @@ const Navbar = () => {
               {lang === 'pt' ? 'EN' : 'PT'}
             </button>
             <Magnetic strength={0.4}>
-              <a href={PERSON.cvPath} download={PERSON.cvFile} className="btn btn--primary">
-                <span>{t(copy.nav.resume)}</span>
-                <IconArrowUpRight size={17} />
-              </a>
+              {selling ? (
+                <button type="button" className="btn btn--primary" onClick={() => openAssistant()}>
+                  <span>{t(copy.nav.quote)}</span>
+                  <IconArrowUpRight size={17} />
+                </button>
+              ) : (
+                <a href={PERSON.cvPath} download={PERSON.cvFile} className="btn btn--primary">
+                  <span>{t(copy.nav.resume)}</span>
+                  <IconArrowUpRight size={17} />
+                </a>
+              )}
             </Magnetic>
           </div>
 

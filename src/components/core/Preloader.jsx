@@ -1,291 +1,233 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useUIMode } from '@/components/core/uiModeContext';
 import { useLang } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
+import '@/styles/entrance.css';
 
-const STEP_MS = [260, 340, 380, 300, 260];
+const STEP_MS = 190;
+const EASE = [0.16, 1, 0.3, 1];
+
+/** Quem chega por estes endereços já sabe o que quer: entra direto. */
+const DIRECT_PATHS = ['/servicos', '/services'];
+
+const CHOICES = [
+  { id: 'hire', name: 'hire', desc: 'hireDesc' },
+  { id: 'explorer', name: 'explorer', desc: 'explorerDesc' },
+  { id: 'recruiter', name: 'recruiter', desc: 'recruiterDesc' },
+];
+
+const warmScene = () => import('@/components/three/CinematicScene');
+
+const Scene = ({ id }) => {
+  if (id === 'hire') {
+    return (
+      <span className="ent-scene ent-scene--hire" aria-hidden="true">
+        <span className="ent-site">
+          <i className="ent-site__bar" />
+          <i className="ent-site__title" />
+          <i className="ent-site__text" />
+          <i className="ent-site__btn" />
+          <i className="ent-site__img" />
+          <i className="ent-site__card" />
+          <i className="ent-site__card" />
+          <i className="ent-site__card" />
+        </span>
+      </span>
+    );
+  }
+  if (id === 'explorer') {
+    return (
+      <span className="ent-scene ent-scene--explorer" aria-hidden="true">
+        <span className="ent-orbit">
+          <i />
+          <i />
+          <i />
+          <b />
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span className="ent-scene ent-scene--recruiter" aria-hidden="true">
+      <span className="ent-cv">
+        <b />
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+    </span>
+  );
+};
 
 /**
- * Terminal boot intro: a small shell window runs through a fake boot log,
- * then asks — right in the terminal — whether the visitor wants the full
- * cinematic experience or the fast recruiter view (clickable options).
- * Asked on every load so the choice is always one click away.
- * Calls onDone when finished.
+ * Entrada do site: um boot curto no terminal, que se abre em três caminhos
+ * (contratar, explorar, recrutar). As teclas 1, 2 e 3 também escolhem.
+ * Chama onDone quando termina.
  */
 const Preloader = ({ onDone }) => {
-  const [step, setStep] = useState(0);
-  const [asking, setAsking] = useState(false);
-  const [chosen, setChosen] = useState(null);
-  const [done, setDone] = useState(false);
-  const { setRecruiter } = useUIMode();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { setRecruiter, enter } = useUIMode();
   const { lang } = useLang();
-  const steps = copy.preloader.steps.map((line, i) => ({ text: line[lang], ms: STEP_MS[i] }));
-  const stepsRef = useRef(steps);
-  stepsRef.current = steps;
+  const reduced = useReducedMotion();
+  const boot = copy.preloader;
+  const total = boot.steps.length;
 
-  useEffect(() => {
-    let cancelled = false;
-    let timer;
+  const [direct] = useState(() => DIRECT_PATHS.includes(pathname.replace(/\/$/, '')));
+  const [step, setStep] = useState(reduced ? total : 0);
+  const [asking, setAsking] = useState(Boolean(reduced));
+  const [chosen, setChosen] = useState(null);
+  const [done, setDone] = useState(direct);
+  const rootRef = useRef(null);
 
-    const advance = i => {
-      if (cancelled) return;
-      if (i > stepsRef.current.length) {
-        timer = setTimeout(() => !cancelled && setAsking(true), 350);
-        return;
-      }
-      setStep(i);
-      const wait = i < stepsRef.current.length ? stepsRef.current[i].ms + Math.random() * 120 : 420;
-      timer = setTimeout(() => advance(i + 1), wait);
-    };
-
-    timer = setTimeout(() => advance(1), 420);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, []);
-
-  const choose = recruiter => {
-    if (chosen !== null) return;
-    setChosen(recruiter ? 'recruiter' : 'explorer');
-    setRecruiter(recruiter);
-    setTimeout(() => setDone(true), 700);
+  const finish = () => {
+    enter();
+    onDone();
   };
 
-  // The options are labelled [1] and [2], so make the keys work too.
   useEffect(() => {
-    if (!asking || chosen !== null) return undefined;
+    if (direct) finish();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [direct]);
+
+  useEffect(() => {
+    if (direct || asking) return undefined;
+    const timer = setTimeout(
+      () => (step < total ? setStep(step + 1) : setAsking(true)),
+      step === 0 ? 300 : STEP_MS
+    );
+    return () => clearTimeout(timer);
+  }, [step, asking, direct, total]);
+
+  const choose = useCallback(
+    id => {
+      if (chosen) return;
+      setChosen(id);
+      setRecruiter(id === 'recruiter');
+      // Em "hire" a home ainda está saindo da tela: só libera o 3D no fim.
+      if (id === 'hire') navigate('/servicos');
+      else enter();
+      setTimeout(() => setDone(true), 650);
+    },
+    [chosen, enter, navigate, setRecruiter]
+  );
+
+  useEffect(() => {
+    if (direct || chosen) return undefined;
     const onKey = e => {
-      if (e.key === '1') choose(false);
-      if (e.key === '2') choose(true);
+      const choice = CHOICES[Number(e.key) - 1];
+      if (choice) choose(choice.id);
+      else if (!asking && ['Enter', ' ', 'Escape'].includes(e.key)) setAsking(true);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [asking, chosen]);
+  }, [asking, chosen, choose, direct]);
 
-  const booted = step > steps.length - 1 && step !== 0;
-  const pct = Math.min(100, Math.round((step / steps.length) * 100));
-  const boot = copy.preloader;
+  const glow = e => {
+    rootRef.current?.style.setProperty('--gx', `${e.clientX}px`);
+    rootRef.current?.style.setProperty('--gy', `${e.clientY}px`);
+  };
 
   return (
-    <AnimatePresence onExitComplete={onDone}>
+    <AnimatePresence onExitComplete={finish}>
       {!done && (
-        <motion.div className="preloader" initial={{ opacity: 1 }} exit={{ opacity: 1 }}>
+        <motion.div
+          ref={rootRef}
+          className={`ent ${asking ? 'is-asking' : ''}`}
+          exit={{ opacity: 1 }}
+          onPointerMove={glow}
+          data-lenis-prevent
+        >
           <motion.div
-            className="preloader__panel"
+            className="ent__panel"
             exit={{ scaleY: 0 }}
-            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-            style={{ transformOrigin: 'top' }}
+            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           />
           <motion.div
-            className="preloader__term"
-            exit={{ opacity: 0, y: -18, transition: { duration: 0.7, ease: [0.25, 1, 0.5, 1] } }}
+            className="ent__term"
+            exit={{ opacity: 0, y: -24, transition: { duration: 0.4, ease: EASE } }}
           >
-            <div className="preloader__bar">
-              <span className="preloader__dot preloader__dot--r" />
-              <span className="preloader__dot preloader__dot--y" />
-              <span className="preloader__dot preloader__dot--g" />
-              <span className="preloader__title">{boot.title[lang]}</span>
-              <span className="preloader__pct">{pct}%</span>
-            </div>
-            <div className="preloader__body">
-              <p className="preloader__line">
-                <span className="preloader__prompt">$</span> {boot.boot[lang]}
-              </p>
-              {steps.slice(0, step).map((s, i) => (
-                <motion.p
-                  key={s.text}
-                  className="preloader__line"
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-                >
-                  <span className="preloader__mark">◆</span> {s.text}
-                  <span className="preloader__ok">{i < step - 1 || booted ? ' ok' : ' …'}</span>
-                </motion.p>
-              ))}
-              {booted && !asking && (
-                <motion.p
-                  className="preloader__line preloader__ready"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-                >
-                  ✔ {boot.ready[lang]}
-                </motion.p>
+            <div className="ent__bar">
+              <i />
+              <i />
+              <i />
+              <span>{boot.title[lang]}</span>
+              {asking ? (
+                <span className="ent__pct">{chosen ? boot.launching[lang] : '100%'}</span>
+              ) : (
+                <button type="button" className="ent__pct" onClick={() => setAsking(true)}>
+                  {boot.skip[lang]}
+                </button>
               )}
+            </div>
+
+            <div className="ent__body">
+              <AnimatePresence initial={false}>
+                {!asking && (
+                  <motion.div
+                    key="log"
+                    className="ent__log"
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <p>
+                      <b>$</b> {boot.boot[lang]}
+                    </p>
+                    {boot.steps.slice(0, step).map((line, i) => (
+                      <motion.p
+                        key={line.pt}
+                        initial={{ opacity: 0, x: -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.35, ease: EASE }}
+                      >
+                        <b>◆</b> {line[lang]} {i < step - 1 || step === total ? <b>ok</b> : '…'}
+                      </motion.p>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {asking && (
                 <motion.div
-                  initial={{ opacity: 0, y: 28 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5, delay: reduced ? 0 : 0.25 }}
                 >
-                  <p className="preloader__line preloader__ready">
-                    ✔ {boot.ask[lang]}
-                  </p>
-                  <div className="preloader__choices">
-                    <button
-                      className={`preloader__choice ${chosen === 'explorer' ? 'is-picked' : ''}`}
-                      onClick={() => choose(false)}
-                      disabled={chosen !== null}
-                    >
-                      <span className="preloader__key">[1]</span>
-                      <span className="preloader__choice-name">{boot.explorer[lang]}</span>
-                      <span className="preloader__choice-desc">{boot.explorerDesc[lang]}</span>
-                    </button>
-                    <button
-                      className={`preloader__choice preloader__choice--amber ${
-                        chosen === 'recruiter' ? 'is-picked' : ''
-                      }`}
-                      onClick={() => choose(true)}
-                      disabled={chosen !== null}
-                    >
-                      <span className="preloader__key">[2]</span>
-                      <span className="preloader__choice-name">{boot.recruiter[lang]}</span>
-                      <span className="preloader__choice-desc">{boot.recruiterDesc[lang]}</span>
-                    </button>
+                  <h2 className="ent__ask display">{boot.ask[lang]}</h2>
+                  <div className={`ent__choices ${chosen ? 'has-pick' : ''}`}>
+                    {CHOICES.map((choice, i) => (
+                      <motion.button
+                        key={choice.id}
+                        type="button"
+                        className={`ent-card ent-card--${choice.id} ${
+                          chosen === choice.id ? 'is-picked' : ''
+                        }`}
+                        onPointerEnter={choice.id === 'explorer' ? warmScene : undefined}
+                        onClick={() => choose(choice.id)}
+                        disabled={Boolean(chosen)}
+                        initial={reduced ? false : { opacity: 0, y: 44 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.75, ease: EASE, delay: 0.3 + i * 0.09 }}
+                      >
+                        <Scene id={choice.id} />
+                        <span className="ent-card__copy">
+                          <span className="ent-card__name">
+                            {boot[choice.name][lang]}
+                            <kbd>{i + 1}</kbd>
+                          </span>
+                          <span className="ent-card__desc">{boot[choice.desc][lang]}</span>
+                        </span>
+                      </motion.button>
+                    ))}
                   </div>
-                  <p className="preloader__line preloader__hint">{boot.again[lang]}</p>
-                  {chosen && (
-                    <p className="preloader__line preloader__ok">
-                      ✔ {boot.launching[lang]}
-                    </p>
-                  )}
+                  <p className="ent__hint">{boot.again[lang]}</p>
                 </motion.div>
-              )}
-
-              {!asking && (
-                <p className="preloader__line">
-                  <span className="preloader__prompt">$</span>
-                  <span className="preloader__caret" />
-                </p>
               )}
             </div>
           </motion.div>
-
-          <style>{`
-            .preloader {
-              position: fixed;
-              inset: 0;
-              z-index: 100000;
-              display: grid;
-              place-items: center;
-              overflow: hidden;
-            }
-            .preloader__panel {
-              position: absolute;
-              inset: 0;
-              background: var(--bg);
-            }
-            .preloader__term {
-              position: relative;
-              z-index: 1;
-              width: min(92vw, 560px);
-              border-radius: 14px;
-              border: 1px solid var(--line-strong);
-              background: rgba(10, 12, 20, 0.85);
-              box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.9), 0 0 60px rgba(255, 138, 61, 0.06);
-              overflow: hidden;
-              font-family: var(--font-mono);
-            }
-            .preloader__bar {
-              display: flex;
-              align-items: center;
-              gap: 0.45rem;
-              padding: 0.65rem 0.9rem;
-              border-bottom: 1px solid var(--line);
-              background: rgba(255, 255, 255, 0.02);
-            }
-            .preloader__dot { width: 11px; height: 11px; border-radius: 50%; }
-            .preloader__dot--r { background: #ff5f57; }
-            .preloader__dot--y { background: #febc2e; }
-            .preloader__dot--g { background: #28c840; }
-            .preloader__title {
-              margin-left: 0.6rem;
-              font-size: 0.72rem;
-              color: var(--ink-mute);
-              letter-spacing: 0.04em;
-            }
-            .preloader__pct {
-              margin-left: auto;
-              font-size: 0.72rem;
-              color: var(--cyan);
-            }
-            .preloader__body {
-              padding: 1.1rem 1.2rem 1.3rem;
-              min-height: 218px;
-              font-size: 0.84rem;
-              line-height: 1.9;
-            }
-            .preloader__line { color: var(--ink-dim); margin: 0; }
-            .preloader__prompt { color: var(--amber); margin-right: 0.55rem; }
-            .preloader__mark { color: var(--cyan); margin-right: 0.35rem; }
-            .preloader__ok { color: var(--amber); }
-            .preloader__ready { color: var(--ink); }
-            .preloader__hint { color: var(--ink-mute); font-size: 0.72rem; }
-            .preloader__choices {
-              display: flex;
-              flex-direction: column;
-              gap: 0.55rem;
-              margin: 0.7rem 0;
-            }
-            .preloader__choice {
-              display: flex;
-              align-items: baseline;
-              gap: 0.6rem;
-              width: 100%;
-              text-align: left;
-              padding: 0.65rem 0.9rem;
-              border-radius: 10px;
-              border: 1px solid var(--line-strong);
-              background: rgba(255, 255, 255, 0.02);
-              color: var(--ink);
-              font-family: inherit;
-              font-size: 0.84rem;
-              transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
-            }
-            .preloader__choice:hover:not(:disabled) {
-              border-color: var(--cyan);
-              background: rgba(255, 138, 61, 0.06);
-              transform: translateX(4px);
-            }
-            .preloader__choice--amber:hover:not(:disabled) {
-              border-color: var(--amber);
-              background: rgba(255, 178, 107, 0.06);
-            }
-            .preloader__choice.is-picked {
-              border-color: var(--cyan);
-              background: rgba(255, 138, 61, 0.1);
-            }
-            .preloader__choice--amber.is-picked {
-              border-color: var(--amber);
-              background: rgba(255, 178, 107, 0.1);
-            }
-            .preloader__key { color: var(--amber); flex-shrink: 0; }
-            .preloader__choice-name { font-weight: 700; letter-spacing: 0.02em; }
-            .preloader__choice-desc { color: var(--ink-mute); font-size: 0.76rem; }
-            .preloader__caret {
-              display: inline-block;
-              width: 0.55em;
-              height: 1.05em;
-              margin-left: 0.15em;
-              vertical-align: text-bottom;
-              background: var(--cyan);
-              animation: caret-blink 0.9s steps(1) infinite;
-            }
-            @keyframes caret-blink {
-              50% { opacity: 0; }
-            }
-            @media (max-width: 480px) {
-              .preloader__choice { flex-wrap: wrap; }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .preloader__caret { animation: none; }
-            }
-          `}</style>
         </motion.div>
       )}
     </AnimatePresence>

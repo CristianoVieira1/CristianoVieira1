@@ -3,6 +3,8 @@ const L = (pt, en) => ({ pt, en });
 export const copy = {
   nav: {
     home: L('Início', 'Home'),
+    services: L('Serviços', 'Services'),
+    quote: L('Pedir orçamento', 'Get a quote'),
     work: L('Projetos', 'Work'),
     about: L('Sobre', 'About'),
     contact: L('Contato', 'Contact'),
@@ -26,13 +28,19 @@ export const copy = {
       L('abastecendo o foguete', 'fueling the rocket'),
     ],
     ready: L('pronto — bem-vindo', 'ready — welcome'),
-    ask: L('boot completo — como você quer ver o site?', 'boot complete — how do you want to experience this site?'),
-    explorer: L('Explorar', 'Explorer'),
-    explorerDesc: L('cinema completo — 3D, shaders, jogo', 'full cinematic — 3D, shaders, games'),
-    recruiter: L('Recrutador', 'Recruiter'),
-    recruiterDesc: L('direto ao ponto — sem animações', 'fast & focused — no animations'),
-    again: L('a pergunta volta na próxima visita', "you'll be asked again on your next visit"),
-    launching: L('modo escolhido — abrindo…', 'mode selected — launching…'),
+    ask: L('O que te trouxe aqui?', 'What brings you here?'),
+    skip: L('pular', 'skip'),
+    hire: L('Quero um projeto', 'I need a project'),
+    hireDesc: L(
+      'Site, aplicação ou app para o seu negócio. Você conta o que precisa em poucas perguntas.',
+      'A website, web app or mobile app for your business. Tell me what you need in a few questions.'
+    ),
+    explorer: L('Quero explorar', 'Let me explore'),
+    explorerDesc: L('O site completo, com 3D, shaders e um jogo.', 'The full site, with 3D, shaders and a game.'),
+    recruiter: L('Estou recrutando', 'I am recruiting'),
+    recruiterDesc: L('Currículo e projetos, sem animações.', 'Résumé and projects, no animations.'),
+    again: L('A pergunta volta na próxima visita.', "You'll be asked again on your next visit."),
+    launching: L('abrindo…', 'launching…'),
   },
   hero: {
     acts: [
@@ -97,6 +105,45 @@ export const copy = {
     githubTitle: L('Ao vivo no GitHub', 'Live from GitHub'),
     repos: L('repositórios', 'repos'),
     followers: L('seguidores', 'followers'),
+  },
+  services: {
+    titleA: L('Seu negócio no ar,', 'Your business online,'),
+    titleB: L('pronto para receber clientes.', 'ready for customers.'),
+    lead: L(
+      'Crio sites, aplicações e apps sob medida. Você fala direto com quem desenvolve, do primeiro contato à publicação.',
+      'I build custom websites, web apps and mobile apps. You talk directly to the developer, from first contact to launch.'
+    ),
+    promptLabel: L('Conte o que você precisa', 'Tell me what you need'),
+    promptHint: L('Ex.: um site para minha barbearia', 'E.g. a website for my barbershop'),
+    promptSend: L('Enviar para o assistente', 'Send to the assistant'),
+    likeThis: L('Quero um site assim, para', 'I want a site like this for my'),
+    pick: L('Escolha um ramo para ver o exemplo', 'Pick a business to see the example'),
+    phases: [L('Estrutura', 'Structure'), L('Identidade', 'Identity'), L('No ar', 'Live')],
+    demoUrl: L('seudominio.com.br', 'yourdomain.com'),
+    demoNote: L('Negócios fictícios, só para demonstração.', 'Fictional businesses, for demonstration only.'),
+    offersTitle: L('O que eu posso criar para você', 'What I can build for you'),
+    stepsTitle: L('Da conversa ao site no ar', 'From first chat to live site'),
+    stepsLead: L(
+      'Sem reunião longa e sem surpresa no valor.',
+      'No long meetings and no surprises on price.'
+    ),
+    workTitle: L('Projetos em que já trabalhei', 'Projects I have worked on'),
+    homeTitle: L('Precisa de um site ou app?', 'Need a website or app?'),
+    homeCta: L('Ver serviços', 'See services'),
+  },
+  assistant: {
+    launch: L('Montar meu pedido', 'Start my request'),
+    title: L('Assistente do Cristiano', "Cristiano's assistant"),
+    subtitle: L('Automático. Quem responde o pedido é ele.', 'Automated. He answers the request himself.'),
+    placeholder: L('Escreva sua mensagem', 'Write your message'),
+    input: L('Mensagem para o assistente', 'Message to the assistant'),
+    send: L('Enviar mensagem', 'Send message'),
+    typing: L('Digitando', 'Typing'),
+    restart: L('Recomeçar', 'Start over'),
+    close: L('Fechar assistente', 'Close assistant'),
+    edit: L('Corrigir', 'Edit'),
+    whatsapp: L('Enviar pelo WhatsApp', 'Send on WhatsApp'),
+    email: L('Enviar por e-mail', 'Send by email'),
   },
   projects: {
     eyebrow: L('Portfólio', 'Portfolio'),

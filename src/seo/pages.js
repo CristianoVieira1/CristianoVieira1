@@ -13,6 +13,17 @@ const home = {
 
 const pages = {
   '/': home,
+  '/servicos': {
+    title: {
+      pt: 'Criação de sites, aplicações e apps | Cristiano Borges',
+      en: 'Website, web app and mobile app development | Cristiano Borges',
+    },
+    description: {
+      pt: 'Sites profissionais, aplicações rápidas e aplicativos Android e iOS para o seu negócio. Conte o que precisa e envie seu pedido pelo WhatsApp.',
+      en: 'Professional websites, quick web apps and Android and iOS apps for your business. Describe what you need and send your request on WhatsApp.',
+    },
+    crumb: { pt: 'Serviços', en: 'Services' },
+  },
   '/projects': {
     title: {
       pt: 'Projetos e cases | Cristiano Borges',
@@ -97,7 +108,7 @@ export function pageFor(pathname, lang) {
   const description = page.description[language];
   const jsonLd = [websiteJsonLd(language), personJsonLd(), webPageJsonLd({ path, lang: language, title, description })];
 
-  if (path === '/') jsonLd.push(serviceJsonLd());
+  if (path === '/' || path === '/servicos') jsonLd.push(serviceJsonLd());
   if (page.crumb) {
     jsonLd.push(
       breadcrumbJsonLd([

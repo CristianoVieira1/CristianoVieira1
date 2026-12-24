@@ -1,5 +1,5 @@
 import { Suspense, lazy, useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import Seo from '@/components/seo/Seo';
@@ -13,9 +13,12 @@ import GameProvider from '@/components/game/GameProvider';
 import UIModeProvider from '@/components/core/UIModeProvider';
 import PlayMode from '@/components/game/PlayMode';
 import CheatCode from '@/components/game/CheatCode';
+import AssistantProvider from '@/components/assistant/AssistantProvider';
+import Assistant from '@/components/assistant/Assistant';
 import useScrollReveal from '@/hooks/useScrollReveal';
 
 const Home = lazy(() => import('./pages/Home'));
+const Services = lazy(() => import('./pages/Services'));
 const Projects = lazy(() => import('./pages/Projects'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -45,6 +48,8 @@ const AnimatedRoutes = () => {
       <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
+          <Route path="/servicos" element={<Page><Services /></Page>} />
+          <Route path="/services" element={<Navigate to="/servicos" replace />} />
           <Route path="/projects" element={<Page><Projects /></Page>} />
           <Route path="/about" element={<Page><About /></Page>} />
           <Route path="/certifications" element={<Page><Certifications /></Page>} />
@@ -66,6 +71,7 @@ function App() {
       <Seo />
       <UIModeProvider>
       <GameProvider>
+      <AssistantProvider>
         <Preloader onDone={() => setLoaded(true)} />
         <CustomCursor />
         <Grain />
@@ -79,6 +85,8 @@ function App() {
           </main>
           <Footer />
         </SmoothScroll>
+        {loaded && <Assistant />}
+      </AssistantProvider>
       </GameProvider>
       </UIModeProvider>
     </BrowserRouter>

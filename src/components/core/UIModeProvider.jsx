@@ -15,6 +15,10 @@ export default function UIModeProvider({ children }) {
     }
   });
 
+  // The 3D stage waits for this, so visitors who pick another path never load it.
+  const [entered, setEntered] = useState(false);
+  const enter = useCallback(() => setEntered(true), []);
+
   useEffect(() => {
     document.body.classList.toggle('recruiter-mode', recruiter);
   }, [recruiter]);
@@ -34,8 +38,8 @@ export default function UIModeProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ recruiter, setRecruiter, toggleRecruiter }),
-    [recruiter, setRecruiter, toggleRecruiter]
+    () => ({ recruiter, setRecruiter, toggleRecruiter, entered, enter }),
+    [recruiter, setRecruiter, toggleRecruiter, entered, enter]
   );
   return <UIModeContext.Provider value={value}>{children}</UIModeContext.Provider>;
 }
