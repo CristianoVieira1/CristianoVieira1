@@ -12,7 +12,7 @@ export const PERSON = {
   city: 'Porto Alegre',
   cvPath: '/assets/resume/Cristiano-Borges-React-Native.pdf',
   cvFile: 'Cristiano-Borges-React-Native.pdf',
-  portrait: 'images/profile.webp',
+  avatar: 'images/avatar.webp',
 };
 
 export const ROLE = {

@@ -5,8 +5,8 @@ import {
   IconQuote,
   IconArrowUpRight,
 } from '@tabler/icons-react';
-import { resolveAssetPath } from '@/components/utils/paths';
-import { BIO, PERSON } from '@/data/profile';
+import AvatarPortrait from '@/components/common/AvatarPortrait';
+import { BIO } from '@/data/profile';
 import { SKILLS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
 import { RECOMMENDATIONS } from '@/data/recommendations';
@@ -35,12 +35,7 @@ const About = () => {
             </h1>
           </div>
           <div className="about-portrait" data-reveal data-reveal-delay={160}>
-            <img
-              src={resolveAssetPath(PERSON.portrait)}
-              alt={t(copy.about.portraitAlt)}
-              decoding="async"
-            />
-            <div className="about-portrait__glow" />
+            <AvatarPortrait alt={t(copy.about.portraitAlt)} />
           </div>
         </div>
 
@@ -197,7 +192,7 @@ const About = () => {
       <style>{`
         .about-head {
           display: grid;
-          grid-template-columns: 1.4fr 0.8fr;
+          grid-template-columns: 1.25fr 0.95fr;
           gap: clamp(2rem, 6vw, 4rem);
           align-items: center;
           margin-bottom: 3.5rem;
@@ -209,25 +204,6 @@ const About = () => {
           margin-top: 1rem;
         }
         .about-role { display: block; margin-top: 1.35rem; color: var(--ink-mute); font: 0.72rem var(--font-mono); letter-spacing: 0.14em; }
-        .about-portrait {
-          position: relative;
-          aspect-ratio: 4 / 5;
-          border-radius: var(--radius-lg);
-          overflow: hidden;
-          border: 1px solid var(--line);
-        }
-        .about-portrait img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          filter: grayscale(0.2) contrast(1.05);
-        }
-        .about-portrait__glow {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(180deg, transparent 55%, rgba(255, 178, 107, 0.4));
-          mix-blend-mode: screen;
-        }
         .about-bio {
           display: grid;
           grid-template-columns: repeat(3, 1fr);

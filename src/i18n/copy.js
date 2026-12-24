@@ -181,7 +181,7 @@ export const copy = {
     titleA: L('Código. Produto.', 'Code. Product.'),
     titleB: L('Resultado.', 'Results.'),
     titleC: L('', ''),
-    portraitAlt: L('Retrato de Cristiano Borges', 'Portrait of Cristiano Borges'),
+    portraitAlt: L('Avatar de Cristiano Borges, de braços cruzados', 'Avatar of Cristiano Borges with arms crossed'),
     featureIndex: L('Experiência em produção', 'Production experience'),
     featureTitle: L('Experiência que vai além do código.', 'Experience beyond the code.'),
     featureLead: L('Da arquitetura à produção.', 'From architecture to production.'),
