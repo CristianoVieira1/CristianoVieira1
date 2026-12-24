@@ -39,7 +39,7 @@ const Navbar = () => {
       <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="nav__inner container">
           <Link to="/" className="nav__brand" aria-label={t(copy.nav.home)}>
-            <span className="nav__mark">{PERSON.initials}</span>
+            <img className="nav__mark" src="/favicon.svg" alt="" width="36" height="36" />
             <span className="nav__name">{PERSON.shortName}</span>
           </Link>
 
@@ -149,17 +149,7 @@ const Navbar = () => {
           font-family: var(--font-display);
           font-weight: 700;
         }
-        .nav__mark {
-          display: grid;
-          place-items: center;
-          width: 38px;
-          height: 38px;
-          border-radius: 12px;
-          background: var(--grad-ice);
-          color: #07080d;
-          font-size: 0.95rem;
-          letter-spacing: -0.03em;
-        }
+        .nav__mark { width: 38px; height: 38px; }
         .nav__name {
           font-size: 1.02rem;
           letter-spacing: -0.01em;

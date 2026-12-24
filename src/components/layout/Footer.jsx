@@ -63,9 +63,7 @@ const Footer = () => {
 
         <div className="footer__bottom">
           <div className="footer__brand">
-            <span className="nav__mark" aria-hidden="true">
-              {PERSON.initials}
-            </span>
+            <img className="nav__mark" src="/favicon.svg" alt="" width="36" height="36" />
             <div>
               <p className="footer__name">{PERSON.shortName}</p>
               <p className="footer__role">{t(ROLE)}</p>
