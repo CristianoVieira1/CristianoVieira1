@@ -94,6 +94,9 @@
         ]
       }
     </script>
+    <!-- O texto pronto para o Google não pisca antes de o site abrir. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>html.js .prerender { visibility: hidden }</style>
   </head>
   <body>
     <div id="root"></div>

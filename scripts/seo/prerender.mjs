@@ -37,7 +37,7 @@ function body(path, page) {
   } else if (path === '/') {
     extra = OFFERS.map(o => `<h2>${esc(o.name.pt)}</h2><p>${esc(o.lead.pt)}</p>`).join('');
   }
-  return `<main style="max-width:46rem;margin:0 auto;padding:6rem 1.25rem;line-height:1.6"><h1>${esc(page.title.split(' | ')[0])}</h1><p>${esc(page.description)}</p>${extra}<nav>${links}</nav></main>`;
+  return `<main class="prerender" style="max-width:46rem;margin:0 auto;padding:6rem 1.25rem;line-height:1.6"><h1>${esc(page.title.split(' | ')[0])}</h1><p>${esc(page.description)}</p>${extra}<nav>${links}</nav></main>`;
 }
 
 for (const path of INDEXABLE) {

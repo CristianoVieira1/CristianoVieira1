@@ -1,11 +1,17 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useOpened } from '@/components/core/openingContext';
 
-/** Palavras que sobem de trás de uma linha, como título de abertura de filme. */
-const CineTitle = ({ children, className = '', delay = 0 }) => {
+const STEP = 0.28;
+
+/**
+ * Palavras que aparecem uma depois da outra. `after` é o texto que vem antes,
+ * para a segunda metade do título só começar quando a primeira terminar.
+ */
+const CineTitle = ({ children, className = '', after = '' }) => {
   const opened = useOpened();
   const still = useReducedMotion();
   const words = children.split(' ');
+  const before = after ? after.split(' ').length : 0;
 
   if (still) return <span className={className}>{children}</span>;
 
@@ -13,16 +19,14 @@ const CineTitle = ({ children, className = '', delay = 0 }) => {
   // filhos têm transform.
   return words.map((word, i) => (
     <span key={`${word}-${i}`}>
-      <span className="cine-word">
-        <motion.span
-          className={className}
-          initial={{ y: '115%', rotate: 5 }}
-          animate={opened ? { y: 0, rotate: 0 } : undefined}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: delay + i * 0.08 }}
-        >
-          {word}
-        </motion.span>
-      </span>
+      <motion.span
+        className={`cine-word ${className}`}
+        initial={{ opacity: 0, y: '0.25em' }}
+        animate={opened ? { opacity: 1, y: 0 } : undefined}
+        transition={{ duration: 0.6, ease: 'easeOut', delay: (before + i) * STEP }}
+      >
+        {word}
+      </motion.span>
       {i < words.length - 1 && ' '}
     </span>
   ));

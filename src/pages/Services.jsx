@@ -103,7 +103,7 @@ const Services = () => {
             <span className="sv-hero__first">
               <CineTitle>{t(copy.services.titleA)}</CineTitle>
             </span>{' '}
-            <CineTitle className="gradient-text" delay={0.3}>
+            <CineTitle className="gradient-text" after={t(copy.services.titleA)}>
               {t(copy.services.titleB)}
             </CineTitle>
           </h1>

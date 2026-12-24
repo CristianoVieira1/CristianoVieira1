@@ -23,7 +23,7 @@ const About = () => {
             <h1 className="page-title display">
               <CineTitle>{t(copy.about.titleA)}</CineTitle>
               <br />
-              <CineTitle className="gradient-text" delay={0.3}>{t(copy.about.titleB)}</CineTitle>
+              <CineTitle className="gradient-text" after={t(copy.about.titleA)}>{t(copy.about.titleB)}</CineTitle>
             </h1>
           </div>
           <div className="about-portrait" data-reveal data-reveal-delay={160}>

@@ -1,14 +1,9 @@
 /* ---- Títulos de abertura ---- */
 .cine-word {
   display: inline-block;
-  overflow: hidden;
-  padding: 0.08em 0.06em 0.16em;
-  margin: -0.08em -0.06em -0.16em;
-  vertical-align: top;
-}
-.cine-word > span {
-  display: inline-block;
-  transform-origin: left bottom;
+  /* Folga para as letras que descem, senão o gradiente as corta. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 /* ---- Corte entre páginas ---- */
