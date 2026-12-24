@@ -22,6 +22,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Certifications = lazy(() => import('./pages/Certifications'));
 const Recommendations = lazy(() => import('./pages/Recommendations'));
 const Resume = lazy(() => import('./pages/Resume'));
+const ServiceLanding = lazy(() => import('./pages/ServiceLanding'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const pageVariants = {
@@ -49,6 +50,7 @@ const AnimatedRoutes = () => {
           {['/servicos', '/services', '/terminal'].map(path => (
             <Route key={path} path={path} element={<Navigate to="/" replace />} />
           ))}
+          <Route path="/servicos/:slug" element={<Page><ServiceLanding /></Page>} />
           <Route path="/projects" element={<Page><Projects /></Page>} />
           <Route path="/about" element={<Page><About /></Page>} />
           <Route path="/certifications" element={<Page><Certifications /></Page>} />

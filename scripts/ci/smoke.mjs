@@ -1,6 +1,7 @@
 const origin = 'https://cristianoborges.dev';
 const checks = [
   ['/', 'text/html', 'Cristiano Borges'],
+  ['/servicos/criacao-de-sites', 'text/html', 'Criação de sites'],
   ['/curriculo', 'text/html', 'Cristiano Borges'],
   ['/projects', 'text/html', 'Cristiano Borges'],
   ['/about', 'text/html', 'Cristiano Borges'],

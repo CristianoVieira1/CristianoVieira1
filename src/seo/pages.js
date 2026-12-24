@@ -1,4 +1,5 @@
-import { breadcrumbJsonLd, personJsonLd, serviceJsonLd, webPageJsonLd, websiteJsonLd } from './schema';
+import { breadcrumbJsonLd, faqJsonLd, personJsonLd, serviceJsonLd, webPageJsonLd, websiteJsonLd } from './schema';
+import { LANDINGS, landingPath } from '@/data/landing';
 
 const home = {
   title: {
@@ -59,6 +60,18 @@ const pages = {
   },
 };
 
+for (const item of LANDINGS) {
+  pages[landingPath(item)] = {
+    title: item.title,
+    description: item.description,
+    crumb: item.name,
+    faq: item.faq,
+  };
+}
+
+/** Endereços que entram no sitemap e ganham HTML próprio no build. */
+export const INDEXABLE = Object.keys(pages);
+
 const hidden = {
   '/certifications': {
     pt: 'Certificações | Cristiano Borges',
@@ -105,6 +118,9 @@ export function pageFor(pathname, lang) {
   const jsonLd = [websiteJsonLd(language), personJsonLd(), webPageJsonLd({ path, lang: language, title, description })];
 
   if (path === '/') jsonLd.push(serviceJsonLd());
+  if (page.faq) {
+    jsonLd.push(serviceJsonLd(), faqJsonLd(page.faq.map(({ q, a }) => [q[language], a[language]])));
+  }
   if (page.crumb) {
     jsonLd.push(
       breadcrumbJsonLd([

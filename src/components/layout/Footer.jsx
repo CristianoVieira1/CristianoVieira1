@@ -10,6 +10,7 @@ import Magnetic from '@/components/core/Magnetic';
 import { useAssistant } from '@/components/assistant/assistantContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
+import { LANDINGS, landingPath } from '@/data/landing';
 import { PERSON, ROLE } from '@/data/profile';
 
 const Footer = () => {
@@ -47,6 +48,14 @@ const Footer = () => {
         </div>
 
         <hr className="hr-glow" />
+
+        <nav className="footer__services">
+          {LANDINGS.map(item => (
+            <Link key={item.slug} to={landingPath(item)}>
+              {t(item.name)}
+            </Link>
+          ))}
+        </nav>
 
         <p className="footer__colophon" data-reveal>
           {t(copy.footer.colophon)}
@@ -112,6 +121,17 @@ const Footer = () => {
           font-size: clamp(2.4rem, 8vw, 5.5rem);
           line-height: 0.98;
         }
+        .footer__services {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 0.4rem 1.8rem;
+          margin-top: 2rem;
+          font-size: 0.9rem;
+          text-shadow: 0 0 5px #05060d, 0 0 10px #05060d, 0 0 18px #05060d;
+        }
+        .footer__services a { padding-block: 0.5rem; }
+        .footer__services a:hover { color: var(--amber); }
         .footer__colophon {
           max-width: 64ch;
           margin: 2rem auto 0;

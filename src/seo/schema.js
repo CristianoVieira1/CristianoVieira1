@@ -97,3 +97,14 @@ export function breadcrumbJsonLd(items) {
     })),
   };
 }
+
+export function faqJsonLd(entries) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: entries.map(([name, text]) => ({
+      '@type': 'Question',
+      name,
+      acceptedAnswer: { '@type': 'Answer', text },
+    })),
+  };
+}
