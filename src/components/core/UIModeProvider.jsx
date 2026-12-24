@@ -18,6 +18,9 @@ export default function UIModeProvider({ children }) {
   // The 3D stage waits for this, so visitors who pick another path never load it.
   const [entered, setEntered] = useState(false);
   const enter = useCallback(() => setEntered(true), []);
+  // Opening animations wait for the entrance curtain to be gone.
+  const [revealed, setRevealed] = useState(false);
+  const reveal = useCallback(() => setRevealed(true), []);
 
   useEffect(() => {
     document.body.classList.toggle('recruiter-mode', recruiter);
@@ -38,8 +41,8 @@ export default function UIModeProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ recruiter, setRecruiter, toggleRecruiter, entered, enter }),
-    [recruiter, setRecruiter, toggleRecruiter, entered, enter]
+    () => ({ recruiter, setRecruiter, toggleRecruiter, entered, enter, revealed, reveal }),
+    [recruiter, setRecruiter, toggleRecruiter, entered, enter, revealed, reveal]
   );
   return <UIModeContext.Provider value={value}>{children}</UIModeContext.Provider>;
 }

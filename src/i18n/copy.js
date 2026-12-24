@@ -121,6 +121,10 @@ export const copy = {
     phases: [L('Estrutura', 'Structure'), L('Identidade', 'Identity'), L('No ar', 'Live')],
     demoUrl: L('seudominio.com.br', 'yourdomain.com'),
     demoNote: L('Negócios fictícios, só para demonstração.', 'Fictional businesses, for demonstration only.'),
+    ideaA: L('Tudo começa com uma ideia.', 'It all starts with an idea.'),
+    ideaB: L('A sua pode ser', 'Yours could be'),
+    ideaC: L('a próxima.', 'next.'),
+    ideaNote: L('Telas de projetos em que trabalhei', 'Screens from projects I have worked on'),
     offersTitle: L('O que eu posso criar para você', 'What I can build for you'),
     stepsTitle: L('Da conversa ao site no ar', 'From first chat to live site'),
     stepsLead: L(

@@ -2,6 +2,8 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { IconArrowUp, IconArrowUpRight, IconCheck } from '@tabler/icons-react';
+import CineTitle from '@/components/core/CineTitle';
+import IdeaScene from '@/components/services/IdeaScene';
 import SiteBuilder from '@/components/services/SiteBuilder';
 import OfferScene from '@/components/services/OfferScene';
 import ProjectCard from '@/components/projects/ProjectCard';
@@ -97,8 +99,12 @@ const Services = () => {
       <section className="sv-hero container">
         <div className="sv-hero__copy">
           <h1 className="display">
-            <span className="sv-hero__first">{t(copy.services.titleA)}</span>{' '}
-            <span className="gradient-text">{t(copy.services.titleB)}</span>
+            <span className="sv-hero__first">
+              <CineTitle>{t(copy.services.titleA)}</CineTitle>
+            </span>{' '}
+            <CineTitle className="gradient-text" delay={0.3}>
+              {t(copy.services.titleB)}
+            </CineTitle>
           </h1>
           <p className="sv-hero__lead">{t(copy.services.lead)}</p>
           <Prompt id="sv-prompt-top" />
@@ -115,6 +121,8 @@ const Services = () => {
         </div>
         <SiteBuilder index={demo} onSelect={selectDemo} />
       </section>
+
+      <IdeaScene />
 
       <section className="section container">
         <h2 className="section-title sv-h2" data-reveal>

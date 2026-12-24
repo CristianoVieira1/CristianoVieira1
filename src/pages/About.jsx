@@ -5,6 +5,7 @@ import {
   IconQuote,
   IconArrowUpRight,
 } from '@tabler/icons-react';
+import CineTitle from '@/components/core/CineTitle';
 import AvatarPortrait from '@/components/common/AvatarPortrait';
 import { BIO } from '@/data/profile';
 import { SKILLS } from '@/data/skills';
@@ -28,10 +29,10 @@ const About = () => {
               {t(copy.about.eyebrow)}
             </span>
             <span className="about-role" data-reveal data-reveal-delay={40}>{t(copy.about.role)}</span>
-            <h1 className="page-title display" data-reveal data-reveal-delay={80}>
-              {t(copy.about.titleA)}
+            <h1 className="page-title display">
+              <CineTitle>{t(copy.about.titleA)}</CineTitle>
               <br />
-              <span className="gradient-text">{t(copy.about.titleB)}</span>
+              <CineTitle className="gradient-text" delay={0.3}>{t(copy.about.titleB)}</CineTitle>
             </h1>
           </div>
           <div className="about-portrait" data-reveal data-reveal-delay={160}>

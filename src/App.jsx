@@ -13,6 +13,7 @@ import GameProvider from '@/components/game/GameProvider';
 import UIModeProvider from '@/components/core/UIModeProvider';
 import PlayMode from '@/components/game/PlayMode';
 import CheatCode from '@/components/game/CheatCode';
+import CinemaCut from '@/components/core/CinemaCut';
 import AssistantProvider from '@/components/assistant/AssistantProvider';
 import Assistant from '@/components/assistant/Assistant';
 import useScrollReveal from '@/hooks/useScrollReveal';
@@ -30,7 +31,7 @@ const Terminal = lazy(() => import('./pages/Terminal'));
 const pageVariants = {
   initial: { opacity: 0, y: 24 },
   enter: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
-  exit: { opacity: 0, y: -16, transition: { duration: 0.7, ease: [0.25, 1, 0.5, 1] } },
+  exit: { opacity: 0, y: -16, transition: { duration: 0.35, ease: [0.25, 1, 0.5, 1] } },
 };
 
 const Page = ({ children }) => (
@@ -75,6 +76,7 @@ function App() {
         <Preloader onDone={() => setLoaded(true)} />
         <CustomCursor />
         <Grain />
+        <CinemaCut />
 
         <SmoothScroll>
           <Navbar />

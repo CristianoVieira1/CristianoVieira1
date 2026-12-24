@@ -8,5 +8,7 @@ export const UIModeContext = createContext({
   toggleRecruiter: () => {},
   entered: false,
   enter: () => {},
+  revealed: false,
+  reveal: () => {},
 });
 export const useUIMode = () => useContext(UIModeContext);

@@ -70,7 +70,7 @@ const Scene = ({ id }) => {
 const Preloader = ({ onDone }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { setRecruiter, enter } = useUIMode();
+  const { setRecruiter, enter, reveal } = useUIMode();
   const { lang } = useLang();
   const reduced = useReducedMotion();
   const boot = copy.preloader;
@@ -85,6 +85,7 @@ const Preloader = ({ onDone }) => {
 
   const finish = () => {
     enter();
+    reveal();
     onDone();
   };
 
