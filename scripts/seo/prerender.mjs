@@ -23,8 +23,9 @@ const swap = (html, pattern, value) => {
   return html.replace(pattern, (_, before, after) => `${before}${value}${after}`);
 };
 
+const slash = p => (p === '/' ? p : `${p}/`);
 const links = [['/', 'Início'], ...LANDINGS.map(i => [landingPath(i), i.name.pt]), ['/projects', 'Projetos'], ['/about', 'Sobre'], ['/contact', 'Pedir orçamento'], ['/curriculo', 'Currículo']]
-  .map(([href, label]) => `<a href="${href}" style="color:inherit;margin-right:1rem">${esc(label)}</a>`)
+  .map(([href, label]) => `<a href="${slash(href)}" style="color:inherit;margin-right:1rem">${esc(label)}</a>`)
   .join('');
 
 function body(path, page) {
@@ -80,7 +81,7 @@ let count = 0;
 for (const [to, from] of Object.entries(moved)) {
   const url = absoluteUrl(to);
   for (const path of from) {
-    save(path, `<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="UTF-8" /><title>Página movida</title><link rel="canonical" href="${url}" /><meta http-equiv="refresh" content="0; url=${to}" /></head><body><p><a href="${to}">Esta página mudou de endereço.</a></p></body></html>\n`);
+    save(path, `<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="UTF-8" /><title>Página movida</title><link rel="canonical" href="${url}" /><meta http-equiv="refresh" content="0; url=${slash(to)}" /></head><body><p><a href="${slash(to)}">Esta página mudou de endereço.</a></p></body></html>\n`);
     count += 1;
   }
 }

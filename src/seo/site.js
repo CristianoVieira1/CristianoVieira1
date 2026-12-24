@@ -4,5 +4,7 @@ export const SHARE_IMAGE = `${SITE_ORIGIN}/share-v2.png`;
 
 export function absoluteUrl(path) {
   if (!path || path === '/') return `${SITE_ORIGIN}/`;
-  return `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+  // Com barra no fim: é como o servidor entrega o HTML de cada página.
+  const clean = path.replace(/^\/|\/$/g, '');
+  return `${SITE_ORIGIN}/${clean}/`;
 }

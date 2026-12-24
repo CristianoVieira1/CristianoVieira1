@@ -1,5 +1,5 @@
 import { PERSON } from '@/data/profile';
-import { SITE_ORIGIN } from './site';
+import { SITE_ORIGIN, absoluteUrl } from './site';
 
 const personId = `${SITE_ORIGIN}/#person`;
 const websiteId = `${SITE_ORIGIN}/#website`;
@@ -73,7 +73,7 @@ export function websiteJsonLd(lang) {
 }
 
 export function webPageJsonLd({ path, lang, title, description }) {
-  const url = path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
+  const url = absoluteUrl(path);
   return {
     '@type': 'WebPage',
     '@id': `${url}#webpage`,
@@ -93,7 +93,7 @@ export function breadcrumbJsonLd(items) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
