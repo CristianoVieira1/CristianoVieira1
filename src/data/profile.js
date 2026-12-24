@@ -53,21 +53,3 @@ export const STATS = [
   { value: 'Mobile + web', label: { pt: 'apps, sites e sistemas', en: 'apps, sites and systems' } },
   { value: 'Remoto', label: { pt: 'Porto Alegre e todo o Brasil', en: 'Porto Alegre and all of Brazil' } },
 ];
-
-export const MILESTONES = [
-  {
-    org: 'Vibra',
-    role: { pt: 'React Native sênior · BRQ', en: 'Senior React Native · BRQ' },
-    note: { pt: 'App corporativo · performance · APIs', en: 'Corporate app · performance · APIs' },
-  },
-  {
-    org: 'Pontotel',
-    role: { pt: 'React Native', en: 'React Native' },
-    note: { pt: 'Ponto digital · biometria · offline', en: 'Time tracking · biometrics · offline' },
-  },
-  {
-    org: 'Digital Business',
-    role: { pt: 'React Native', en: 'React Native' },
-    note: { pt: 'Banking · e-commerce · sistemas', en: 'Banking · e-commerce · systems' },
-  },
-];

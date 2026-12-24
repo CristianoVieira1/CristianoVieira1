@@ -1,13 +1,13 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { resolveAssetPath } from '@/components/utils/paths';
-import { useUIMode } from '@/components/core/uiModeContext';
+import { useOpened } from '@/components/core/openingContext';
 import { PERSON } from '@/data/profile';
 
 /** Avatar em círculo, com anel de luz que gira e inclinação que segue o cursor. */
 const AvatarPortrait = ({ alt }) => {
-  const { recruiter, revealed } = useUIMode();
-  const still = useReducedMotion() || recruiter;
+  const opened = useOpened();
+  const still = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   // A câmera se aproxima enquanto a pessoa rola a página.
@@ -32,7 +32,7 @@ const AvatarPortrait = ({ alt }) => {
         <motion.div
           className="avatar__iris"
           initial={still ? false : { clipPath: 'circle(0% at 50% 42%)' }}
-          animate={still || revealed ? { clipPath: 'circle(75% at 50% 42%)' } : undefined}
+          animate={still || opened ? { clipPath: 'circle(75% at 50% 42%)' } : undefined}
           transition={{ duration: 1.7, delay: 0.35, ease: [0.65, 0, 0.2, 1] }}
         >
           <motion.img
@@ -96,8 +96,6 @@ const AvatarPortrait = ({ alt }) => {
           object-fit: cover;
         }
         @keyframes avatar-ring { to { transform: rotate(360deg); } }
-        body.recruiter-mode .avatar__disc::before { animation: none; }
-        body.recruiter-mode .avatar__sweep { display: none; }
         @media (prefers-reduced-motion: reduce) { .avatar__sweep { display: none; } }
       `}</style>
     </div>

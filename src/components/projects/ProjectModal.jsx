@@ -9,13 +9,11 @@ import {
 import { resolveAssetPath } from '@/components/utils/paths';
 import { pauseSmoothScroll, resumeSmoothScroll } from '@/components/core/SmoothScroll';
 import { useAssistant } from '@/components/assistant/assistantContext';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 
 const ProjectModal = ({ project, onClose }) => {
   const [err, setErr] = useState(false);
-  const { client } = useUIMode();
   const { openAssistant } = useAssistant();
   const t = useT();
 
@@ -109,21 +107,19 @@ const ProjectModal = ({ project, onClose }) => {
               </div>
 
               <div className="pm__actions">
-                {client && (
-                  <button
-                    type="button"
-                    className="btn btn--primary"
-                    onClick={() => {
-                      onClose();
-                      openAssistant(
-                        project.category === 'mobile' ? { preset: { type: 'app' } } : undefined
-                      );
-                    }}
-                  >
-                    <span>{t(copy.projects.wantOne)}</span>
-                    <IconArrowUpRight size={17} />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="btn btn--primary"
+                  onClick={() => {
+                    onClose();
+                    openAssistant(
+                      project.category === 'mobile' ? { preset: { type: 'app' } } : undefined
+                    );
+                  }}
+                >
+                  <span>{t(copy.projects.wantOne)}</span>
+                  <IconArrowUpRight size={17} />
+                </button>
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

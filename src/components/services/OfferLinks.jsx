@@ -1,31 +1,25 @@
-import { Link } from 'react-router-dom';
 import { IconArrowUpRight } from '@tabler/icons-react';
 import { OFFERS } from '@/data/services';
 import { useT } from '@/i18n/LanguageContext';
 
-/** Lista dos serviços. Com `onPick` cada linha é um botão; sem ele, um link. */
+/** Lista dos serviços; escolher um chama onPick com o id dele. */
 const OfferLinks = ({ onPick }) => {
   const t = useT();
   return (
     <div>
-      {OFFERS.map((offer, i) => {
-        const Row = onPick ? 'button' : Link;
-        const action = onPick
-          ? { type: 'button', onClick: () => onPick(offer.id) }
-          : { to: '/servicos' };
-        return (
-          <Row
-            key={offer.id}
-            {...action}
-            className="home-offer"
-            data-reveal
-            data-reveal-delay={i * 80}
-          >
-            <span className="home-offer__name display">{t(offer.name)}</span>
-            <IconArrowUpRight size={26} />
-          </Row>
-        );
-      })}
+      {OFFERS.map((offer, i) => (
+        <button
+          key={offer.id}
+          type="button"
+          onClick={() => onPick(offer.id)}
+          className="home-offer"
+          data-reveal
+          data-reveal-delay={i * 80}
+        >
+          <span className="home-offer__name display">{t(offer.name)}</span>
+          <IconArrowUpRight size={26} />
+        </button>
+      ))}
       <style>{`
         .home-offer {
           position: relative;

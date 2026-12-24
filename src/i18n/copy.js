@@ -3,82 +3,15 @@ const L = (pt, en) => ({ pt, en });
 export const copy = {
   nav: {
     home: L('Início', 'Home'),
-    services: L('Serviços', 'Services'),
     quote: L('Pedir orçamento', 'Get a quote'),
     work: L('Projetos', 'Work'),
     about: L('Sobre', 'About'),
     contact: L('Contato', 'Contact'),
     resume: L('Currículo', 'Résumé'),
-    play: L('Jogar', 'Play'),
-    exitGame: L('Sair', 'Exit game'),
-    terminal: L('Terminal', 'Terminal'),
-    cinematic: L('Modo cinema', 'Cinematic mode'),
-    recruiter: L('Modo recrutador', 'Recruiter mode'),
     menu: L('Abrir menu', 'Open menu'),
     lang: L('Mudar para inglês', 'Switch to Portuguese'),
   },
-  preloader: {
-    title: L('cristiano — zsh', 'cristiano — zsh'),
-    boot: L('npx cristiano boot', 'npx cristiano boot'),
-    steps: [
-      L('carregando tokens de design', 'loading design tokens'),
-      L('compilando shaders GLSL', 'compiling GLSL shaders'),
-      L('acordando o mundo 3D', 'waking the 3D world'),
-      L('calibrando a física do cursor', 'calibrating cursor physics'),
-      L('abastecendo o foguete', 'fueling the rocket'),
-    ],
-    ready: L('pronto — bem-vindo', 'ready — welcome'),
-    ask: L('O que te trouxe aqui?', 'What brings you here?'),
-    skip: L('pular', 'skip'),
-    hire: L('Quero um projeto', 'I need a project'),
-    hireDesc: L(
-      'Site, aplicação ou app para o seu negócio. Você conta o que precisa em poucas perguntas.',
-      'A website, web app or mobile app for your business. Tell me what you need in a few questions.'
-    ),
-    explorer: L('Quero explorar', 'Let me explore'),
-    explorerDesc: L('O site completo, com 3D, shaders e um jogo.', 'The full site, with 3D, shaders and a game.'),
-    recruiter: L('Estou recrutando', 'I am recruiting'),
-    recruiterDesc: L('Currículo e projetos, sem animações.', 'Résumé and projects, no animations.'),
-    again: L('A pergunta volta na próxima visita.', "You'll be asked again on your next visit."),
-    launching: L('abrindo…', 'launching…'),
-  },
-  hero: {
-    acts: [
-      L('Início', 'Intro'),
-      L('Ofício', 'Craft'),
-      L('Trajetória', 'Path'),
-      L('Números', 'Numbers'),
-      L('Segue', 'Next'),
-    ],
-    eyebrow: L(
-      'Desenvolvedor de Software Sênior',
-      'Senior Software Developer'
-    ),
-    titleA: L('Software sob', 'Software,'),
-    titleAem: L('medida', 'engineered'),
-    titleB: L('para quem precisa', 'built to'),
-    titleBem: L('entregar.', 'ship.'),
-    lead: L(
-      'Crio aplicativos e sistemas que simplificam processos e ajudam empresas a crescer.',
-      'I create apps and systems that simplify processes and help businesses grow.'
-    ),
-    work: L('Ver projetos', 'View my work'),
-    contact: L('Falar comigo', 'Get in touch'),
-    craftIndex: L('01 — O que eu faço', '01 — What I do'),
-    craft: L(
-      'Crio aplicativos e sistemas com código sustentável e uma interface que a pessoa entende.',
-      'I build apps and systems with sustainable code and an interface people can actually follow.'
-    ),
-    craftEm: L('entende', 'follow'),
-    pathIndex: L('02 — Trajetória', '02 — The path'),
-    pathTitle: L('Produto real, em produção.', 'Real products, in production.'),
-    numbersIndex: L('03 — Em números', '03 — By the numbers'),
-    nextIndex: L('04 — O trabalho', '04 — The work'),
-    nextTitle: L('Agora os', 'Now the'),
-    nextEm: L('projetos.', 'specifics.'),
-    nextLead: L('Continue — cases selecionados logo abaixo.', 'Keep scrolling — selected work is just below.'),
-  },
-  recruiter: {
+  resume: {
     eyebrow: L(
       'Desenvolvedor de Software Sênior — Porto Alegre, Brasil',
       'Senior Software Developer — Porto Alegre, Brazil'
@@ -87,24 +20,7 @@ export const copy = {
     contact: L('Contato', 'Contact'),
   },
   home: {
-    workIndex: L('Trabalho selecionado', 'Selected work'),
-    workTitle: L('Projetos em destaque', 'Featured projects'),
     allProjects: L('Todos os projetos', 'All projects'),
-    terminalIndex: L('Prefere o teclado?', 'Prefer the keyboard?'),
-    terminalTitle: L('Este site tem um', 'This site has a real,'),
-    terminalEm: L('terminal de verdade.', 'working shell.'),
-    terminalLead: L(
-      'Veja projetos, skills e baixe o currículo por comandos. Tem autocomplete e histórico.',
-      'Browse projects, check skills, download the résumé — all from a terminal. Tab completion and command history included.'
-    ),
-    terminalCta: L('Abrir terminal', 'Launch terminal'),
-    terminalAria: L('Abrir o terminal interativo', 'Open the interactive terminal'),
-    terminalFile: L('visitante@cristiano — zsh', 'guest@cristiano — zsh'),
-    sudoOk: L('[sudo] permissão concedida — boa decisão.', '[sudo] permission granted — excellent decision.'),
-    githubIndex: L('Em atividade', 'Proof of life'),
-    githubTitle: L('Ao vivo no GitHub', 'Live from GitHub'),
-    repos: L('repositórios', 'repos'),
-    followers: L('seguidores', 'followers'),
   },
   services: {
     titleA: L('Seu negócio no ar,', 'Your business online,'),
@@ -132,8 +48,6 @@ export const copy = {
       'No long meetings and no surprises on price.'
     ),
     workTitle: L('Projetos em que já trabalhei', 'Projects I have worked on'),
-    homeTitle: L('Precisa de um site ou app?', 'Need a website or app?'),
-    homeCta: L('Ver serviços', 'See services'),
   },
   assistant: {
     launch: L('Montar meu pedido', 'Start my request'),
@@ -155,10 +69,6 @@ export const copy = {
     title: L('Trabalho', 'Selected'),
     titleEm: L('selecionado', 'work'),
     lead: L(
-      'Marketplace, fintech, operação em campo, edtech e e-commerce. Cada case descreve o problema, a minha participação e o que foi entregue — sem métrica inventada.',
-      'Marketplace, fintech, field operations, edtech and e-commerce. Each case describes the problem, my role and what shipped — without invented metrics.'
-    ),
-    clientLead: L(
       'Aplicativos, lojas, sistemas e sites em que já trabalhei. Abra um projeto para ver o que foi feito e, se quiser algo parecido, peça o seu.',
       'Apps, stores, systems and websites I have worked on. Open a project to see what was done and, if you want something similar, ask for yours.'
     ),
@@ -177,12 +87,6 @@ export const copy = {
     close: L('Fechar', 'Close'),
     github: L('GitHub', 'GitHub'),
     role: L('Participação', 'Role'),
-    githubTitle: L('O código público está no GitHub.', 'Public code lives on GitHub.'),
-    githubLead: L(
-      'Os cases de cliente não têm repositório aberto. Experimentos e código público ficam no perfil.',
-      'Client cases are not public repositories. Experiments and public code live on the profile.'
-    ),
-    githubCta: L('Ver no GitHub', 'See on GitHub'),
   },
   about: {
     eyebrow: L('Sobre mim', 'About me'),
@@ -229,20 +133,16 @@ export const copy = {
       'Your mail client should be open. I will reply shortly.'
     ),
     another: L('Enviar outra', 'Send another'),
-    subjectClient: L('Pedido de orçamento', 'Quote request'),
-    subjectFallback: L('Contato pelo portfólio', 'Portfolio enquiry'),
+    subjectFallback: L('Pedido de orçamento', 'Quote request'),
   },
   footer: {
     eyebrow: L('Tem uma ideia?', 'Have an idea?'),
     titleA: L('Boas ideias merecem', 'Good ideas deserve'),
     titleB: L('ser bem construídas.', 'to be built well.'),
-    cta: L('Vamos conversar', "Let's talk"),
     colophon: L(
       'Desenvolvedor de software em Porto Alegre. Apps, sites e sistemas com React Native, React e Next.js — atendimento remoto em todo o Brasil.',
       'Software developer in Porto Alegre. Apps, websites and systems with React Native, React and Next.js — remote delivery across Brazil.'
     ),
-    terminal: L('Abrir o terminal', 'Open the terminal'),
-    stack: L('React · Three.js · GSAP', 'React · Three.js · GSAP'),
   },
   notFound: {
     eyebrow: L('Erro 404', 'Error 404'),
@@ -255,64 +155,5 @@ export const copy = {
     home: L('Voltar ao início', 'Back home'),
     work: L('Ver projetos', 'See the work'),
     contact: L('Falar comigo', 'Say hello'),
-    hint: L('Dica: digite play em qualquer lugar para transformar o site em um jogo.', 'Pro tip: type play anywhere to turn this site into a game.'),
-  },
-  terminal: {
-    title: L('visitante@cristiano — zsh', 'guest@cristiano — zsh'),
-    welcome: L(
-      'Terminal do portfólio de Cristiano Borges. Os comandos funcionam.',
-      "Cristiano Borges' portfolio shell. The commands actually run."
-    ),
-    hint: L("Digite 'help' para ver o que ele faz.", "Type 'help' to see what it can do."),
-    help: [
-      ['help', L('esta lista', 'this list')],
-      ['about', L('quem é Cristiano', 'who is Cristiano')],
-      ['projects', L('projetos em destaque', 'list featured work')],
-      ['open <id>', L('abre um projeto', 'open a project')],
-      ['skills', L('skills técnicas', 'tech proficiencies')],
-      ['contact', L('e-mail e redes', 'email + socials')],
-      ['resume', L('baixa o currículo', 'download the résumé')],
-      ['play', L('abre o jogo do foguete', 'launch the rocket game')],
-      ['neofetch', L('informações do site', 'system info, sort of')],
-      ['clear', L('limpa a tela', 'wipe the screen')],
-    ],
-    featured: L('Destaques — abra com `open <id>`:', 'Featured work — open with `open <id>`:'),
-    more: L('outros na página de projetos.', 'more on the Work page.'),
-    downloading: L('Baixando o currículo…', 'Downloading the résumé…'),
-    fueling: L('Abastecendo o foguete. Vá coletar as orbes.', 'Fueling rocket. Go collect the orbs.'),
-    granted: L('[sudo] permissão concedida — boa decisão.', '[sudo] permission granted — excellent decision.'),
-    openingContact: L('Abrindo a página de contato…', 'Opening contact page…'),
-    opening: L('Abrindo', 'Opening'),
-    notFound: L('projeto não encontrado — tente `projects`', "project not found — try 'projects'"),
-    leaving: L('Voltando para o início…', 'Back to the homepage…'),
-    unknown: L('comando não encontrado — tente `help`', "command not found — try 'help'"),
-    host: L('cristianoborges.dev', 'cristianoborges.dev'),
-    whoami: L('visitante — o site é de Cristiano Borges.', 'guest — this site belongs to Cristiano Borges.'),
-  },
-  game: {
-    orbs: L('orbes', 'orbs'),
-    toast: L('Leve o foguete até as orbes — role a página para achar todas.', 'Fly the rocket into the orbs — scroll down to hunt them all.'),
-    exit: L('Sair', 'Exit'),
-    mission: L('Missão completa', 'Mission complete'),
-    caught: L('Você pegou todas as', 'You caught all'),
-    time: L('Seu tempo', 'Your time'),
-    collected: L('Orbes coletadas', 'Orbs collected'),
-    msg: L(
-      'Valeu por jogar até o fim. Se gostou da curiosidade, provavelmente vai gostar de trabalhar comigo.',
-      "Thanks for playing it through. If you liked the curiosity, you'll probably like working with me."
-    ),
-    resume: L('Baixar currículo', 'Download résumé'),
-    contact: L('Falar comigo', 'Get in touch'),
-    again: L('Jogar de novo', 'Play again'),
-    exitMode: L('Sair do jogo', 'Exit play mode'),
-    playAria: L('Entrar no modo jogo', 'Enter play mode'),
-    exitAria: L('Sair do modo jogo', 'Exit play mode'),
-    playTitle: L('Modo jogo — pilote um foguete e colete orbes', 'Play mode — fly a rocket and collect orbs'),
-  },
-  time: {
-    m: L('min atrás', 'm ago'),
-    h: L('h atrás', 'h ago'),
-    d: L('d atrás', 'd ago'),
-    mo: L('meses atrás', 'mo ago'),
   },
 };

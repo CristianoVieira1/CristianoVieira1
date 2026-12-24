@@ -13,17 +13,6 @@ const home = {
 
 const pages = {
   '/': home,
-  '/servicos': {
-    title: {
-      pt: 'Criação de sites, aplicações e apps | Cristiano Borges',
-      en: 'Website, web app and mobile app development | Cristiano Borges',
-    },
-    description: {
-      pt: 'Sites profissionais, aplicações rápidas e aplicativos Android e iOS para o seu negócio. Conte o que precisa e envie seu pedido pelo WhatsApp.',
-      en: 'Professional websites, quick web apps and Android and iOS apps for your business. Describe what you need and send your request on WhatsApp.',
-    },
-    crumb: { pt: 'Serviços', en: 'Services' },
-  },
   '/projects': {
     title: {
       pt: 'Projetos e cases | Cristiano Borges',
@@ -37,14 +26,25 @@ const pages = {
   },
   '/about': {
     title: {
-      pt: 'Cristiano Borges | Desenvolvedor de Software Sênior',
-      en: 'Cristiano Borges | Senior Software Developer',
+      pt: 'Sobre Cristiano Borges | Sites, sistemas e aplicativos',
+      en: 'About Cristiano Borges | Websites, systems and apps',
     },
     description: {
       pt: 'Conheça a trajetória de Cristiano Borges, desenvolvedor de software sênior com mais de 7 anos de experiência em React Native, React e aplicações web e mobile.',
       en: 'Meet Cristiano Borges, a senior software developer with more than 7 years of experience in React Native, React, and web and mobile applications.',
     },
     crumb: { pt: 'Sobre', en: 'About' },
+  },
+  '/curriculo': {
+    title: {
+      pt: 'Currículo de Cristiano Borges | Desenvolvedor de Software Sênior',
+      en: 'Cristiano Borges résumé | Senior Software Developer',
+    },
+    description: {
+      pt: 'Currículo, experiência, especialidades e formação de Cristiano Borges, desenvolvedor de software sênior em React Native e React.',
+      en: 'Résumé, experience, skills and education of Cristiano Borges, senior software developer in React Native and React.',
+    },
+    crumb: { pt: 'Currículo', en: 'Résumé' },
   },
   '/contact': {
     title: {
@@ -67,10 +67,6 @@ const hidden = {
   '/recommendations': {
     pt: 'Recomendações | Cristiano Borges',
     en: 'Recommendations | Cristiano Borges',
-  },
-  '/terminal': {
-    pt: 'Terminal | Cristiano Borges',
-    en: 'Terminal | Cristiano Borges',
   },
 };
 
@@ -108,7 +104,7 @@ export function pageFor(pathname, lang) {
   const description = page.description[language];
   const jsonLd = [websiteJsonLd(language), personJsonLd(), webPageJsonLd({ path, lang: language, title, description })];
 
-  if (path === '/' || path === '/servicos') jsonLd.push(serviceJsonLd());
+  if (path === '/') jsonLd.push(serviceJsonLd());
   if (page.crumb) {
     jsonLd.push(
       breadcrumbJsonLd([

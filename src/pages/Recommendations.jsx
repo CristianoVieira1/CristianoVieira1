@@ -161,7 +161,6 @@ const Recommendations = () => {
         @media (prefers-reduced-motion: reduce) {
           .rec { animation: none; }
         }
-        body.recruiter-mode .rec { animation: none; }
         .rec::before {
           content: '';
           position: absolute;

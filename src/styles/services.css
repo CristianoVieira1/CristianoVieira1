@@ -882,13 +882,10 @@
   }
 }
 
-body.recruiter-mode .sv *,
-body.recruiter-mode .asst-mark i {
-  animation: none !important;
-}
-
 /* Texto pequeno direto sobre as estrelas */
-body:not(.recruiter-mode) :is(.sv-hero__lead, .sv-how__head p, .sv-steps p) {
+.sv-hero__lead,
+.sv .sv-how__head p,
+.sv .sv-steps p {
   color: #dfe3f0;
   text-shadow:
     0 0 6px #05060d,

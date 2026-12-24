@@ -4,7 +4,6 @@ import { IconCheck } from '@tabler/icons-react';
 import { DEMOS } from '@/data/services';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
-import { useUIMode } from '@/components/core/uiModeContext';
 
 const EASE = [0.16, 1, 0.3, 1];
 /* Fases: 0 estrutura em linhas, 1 identidade aplicada, 2 no ar recebendo cliente. */
@@ -137,8 +136,7 @@ const DemoSite = ({ demo }) => {
 /** Uma janela de navegador em que um site de exemplo se monta por ramo. */
 const SiteBuilder = ({ index, onSelect }) => {
   const t = useT();
-  const { recruiter } = useUIMode();
-  const still = useReducedMotion() || recruiter;
+  const still = useReducedMotion();
   const ref = useRef(null);
   const visible = useInView(ref, { amount: 0.25 });
   const [phase, setPhase] = useState(0);

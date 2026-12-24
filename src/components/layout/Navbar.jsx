@@ -1,38 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { IconArrowUpRight, IconMenu2, IconX, IconDeviceGamepad2 } from '@tabler/icons-react';
+import { IconArrowUpRight, IconMenu2, IconX } from '@tabler/icons-react';
 import Magnetic from '@/components/core/Magnetic';
-import { useGame } from '@/components/game/gameContext';
 import { useAssistant } from '@/components/assistant/assistantContext';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { useLang, useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 import { PERSON } from '@/data/profile';
 
 const LINK_DEFS = [
   { to: '/', key: 'home' },
-  { to: '/servicos', key: 'services' },
   { to: '/projects', key: 'work' },
   { to: '/about', key: 'about' },
   { to: '/contact', key: 'contact' },
 ];
 
-// Para quem quer um projeto, o início já é a página de serviços.
-const CLIENT_LINK_DEFS = LINK_DEFS.filter(link => link.key !== 'home').map(link =>
-  link.key === 'services' ? { ...link, key: 'home' } : link
-);
-
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { active: playing, toggle: togglePlay } = useGame();
-  const { recruiter, toggleRecruiter, client } = useUIMode();
   const { lang, toggle: toggleLang } = useLang();
   const { openAssistant } = useAssistant();
   const t = useT();
-  const selling = client || location.pathname === '/servicos';
-  const links = (client ? CLIENT_LINK_DEFS : LINK_DEFS).map(link => ({ ...link, label: t(copy.nav[link.key]) }));
+  const links = LINK_DEFS.map(link => ({ ...link, label: t(copy.nav[link.key]) }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -49,7 +38,7 @@ const Navbar = () => {
     <>
       <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="nav__inner container">
-          <Link to={client ? '/servicos' : '/'} className="nav__brand" aria-label={t(copy.nav.home)}>
+          <Link to="/" className="nav__brand" aria-label={t(copy.nav.home)}>
             <span className="nav__mark">{PERSON.initials}</span>
             <span className="nav__name">{PERSON.shortName}</span>
           </Link>
@@ -68,18 +57,6 @@ const Navbar = () => {
           </nav>
 
           <div className="nav__cta">
-            {!recruiter && !client && (
-              <button
-                className={`nav__game ${playing ? 'is-on' : ''}`}
-                onClick={togglePlay}
-                aria-pressed={playing}
-                aria-label={playing ? t(copy.game.exitAria) : t(copy.game.playAria)}
-                title={t(copy.game.playTitle)}
-              >
-                {playing ? <IconX size={18} /> : <IconDeviceGamepad2 size={18} />}
-                <span>{playing ? t(copy.nav.exitGame) : t(copy.nav.play)}</span>
-              </button>
-            )}
             <button
               type="button"
               className="nav__lang"
@@ -89,17 +66,10 @@ const Navbar = () => {
               {lang === 'pt' ? 'EN' : 'PT'}
             </button>
             <Magnetic strength={0.4}>
-              {selling ? (
-                <button type="button" className="btn btn--primary" onClick={() => openAssistant()}>
-                  <span>{t(copy.nav.quote)}</span>
-                  <IconArrowUpRight size={17} />
-                </button>
-              ) : (
-                <a href={PERSON.cvPath} download={PERSON.cvFile} className="btn btn--primary">
-                  <span>{t(copy.nav.resume)}</span>
-                  <IconArrowUpRight size={17} />
-                </a>
-              )}
+              <button type="button" className="btn btn--primary" onClick={() => openAssistant()}>
+                <span>{t(copy.nav.quote)}</span>
+                <IconArrowUpRight size={17} />
+              </button>
             </Magnetic>
           </div>
 
@@ -127,61 +97,26 @@ const Navbar = () => {
               {link.label}
             </NavLink>
           ))}
-          {!recruiter && !client && (
-            <NavLink
-              to="/terminal"
-              className="mobile-menu__link"
-              style={{ transitionDelay: `${0.08 + links.length * 0.06}s` }}
-            >
-              <span className="mobile-menu__idx">$_</span>
-              {t(copy.nav.terminal)}
-            </NavLink>
-          )}
-          {client ? (
-            <button
-              type="button"
-              className="mobile-menu__link mobile-menu__link--btn"
-              style={{ transitionDelay: `${0.08 + links.length * 0.06}s` }}
-              onClick={() => {
-                setOpen(false);
-                openAssistant();
-              }}
-            >
-              <span className="mobile-menu__idx">↗</span>
-              {t(copy.nav.quote)}
-            </button>
-          ) : (
-            <a
-              href={PERSON.cvPath}
-              download={PERSON.cvFile}
-              className="mobile-menu__link"
-              style={{ transitionDelay: `${0.08 + (links.length + 1) * 0.06}s` }}
-            >
-              <span className="mobile-menu__idx">↗</span>
-              {t(copy.nav.resume)}
-            </a>
-          )}
+          <button
+            type="button"
+            className="mobile-menu__link mobile-menu__link--btn"
+            style={{ transitionDelay: `${0.08 + links.length * 0.06}s` }}
+            onClick={() => {
+              setOpen(false);
+              openAssistant();
+            }}
+          >
+            <span className="mobile-menu__idx">↗</span>
+            {t(copy.nav.quote)}
+          </button>
           <button
             className="mobile-menu__link mobile-menu__link--btn"
-            style={{ transitionDelay: `${0.08 + (links.length + 2) * 0.06}s` }}
+            style={{ transitionDelay: `${0.08 + (links.length + 1) * 0.06}s` }}
             onClick={toggleLang}
           >
             <span className="mobile-menu__idx">{lang === 'pt' ? 'EN' : 'PT'}</span>
             {lang === 'pt' ? 'English' : 'Português'}
           </button>
-          {!client && (
-            <button
-              className="mobile-menu__link mobile-menu__link--btn"
-              style={{ transitionDelay: `${0.08 + (links.length + 3) * 0.06}s` }}
-              onClick={() => {
-                toggleRecruiter();
-                setOpen(false);
-              }}
-            >
-              <span className="mobile-menu__idx">{recruiter ? '✦' : '▤'}</span>
-              {recruiter ? t(copy.nav.cinematic) : t(copy.nav.recruiter)}
-            </button>
-          )}
         </nav>
       </div>
 
@@ -276,32 +211,8 @@ const Navbar = () => {
         .nav__lang:hover { border-color: var(--cyan); color: var(--cyan); }
         /* Play toggle: only meaningful with a real cursor, so it's hidden on
            touch devices where there's nothing to fly. */
-        .nav__game {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.45rem;
-          padding: 0.55rem 0.95rem;
-          border-radius: 99px;
-          border: 1px solid var(--line-strong);
-          color: var(--ink-dim);
-          font-family: var(--font-mono);
-          font-size: 0.76rem;
-          letter-spacing: 0.04em;
-          transition: all 0.7s var(--ease-out);
-        }
-        .nav__game:hover {
-          color: var(--amber);
-          border-color: var(--amber);
-          box-shadow: var(--glow-amber);
-        }
-        .nav__game.is-on {
-          color: #07080d;
-          background: var(--amber);
-          border-color: var(--amber);
-        }
         @media (pointer: coarse) {
-          .nav__game { display: none; }
-        }
+          }
         @media (max-width: 1080px) {
           .nav__links,
           .nav__cta {

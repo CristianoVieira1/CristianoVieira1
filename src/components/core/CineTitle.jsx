@@ -1,10 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { useUIMode } from '@/components/core/uiModeContext';
+import { useOpened } from '@/components/core/openingContext';
 
 /** Palavras que sobem de trás de uma linha, como título de abertura de filme. */
 const CineTitle = ({ children, className = '', delay = 0 }) => {
-  const { recruiter, revealed } = useUIMode();
-  const still = useReducedMotion() || recruiter;
+  const opened = useOpened();
+  const still = useReducedMotion();
   const words = children.split(' ');
 
   if (still) return <span className={className}>{children}</span>;
@@ -17,7 +17,7 @@ const CineTitle = ({ children, className = '', delay = 0 }) => {
         <motion.span
           className={className}
           initial={{ y: '115%', rotate: 5 }}
-          animate={revealed ? { y: 0, rotate: 0 } : undefined}
+          animate={opened ? { y: 0, rotate: 0 } : undefined}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: delay + i * 0.08 }}
         >
           {word}

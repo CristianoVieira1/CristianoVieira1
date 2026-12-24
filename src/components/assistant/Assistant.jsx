@@ -9,8 +9,6 @@ import {
   IconX,
 } from '@tabler/icons-react';
 import { useAssistant } from './assistantContext';
-import { useUIMode } from '@/components/core/uiModeContext';
-import { useGame } from '@/components/game/gameContext';
 import { SLOTS, SLOT_ORDER, answerLabel, emailLink, whatsappLink } from '@/lib/assistant';
 import { useLang, useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
@@ -52,8 +50,6 @@ const Summary = ({ answers, onEdit }) => {
 const Assistant = () => {
   const { open, setOpen, messages, typing, chat, send, reset, edit, openAssistant } =
     useAssistant();
-  const { recruiter } = useUIMode();
-  const { active: playing } = useGame();
   const { lang } = useLang();
   const t = useT();
   const reduced = useReducedMotion();
@@ -94,11 +90,9 @@ const Assistant = () => {
     setDraft('');
   };
 
-  if (playing) return null;
-
   return (
     <>
-      {!open && !recruiter && (
+      {!open && (
         <button
           ref={launcherRef}
           type="button"

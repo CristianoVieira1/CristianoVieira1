@@ -16,8 +16,3 @@ export const SKILLS = [
     items: ['Git', 'Design systems', 'Componentização', 'Performance', 'Manutenção e evolução em produção'],
   },
 ];
-
-export const MARQUEE_TECH = [
-  'React Native', 'TypeScript', 'React', 'Next.js', 'Expo', 'Firebase', 'Node.js',
-  'REST APIs', 'Styled Components', 'VTEX',
-];

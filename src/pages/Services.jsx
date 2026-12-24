@@ -9,7 +9,6 @@ import SiteBuilder from '@/components/services/SiteBuilder';
 import OfferScene from '@/components/services/OfferScene';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { useAssistant } from '@/components/assistant/assistantContext';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { useGetProjects } from '@/hooks/useGetProjects';
 import { DEMOS, OFFERS, STEPS } from '@/data/services';
 import { useT } from '@/i18n/LanguageContext';
@@ -52,8 +51,7 @@ const Prompt = ({ id }) => {
 const Steps = () => {
   const t = useT();
   const ref = useRef(null);
-  const { recruiter } = useUIMode();
-  const still = useReducedMotion() || recruiter;
+  const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 

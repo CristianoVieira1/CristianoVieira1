@@ -1,19 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { IconSearch, IconBrandGithub, IconArrowUpRight } from '@tabler/icons-react';
+import { IconSearch } from '@tabler/icons-react';
 import { motion } from 'framer-motion';
 import ProjectCard from '@/components/projects/ProjectCard';
 import ProjectModal from '@/components/projects/ProjectModal';
-import Magnetic from '@/components/core/Magnetic';
 import { useGetProjects } from '@/hooks/useGetProjects';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
-import { PERSON } from '@/data/profile';
 
 const Projects = () => {
   const { projects } = useGetProjects();
-  const { client } = useUIMode();
   const t = useT();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
@@ -70,7 +66,7 @@ const Projects = () => {
             {t(copy.projects.title)} <span className="gradient-text">{t(copy.projects.titleEm)}</span>
           </h1>
           <p className="page-lead" data-reveal data-reveal-delay={140}>
-            {t(client ? copy.projects.clientLead : copy.projects.lead)}
+            {t(copy.projects.lead)}
           </p>
         </div>
 
@@ -115,30 +111,6 @@ const Projects = () => {
             >
               <span>{t(copy.projects.reset)}</span>
             </button>
-          </div>
-        )}
-
-        {!client && (
-          <div className="gh-cta" data-reveal>
-            <div className="gh-cta__text">
-              <IconBrandGithub size={26} className="gh-cta__icon" />
-              <div>
-                <h3 className="gh-cta__title">{t(copy.projects.githubTitle)}</h3>
-                <p className="gh-cta__sub">{t(copy.projects.githubLead)}</p>
-              </div>
-            </div>
-            <Magnetic strength={0.35}>
-              <a
-                href={PERSON.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--primary btn--lg"
-                data-cursor-label="GitHub"
-              >
-                <span>{t(copy.projects.githubCta)}</span>
-                <IconArrowUpRight size={19} />
-              </a>
-            </Magnetic>
           </div>
         )}
       </section>
@@ -231,38 +203,8 @@ const Projects = () => {
           padding: 5rem 0;
           color: var(--ink-mute);
         }
-        .gh-cta {
-          margin-top: clamp(3rem, 7vw, 5rem);
-          padding: clamp(1.6rem, 4vw, 2.6rem);
-          border: 1px solid var(--line);
-          border-radius: var(--radius-lg);
-          background:
-            radial-gradient(120% 140% at 0% 0%, rgba(255, 138, 61, 0.08), transparent 55%),
-            radial-gradient(120% 140% at 100% 100%, rgba(255, 178, 107, 0.08), transparent 55%),
-            var(--bg-elev);
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1.8rem;
-          flex-wrap: wrap;
-        }
-        .gh-cta__text {
-          display: flex;
-          align-items: flex-start;
-          gap: 1rem;
-          max-width: 60ch;
-        }
-        .gh-cta__icon { color: var(--cyan); flex-shrink: 0; margin-top: 0.2rem; }
-        .gh-cta__title {
-          font-family: var(--font-display);
-          font-size: clamp(1.3rem, 3vw, 1.8rem);
-          letter-spacing: -0.01em;
-          margin-bottom: 0.35rem;
-        }
-        .gh-cta__sub { color: var(--ink-dim); line-height: 1.55; }
         @media (max-width: 640px) {
-          .gh-cta { flex-direction: column; align-items: flex-start; }
-        }
+          }
         @media (max-width: 980px) {
           .grid-3 { grid-template-columns: repeat(2, 1fr); }
         }

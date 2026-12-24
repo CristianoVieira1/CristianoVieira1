@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useCallback, useState } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -6,28 +6,23 @@ import Seo from '@/components/seo/Seo';
 import SmoothScroll from '@/components/core/SmoothScroll';
 import CustomCursor from '@/components/core/CustomCursor';
 import Grain from '@/components/core/Grain';
-import Preloader from '@/components/core/Preloader';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import GameProvider from '@/components/game/GameProvider';
-import UIModeProvider from '@/components/core/UIModeProvider';
-import { useUIMode } from '@/components/core/uiModeContext';
-import PlayMode from '@/components/game/PlayMode';
-import CheatCode from '@/components/game/CheatCode';
+import Opening from '@/components/core/Opening';
+import { OpeningContext } from '@/components/core/openingContext';
 import CinemaCut from '@/components/core/CinemaCut';
 import AssistantProvider from '@/components/assistant/AssistantProvider';
 import Assistant from '@/components/assistant/Assistant';
 import useScrollReveal from '@/hooks/useScrollReveal';
 
-const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
 const Projects = lazy(() => import('./pages/Projects'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Certifications = lazy(() => import('./pages/Certifications'));
 const Recommendations = lazy(() => import('./pages/Recommendations'));
+const Resume = lazy(() => import('./pages/Resume'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const Terminal = lazy(() => import('./pages/Terminal'));
 
 const pageVariants = {
   initial: { opacity: 0, y: 24 },
@@ -41,9 +36,6 @@ const Page = ({ children }) => (
   </motion.div>
 );
 
-/** Quem quer um projeto tem a página de vendas como início. */
-const Start = () => (useUIMode().client ? <Navigate to="/servicos" replace /> : <Home />);
-
 const AnimatedRoutes = () => {
   const location = useLocation();
   useScrollReveal();
@@ -52,15 +44,17 @@ const AnimatedRoutes = () => {
     <AnimatePresence mode="wait">
       <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Page><Start /></Page>} />
-          <Route path="/servicos" element={<Page><Services /></Page>} />
-          <Route path="/services" element={<Navigate to="/servicos" replace />} />
+          <Route path="/" element={<Page><Services /></Page>} />
+          {/* Endereços antigos, já divulgados ou salvos por alguém. */}
+          {['/servicos', '/services', '/terminal'].map(path => (
+            <Route key={path} path={path} element={<Navigate to="/" replace />} />
+          ))}
           <Route path="/projects" element={<Page><Projects /></Page>} />
           <Route path="/about" element={<Page><About /></Page>} />
           <Route path="/certifications" element={<Page><Certifications /></Page>} />
           <Route path="/recommendations" element={<Page><Recommendations /></Page>} />
           <Route path="/contact" element={<Page><Contact /></Page>} />
-          <Route path="/terminal" element={<Page><Terminal /></Page>} />
+          <Route path="/curriculo" element={<Page><Resume /></Page>} />
           <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       </Suspense>
@@ -69,32 +63,29 @@ const AnimatedRoutes = () => {
 };
 
 function App() {
-  const [loaded, setLoaded] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const open = useCallback(() => setOpened(true), []);
 
   return (
     <BrowserRouter>
       <Seo />
-      <UIModeProvider>
-      <GameProvider>
-      <AssistantProvider>
-        <Preloader onDone={() => setLoaded(true)} />
-        <CustomCursor />
-        <Grain />
-        <CinemaCut />
+      <OpeningContext.Provider value={opened}>
+        <AssistantProvider>
+          <Opening onOpen={open} />
+          <CustomCursor />
+          <Grain />
+          <CinemaCut />
 
-        <SmoothScroll>
-          <Navbar />
-          <PlayMode />
-          <CheatCode />
-          <main style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.6s var(--ease-power3-out)' }}>
-            <AnimatedRoutes />
-          </main>
-          <Footer />
-        </SmoothScroll>
-        {loaded && <Assistant />}
-      </AssistantProvider>
-      </GameProvider>
-      </UIModeProvider>
+          <SmoothScroll>
+            <Navbar />
+            <main>
+              <AnimatedRoutes />
+            </main>
+            <Footer />
+          </SmoothScroll>
+          {opened && <Assistant />}
+        </AssistantProvider>
+      </OpeningContext.Provider>
     </BrowserRouter>
   );
 }

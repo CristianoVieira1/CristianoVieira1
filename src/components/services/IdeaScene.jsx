@@ -8,7 +8,6 @@ import {
   useTransform,
 } from 'framer-motion';
 import { resolveAssetPath } from '@/components/utils/paths';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { projects } from '@/data/projects';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
@@ -105,10 +104,9 @@ const Scene = ({ onCover }) => {
 };
 
 const IdeaScene = ({ onCover }) => {
-  const { recruiter } = useUIMode();
   const reduced = useReducedMotion();
   // Quem pediu menos movimento vê os mesmos projetos na seção mais abaixo.
-  return reduced || recruiter ? null : <Scene onCover={onCover} />;
+  return reduced ? null : <Scene onCover={onCover} />;
 };
 
 export default IdeaScene;

@@ -1,13 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
 import { IconHome, IconBriefcase, IconMail } from '@tabler/icons-react';
 import Magnetic from '@/components/core/Magnetic';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 
 const NotFound = () => {
   const { pathname } = useLocation();
-  const { recruiter } = useUIMode();
   const t = useT();
 
   return (
@@ -41,11 +39,6 @@ const NotFound = () => {
             <IconMail size={18} />
           </Link>
         </div>
-        {!recruiter && (
-          <p className="nf__hint" data-reveal>
-            {t(copy.notFound.hint)}
-          </p>
-        )}
       </div>
 
       <style>{`
@@ -114,19 +107,6 @@ const NotFound = () => {
           flex-wrap: wrap;
           justify-content: center;
           margin-top: 0.8rem;
-        }
-        .nf__hint {
-          margin-top: 1.4rem;
-          font-size: 0.85rem;
-          color: var(--ink-mute);
-          font-family: var(--font-mono);
-        }
-        .nf__hint kbd {
-          padding: 0.12rem 0.45rem;
-          border-radius: 6px;
-          border: 1px solid var(--line-strong);
-          background: rgba(255, 255, 255, 0.04);
-          color: var(--cyan);
         }
         @media (prefers-reduced-motion: reduce) {
           .nf__orb { animation: none; }

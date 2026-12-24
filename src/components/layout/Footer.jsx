@@ -5,18 +5,15 @@ import {
   IconBrandWhatsapp,
   IconMail,
   IconArrowUpRight,
-  IconTerminal2,
 } from '@tabler/icons-react';
 import Magnetic from '@/components/core/Magnetic';
 import { useAssistant } from '@/components/assistant/assistantContext';
-import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 import { PERSON, ROLE } from '@/data/profile';
 
 const Footer = () => {
   const year = new Date().getFullYear();
-  const { recruiter, client } = useUIMode();
   const { openAssistant } = useAssistant();
   const t = useT();
 
@@ -38,21 +35,14 @@ const Footer = () => {
             <span className="gradient-text">{t(copy.footer.titleB)}</span>
           </h2>
           <Magnetic strength={0.3}>
-            {client ? (
-              <button
-                type="button"
-                className="btn btn--primary btn--lg"
-                onClick={() => openAssistant()}
-              >
-                <span>{t(copy.nav.quote)}</span>
-                <IconArrowUpRight size={19} />
-              </button>
-            ) : (
-              <Link to="/contact" className="btn btn--primary btn--lg">
-                <span>{t(copy.footer.cta)}</span>
-                <IconArrowUpRight size={19} />
-              </Link>
-            )}
+            <button
+              type="button"
+              className="btn btn--primary btn--lg"
+              onClick={() => openAssistant()}
+            >
+              <span>{t(copy.nav.quote)}</span>
+              <IconArrowUpRight size={19} />
+            </button>
           </Magnetic>
         </div>
 
@@ -86,19 +76,14 @@ const Footer = () => {
                 <Icon size={20} />
               </a>
             ))}
-            {!recruiter && !client && (
-              <Link
-                to="/terminal"
-                className="footer__social"
-                aria-label={t(copy.footer.terminal)}
-                title={t(copy.footer.terminal)}
-              >
-                <IconTerminal2 size={20} />
-              </Link>
-            )}
           </div>
 
-          <p className="footer__copy">© {year} — {t(copy.footer.stack)}</p>
+          <p className="footer__copy">
+            © {year} ·{' '}
+            <Link to="/curriculo" className="footer__resume">
+              {t(copy.nav.resume)}
+            </Link>
+          </p>
         </div>
       </div>
 
@@ -179,6 +164,8 @@ const Footer = () => {
           border-color: var(--cyan);
           transform: translateY(-4px);
         }
+        .footer__resume { display: inline-block; padding-block: 0.6rem; }
+        .footer__resume:hover { color: var(--amber); }
         .footer__copy {
           font-size: 0.82rem;
           color: #dfe3f0;
