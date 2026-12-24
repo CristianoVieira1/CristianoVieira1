@@ -7,8 +7,8 @@ const home = {
     en: 'Custom websites, apps and software | Cristiano Borges',
   },
   description: {
-    pt: 'Criação de sites, aplicativos e sistemas com Cristiano Borges. Atendimento em todo o Brasil, com destaque para Canela e Gramado, na Serra Gaúcha, RS.',
-    en: 'Custom websites, mobile apps and software by Cristiano Borges. Remote delivery across Brazil, including Canela and Gramado in Rio Grande do Sul.',
+    pt: 'Criação de sites, aplicativos e sistemas com Cristiano Borges. Atendimento remoto em todo o Brasil.',
+    en: 'Custom websites, mobile apps and software by Cristiano Borges. Remote delivery across Brazil.',
   },
 };
 

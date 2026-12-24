@@ -4,8 +4,8 @@ const faq = (q, a) => ({ q, a });
 const REMOTE = faq(
   L('Você atende a minha cidade?', 'Do you work with my city?'),
   L(
-    'Sim. O trabalho é remoto, para todo o Brasil, com destaque para Canela, Gramado e Porto Alegre, no Rio Grande do Sul.',
-    'Yes. The work is remote, anywhere in Brazil, including Canela, Gramado and Porto Alegre in Rio Grande do Sul.'
+    'Sim. O trabalho é remoto, para todo o Brasil.',
+    'Yes. The work is remote, anywhere in Brazil.'
   )
 );
 const PRICE = faq(
@@ -27,7 +27,7 @@ export const LANDINGS = [
       'Professional websites for your business | Cristiano Borges'
     ),
     description: L(
-      'Criação de sites, landing pages e cardápios pensados para o celular, com WhatsApp e estrutura para o Google. Canela, Gramado, Porto Alegre e todo o Brasil.',
+      'Criação de sites, landing pages e cardápios pensados para o celular, com WhatsApp e estrutura para o Google. Atendimento em todo o Brasil.',
       'Websites, landing pages and menus designed for phones, with WhatsApp and a structure for Google. Remote across Brazil.'
     ),
     intro: L(

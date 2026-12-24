@@ -105,12 +105,12 @@ export const EDUCATION = [
       en: 'Systems Analysis and Development',
     },
     date: { pt: 'dez 2021 — dez 2023', en: 'Dec 2021 — Dec 2023' },
-    location: { pt: 'Porto Alegre, Brasil', en: 'Porto Alegre, Brazil' },
+    location: { pt: 'Brasil', en: 'Brazil' },
   },
   {
     school: 'Wizard by Pearson',
     degree: { pt: 'Inglês', en: 'English' },
     date: { pt: 'set 2025 — nov 2026', en: 'Sep 2025 — Nov 2026' },
-    location: { pt: 'Porto Alegre, Brasil', en: 'Porto Alegre, Brazil' },
+    location: { pt: 'Brasil', en: 'Brazil' },
   },
 ];

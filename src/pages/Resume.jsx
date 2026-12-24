@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import {
   IconBrandGithub,
   IconBrandLinkedin,
-  IconDownload,
   IconMail,
   IconMapPin,
   IconSchool,
@@ -24,11 +23,7 @@ const Resume = () => {
         <p className="rhero__bio">{t(BIO)[0]}</p>
 
         <div className="rhero__actions">
-          <a href={PERSON.cvPath} download={PERSON.cvFile} className="btn btn--primary btn--lg">
-            <IconDownload size={18} />
-            <span>{t(copy.resume.resume)}</span>
-          </a>
-          <Link to="/contact" className="btn btn--ghost btn--lg">
+          <Link to="/contact" className="btn btn--primary btn--lg">
             <IconMail size={18} />
             <span>{t(copy.resume.contact)}</span>
           </Link>

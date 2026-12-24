@@ -13,8 +13,8 @@ export const copy = {
   },
   resume: {
     eyebrow: L(
-      'Desenvolvedor de Software Sênior — Porto Alegre, Brasil',
-      'Senior Software Developer — Porto Alegre, Brazil'
+      'Desenvolvedor de Software Sênior — Atendimento remoto',
+      'Senior Software Developer — Working remotely'
     ),
     resume: L('Baixar currículo', 'Download résumé'),
     contact: L('Contato', 'Contact'),
@@ -120,7 +120,7 @@ export const copy = {
     email: L('E-mail', 'Email'),
     whatsapp: L('WhatsApp', 'WhatsApp'),
     based: L('Base', 'Based in'),
-    location: L('Porto Alegre, Brasil', 'Porto Alegre, Brazil'),
+    location: L('Brasil', 'Brazil'),
     formTitle: L('Enviar uma mensagem', 'Send a message'),
     name: L('Nome', 'Name'),
     subject: L('Assunto', 'Subject'),
@@ -140,8 +140,8 @@ export const copy = {
     titleA: L('Boas ideias merecem', 'Good ideas deserve'),
     titleB: L('ser bem construídas.', 'to be built well.'),
     colophon: L(
-      'Desenvolvedor de software em Porto Alegre. Apps, sites e sistemas com React Native, React e Next.js — atendimento remoto em todo o Brasil.',
-      'Software developer in Porto Alegre. Apps, websites and systems with React Native, React and Next.js — remote delivery across Brazil.'
+      'Desenvolvedor de software. Apps, sites e sistemas com React Native, React e Next.js — atendimento remoto em todo o Brasil.',
+      'Software developer. Apps, websites and systems with React Native, React and Next.js — remote delivery across Brazil.'
     ),
   },
   notFound: {

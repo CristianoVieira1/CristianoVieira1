@@ -93,7 +93,7 @@ export const DEMOS = [
   {
     id: 'barber',
     label: L('Barbearia', 'Barbershop'),
-    brand: 'Do Porto',
+    brand: 'Dom Bento',
     title: L('Corte bom começa na hora certa.', 'A good cut starts on time.'),
     action: L('Agendar horário', 'Book a slot'),
     items: ['09:00', '10:30', '11:15', '14:00', '15:45', '17:30'],
@@ -102,7 +102,7 @@ export const DEMOS = [
   {
     id: 'food',
     label: L('Restaurante', 'Restaurant'),
-    brand: 'Cantina da Serra',
+    brand: 'Cantina Bella',
     title: L('Massa feita hoje, na sua mesa.', 'Pasta made today, on your table.'),
     action: L('Pedir agora', 'Order now'),
     items: [

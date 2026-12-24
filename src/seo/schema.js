@@ -18,8 +18,6 @@ export function personJsonLd() {
     telephone: '+5551998884446',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Porto Alegre',
-      addressRegion: 'Rio Grande do Sul',
       addressCountry: 'BR',
     },
     sameAs: [PERSON.linkedin, PERSON.github],
@@ -29,10 +27,6 @@ export function personJsonLd() {
 }
 
 const serviceAreas = [
-  { '@type': 'City', name: 'Canela' },
-  { '@type': 'City', name: 'Gramado' },
-  { '@type': 'City', name: 'Porto Alegre' },
-  { '@type': 'State', name: 'Rio Grande do Sul' },
   { '@type': 'Country', name: 'Brasil' },
 ];
 

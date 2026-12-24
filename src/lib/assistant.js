@@ -24,7 +24,7 @@ export const SLOTS = {
   business: {
     label: L('Negócio', 'Business'),
     ask: L('Qual é o seu negócio?', 'What is your business?'),
-    hint: L('Ex.: barbearia em Canela', 'E.g. barbershop in Canela'),
+    hint: L('Ex.: barbearia de bairro', 'E.g. neighbourhood barbershop'),
   },
   need: {
     label: L('Precisa resolver', 'Needs to solve'),
