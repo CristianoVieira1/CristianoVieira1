@@ -462,11 +462,6 @@
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.sv-offer__price {
-  margin-top: 0.9rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
 .sv-offer__lead {
   margin-block: 0.9rem 1.2rem;
   max-width: 42ch;

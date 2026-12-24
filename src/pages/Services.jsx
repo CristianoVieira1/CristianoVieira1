@@ -129,7 +129,6 @@ const Services = () => {
             >
               <div className="sv-offer__copy">
                 <h3 className="display">{t(offer.name)}</h3>
-                <p className="sv-offer__price">{t(offer.price)}</p>
                 <p className="sv-offer__lead">{t(offer.lead)}</p>
                 <ul>
                   {offer.items.map(item => (

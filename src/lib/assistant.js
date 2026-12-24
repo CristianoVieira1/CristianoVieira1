@@ -1,4 +1,3 @@
-import { SITE_PRICE } from '@/data/services';
 import { PERSON } from '@/data/profile';
 import { pick } from '@/i18n/LanguageContext';
 
@@ -47,12 +46,12 @@ export const SLOTS = {
   },
   budget: {
     label: L('Investimento', 'Budget'),
-    ask: L('Quanto você pensa em investir?', 'How much are you thinking of investing?'),
+    ask: L(
+      'Você já tem um valor em mente? Se tiver, pode escrever aqui.',
+      'Do you already have a budget in mind? If so, write it here.'
+    ),
     options: [
-      { id: 'low', label: L('Até R$ 1 mil', 'Up to R$ 1,000') },
-      { id: 'mid', label: L('R$ 1 mil a R$ 3 mil', 'R$ 1,000 to R$ 3,000') },
-      { id: 'high', label: L('Acima de R$ 3 mil', 'Over R$ 3,000') },
-      { id: 'unsure', label: L('Quero uma sugestão', 'I would like a suggestion') },
+      { id: 'unsure', label: L('Prefiro receber uma proposta', 'I would rather get a proposal') },
     ],
   },
   name: {
@@ -122,8 +121,8 @@ const FAQ = [
   {
     rule: /(quanto (custa|fica|sai|cobra|e)|preco|valor|how much|price|cost)/,
     answer: L(
-      `Sites ficam na faixa de ${SITE_PRICE.pt}. Aplicações e apps dependem do que entra no projeto, e o Cristiano fecha o valor antes de começar.`,
-      `Websites are in the ${SITE_PRICE.en} range. Web and mobile apps depend on what is included, and Cristiano sets the price before starting.`
+      'O valor depende do que entra no projeto. O Cristiano analisa seu pedido e combina o valor com você antes de começar.',
+      'The price depends on what goes into the project. Cristiano reviews your request and agrees the price with you before starting.'
     ),
   },
   {
@@ -171,36 +170,14 @@ export function answerLabel(slot, value, lang) {
   return option ? pick(lang, option.label) : value;
 }
 
-function recommendation({ type, budget, name }, lang) {
+function recommendation({ type, name }, lang) {
   const hi = lang === 'en' ? `Done, ${name}. ` : `Pronto, ${name}. `;
-  const smallBudget = budget === 'low' || budget === 'mid';
   let advice;
 
   if (type === 'site') {
-    advice =
-      budget === 'low'
-        ? L(
-            'Para essa faixa, eu começaria por uma página única: quem você é, o que oferece e um botão de WhatsApp. Dá para crescer depois.',
-            'For that budget, I would start with a single page: who you are, what you offer and a WhatsApp button. It can grow later.'
-          )
-        : L(
-            `Um site profissional atende bem. A faixa é de ${SITE_PRICE.pt}, conforme páginas e conteúdo.`,
-            `A professional website fits well. The range is ${SITE_PRICE.en}, depending on pages and content.`
-          );
-  } else if (type === 'app' && smallBudget) {
     advice = L(
-      'Aplicativo de loja costuma passar dessa faixa. Vale considerar primeiro uma aplicação web, que abre no celular sem instalar.',
-      'A store app usually goes beyond that budget. Consider a web app first: it opens on phones with nothing to install.'
-    );
-  } else if (type === 'shop' && smallBudget) {
-    advice = L(
-      'Um bom começo é um catálogo com pedido pelo WhatsApp. Pagamento online pode entrar numa segunda etapa.',
-      'A good start is a catalogue with orders through WhatsApp. Online payment can come in a second stage.'
-    );
-  } else if (type === 'system' && smallBudget) {
-    advice = L(
-      'Eu começaria pela rotina que mais toma seu tempo, numa versão enxuta, e deixaria o resto para depois.',
-      'I would start with the routine that takes most of your time, in a lean version, and leave the rest for later.'
+      'Um bom site mostra logo quem você é, o que oferece e como chamar no WhatsApp. O Cristiano analisa o pedido e combina os detalhes com você.',
+      'A good website quickly shows who you are, what you offer and how to reach you on WhatsApp. Cristiano reviews the request and agrees the details with you.'
     );
   } else if (type === 'unsure') {
     advice = L(
@@ -209,8 +186,8 @@ function recommendation({ type, budget, name }, lang) {
     );
   } else {
     advice = L(
-      'Já dá para o Cristiano avaliar o escopo e responder com valor e prazo.',
-      'Cristiano can now assess the scope and reply with a price and deadline.'
+      'Já dá para o Cristiano avaliar o escopo e conversar com você sobre valor e prazo.',
+      'Cristiano can now assess the scope and talk to you about price and timing.'
     );
   }
   return hi + pick(lang, advice);

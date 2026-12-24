@@ -86,7 +86,7 @@ const CustomCursor = () => {
           height: 9px;
           border-radius: 50%;
           background: var(--cyan);
-          box-shadow: 0 0 14px rgba(255, 138, 61, 0.55);
+          box-shadow: 0 0 0 2px rgba(7, 8, 13, 0.7), 0 0 14px rgba(255, 138, 61, 0.55);
           pointer-events: none;
           will-change: transform;
           transition:

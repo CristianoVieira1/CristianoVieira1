@@ -1,14 +1,9 @@
 const L = (pt, en) => ({ pt, en });
 
-/** Faixa publicada para sites. Aparece na página de serviços e no assistente. */
-export const SITE_PRICE = L('R$ 1 mil a R$ 3 mil', 'R$ 1,000 to R$ 3,000');
-const QUOTE = L('Sob orçamento', 'Custom quote');
-
 export const OFFERS = [
   {
     id: 'site',
     name: L('Sites profissionais', 'Professional websites'),
-    price: SITE_PRICE,
     lead: L(
       'Para o cliente encontrar você, entender o que você faz e chamar no WhatsApp.',
       'So customers can find you, understand what you do and message you on WhatsApp.'
@@ -27,7 +22,6 @@ export const OFFERS = [
   {
     id: 'system',
     name: L('Aplicações rápidas', 'Quick web apps'),
-    price: QUOTE,
     lead: L(
       'Para tirar uma rotina da planilha ou do caderno e colocar numa tela simples.',
       'To move a routine out of a spreadsheet or notebook and into one simple screen.'
@@ -43,7 +37,6 @@ export const OFFERS = [
   {
     id: 'app',
     name: L('Aplicativos Android e iOS', 'Android and iOS apps'),
-    price: QUOTE,
     lead: L(
       'Minha especialidade: mais de 7 anos criando produtos web e mobile.',
       'My specialty: more than 7 years building web and mobile products.'

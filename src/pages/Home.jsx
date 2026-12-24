@@ -59,7 +59,6 @@ const Home = () => {
                 data-reveal-delay={i * 80}
               >
                 <span className="home-offer__name display">{t(offer.name)}</span>
-                <span className="home-offer__price">{t(offer.price)}</span>
                 <IconArrowUpRight size={26} />
               </Link>
             ))}
@@ -163,7 +162,7 @@ const Home = () => {
         .home-offer {
           position: relative;
           display: grid;
-          grid-template-columns: 1fr auto 26px;
+          grid-template-columns: 1fr 26px;
           align-items: center;
           gap: 1.5rem;
           padding: 1.7rem 0;
@@ -181,14 +180,11 @@ const Home = () => {
         }
         .home-offer > * { position: relative; transition: transform 0.45s var(--ease-out), color 0.3s ease; }
         .home-offer__name { font-size: clamp(1.5rem, 4vw, 2.8rem); }
-        .home-offer__price { color: var(--ink-dim); }
         .home-offer:hover::before, .home-offer:focus-visible::before { clip-path: inset(0 0 0 0 round 18px); }
         .home-offer:hover > *, .home-offer:focus-visible > * { color: #07080d; }
         .home-offer:hover .home-offer__name { transform: translateX(10px); }
         @media (max-width: 640px) {
-          .home-offer { grid-template-columns: 1fr 26px; gap: 0.3rem 1rem; }
-          .home-offer__price { grid-row: 2; }
-          .home-offer svg { grid-column: 2; grid-row: 1 / span 2; }
+          .home-offer { grid-template-columns: 1fr 26px; gap: 1rem; }
         }
 
         .voice {
