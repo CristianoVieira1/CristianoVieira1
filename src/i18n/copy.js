@@ -158,6 +158,11 @@ export const copy = {
       'Marketplace, fintech, operação em campo, edtech e e-commerce. Cada case descreve o problema, a minha participação e o que foi entregue — sem métrica inventada.',
       'Marketplace, fintech, field operations, edtech and e-commerce. Each case describes the problem, my role and what shipped — without invented metrics.'
     ),
+    clientLead: L(
+      'Aplicativos, lojas, sistemas e sites em que já trabalhei. Abra um projeto para ver o que foi feito e, se quiser algo parecido, peça o seu.',
+      'Apps, stores, systems and websites I have worked on. Open a project to see what was done and, if you want something similar, ask for yours.'
+    ),
+    wantOne: L('Quero algo parecido', 'I want something similar'),
     search: L('Buscar projetos…', 'Search projects…'),
     empty: L('Nenhum projeto combina com esse filtro.', 'No projects match your filters.'),
     reset: L('Limpar filtros', 'Reset filters'),
@@ -224,6 +229,7 @@ export const copy = {
       'Your mail client should be open. I will reply shortly.'
     ),
     another: L('Enviar outra', 'Send another'),
+    subjectClient: L('Pedido de orçamento', 'Quote request'),
     subjectFallback: L('Contato pelo portfólio', 'Portfolio enquiry'),
   },
   footer: {

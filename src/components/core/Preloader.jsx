@@ -70,7 +70,7 @@ const Scene = ({ id }) => {
 const Preloader = ({ onDone }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { setRecruiter, enter, reveal } = useUIMode();
+  const { setRecruiter, setClient, enter, reveal } = useUIMode();
   const { lang } = useLang();
   const reduced = useReducedMotion();
   const boot = copy.preloader;
@@ -90,7 +90,9 @@ const Preloader = ({ onDone }) => {
   };
 
   useEffect(() => {
-    if (direct) finish();
+    if (!direct) return;
+    setClient(true);
+    finish();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [direct]);
 
@@ -108,12 +110,13 @@ const Preloader = ({ onDone }) => {
       if (chosen) return;
       setChosen(id);
       setRecruiter(id === 'recruiter');
+      setClient(id === 'hire');
       // Em "hire" a home ainda está saindo da tela: só libera o 3D no fim.
       if (id === 'hire') navigate('/servicos');
       else enter();
       setTimeout(() => setDone(true), 650);
     },
-    [chosen, enter, navigate, setRecruiter]
+    [chosen, enter, navigate, setClient, setRecruiter]
   );
 
   useEffect(() => {
@@ -206,7 +209,7 @@ const Preloader = ({ onDone }) => {
                         className={`ent-card ent-card--${choice.id} ${
                           chosen === choice.id ? 'is-picked' : ''
                         }`}
-                        onPointerEnter={choice.id === 'explorer' ? warmScene : undefined}
+                        onPointerEnter={choice.id === 'recruiter' ? undefined : warmScene}
                         onClick={() => choose(choice.id)}
                         disabled={Boolean(chosen)}
                         initial={reduced ? false : { opacity: 0, y: 44 }}

@@ -17,17 +17,22 @@ const LINK_DEFS = [
   { to: '/contact', key: 'contact' },
 ];
 
+// Para quem quer um projeto, o início já é a página de serviços.
+const CLIENT_LINK_DEFS = LINK_DEFS.filter(link => link.key !== 'home').map(link =>
+  link.key === 'services' ? { ...link, key: 'home' } : link
+);
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const { active: playing, toggle: togglePlay } = useGame();
-  const { recruiter, toggleRecruiter } = useUIMode();
+  const { recruiter, toggleRecruiter, client } = useUIMode();
   const { lang, toggle: toggleLang } = useLang();
   const { openAssistant } = useAssistant();
   const t = useT();
-  const selling = location.pathname === '/servicos';
-  const links = LINK_DEFS.map(link => ({ ...link, label: t(copy.nav[link.key]) }));
+  const selling = client || location.pathname === '/servicos';
+  const links = (client ? CLIENT_LINK_DEFS : LINK_DEFS).map(link => ({ ...link, label: t(copy.nav[link.key]) }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -44,7 +49,7 @@ const Navbar = () => {
     <>
       <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="nav__inner container">
-          <Link to="/" className="nav__brand" aria-label={t(copy.nav.home)}>
+          <Link to={client ? '/servicos' : '/'} className="nav__brand" aria-label={t(copy.nav.home)}>
             <span className="nav__mark">{PERSON.initials}</span>
             <span className="nav__name">{PERSON.shortName}</span>
           </Link>
@@ -63,7 +68,7 @@ const Navbar = () => {
           </nav>
 
           <div className="nav__cta">
-            {!recruiter && (
+            {!recruiter && !client && (
               <button
                 className={`nav__game ${playing ? 'is-on' : ''}`}
                 onClick={togglePlay}
@@ -122,7 +127,7 @@ const Navbar = () => {
               {link.label}
             </NavLink>
           ))}
-          {!recruiter && (
+          {!recruiter && !client && (
             <NavLink
               to="/terminal"
               className="mobile-menu__link"
@@ -132,15 +137,30 @@ const Navbar = () => {
               {t(copy.nav.terminal)}
             </NavLink>
           )}
-          <a
-            href={PERSON.cvPath}
-            download={PERSON.cvFile}
-            className="mobile-menu__link"
-            style={{ transitionDelay: `${0.08 + (links.length + 1) * 0.06}s` }}
-          >
-            <span className="mobile-menu__idx">↗</span>
-            {t(copy.nav.resume)}
-          </a>
+          {client ? (
+            <button
+              type="button"
+              className="mobile-menu__link mobile-menu__link--btn"
+              style={{ transitionDelay: `${0.08 + links.length * 0.06}s` }}
+              onClick={() => {
+                setOpen(false);
+                openAssistant();
+              }}
+            >
+              <span className="mobile-menu__idx">↗</span>
+              {t(copy.nav.quote)}
+            </button>
+          ) : (
+            <a
+              href={PERSON.cvPath}
+              download={PERSON.cvFile}
+              className="mobile-menu__link"
+              style={{ transitionDelay: `${0.08 + (links.length + 1) * 0.06}s` }}
+            >
+              <span className="mobile-menu__idx">↗</span>
+              {t(copy.nav.resume)}
+            </a>
+          )}
           <button
             className="mobile-menu__link mobile-menu__link--btn"
             style={{ transitionDelay: `${0.08 + (links.length + 2) * 0.06}s` }}
@@ -149,17 +169,19 @@ const Navbar = () => {
             <span className="mobile-menu__idx">{lang === 'pt' ? 'EN' : 'PT'}</span>
             {lang === 'pt' ? 'English' : 'Português'}
           </button>
-          <button
-            className="mobile-menu__link mobile-menu__link--btn"
-            style={{ transitionDelay: `${0.08 + (links.length + 3) * 0.06}s` }}
-            onClick={() => {
-              toggleRecruiter();
-              setOpen(false);
-            }}
-          >
-            <span className="mobile-menu__idx">{recruiter ? '✦' : '▤'}</span>
-            {recruiter ? t(copy.nav.cinematic) : t(copy.nav.recruiter)}
-          </button>
+          {!client && (
+            <button
+              className="mobile-menu__link mobile-menu__link--btn"
+              style={{ transitionDelay: `${0.08 + (links.length + 3) * 0.06}s` }}
+              onClick={() => {
+                toggleRecruiter();
+                setOpen(false);
+              }}
+            >
+              <span className="mobile-menu__idx">{recruiter ? '✦' : '▤'}</span>
+              {recruiter ? t(copy.nav.cinematic) : t(copy.nav.recruiter)}
+            </button>
+          )}
         </nav>
       </div>
 

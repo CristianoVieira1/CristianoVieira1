@@ -6,6 +6,8 @@ export const UIModeContext = createContext({
   recruiter: false,
   setRecruiter: () => {},
   toggleRecruiter: () => {},
+  client: false,
+  setClient: () => {},
   entered: false,
   enter: () => {},
   revealed: false,

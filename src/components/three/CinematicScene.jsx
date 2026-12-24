@@ -100,7 +100,7 @@ function useIsCompact() {
 }
 
 /* The persistent canvas. `progress` is a ref (0..1) driven by the page scroll. */
-const CinematicScene = ({ progress }) => {
+const CinematicScene = ({ progress, paused = false }) => {
   const pointer = useRef({ x: 0, y: 0 });
   const wrapRef = useRef(null);
   const [visible, setVisible] = useState(true);
@@ -134,7 +134,7 @@ const CinematicScene = ({ progress }) => {
     <div className="cine-canvas" aria-hidden="true" ref={wrapRef}>
       <Canvas
         dpr={q.dpr}
-        frameloop={visible ? 'always' : 'never'}
+        frameloop={visible && !paused ? 'always' : 'never'}
         camera={{ position: [0, 0, 6], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {

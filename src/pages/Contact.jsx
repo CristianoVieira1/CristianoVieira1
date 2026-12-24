@@ -11,11 +11,13 @@ import {
   IconLoader2,
 } from '@tabler/icons-react';
 import Magnetic from '@/components/core/Magnetic';
+import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 import { PERSON } from '@/data/profile';
 
 const Contact = () => {
+  const { client } = useUIMode();
   const t = useT();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle');
@@ -39,7 +41,7 @@ const Contact = () => {
     setStatus('sending');
     // No backend — hand off to the user's mail client and show confirmation.
     const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    const subject = encodeURIComponent(form.subject || `${t(copy.contact.subjectFallback)} — ${form.name}`);
+    const subject = encodeURIComponent(form.subject || `${t(client ? copy.contact.subjectClient : copy.contact.subjectFallback)} — ${form.name}`);
     setTimeout(() => {
       window.location.href = `mailto:${PERSON.email}?subject=${subject}&body=${body}`;
       setStatus('sent');

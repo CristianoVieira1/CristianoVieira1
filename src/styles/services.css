@@ -1,6 +1,19 @@
 /* ---- Página de serviços ---- */
 .sv {
   overflow-x: clip;
+  isolation: isolate;
+}
+.sv-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  animation: sv-stars-in 1.6s ease both;
+}
+@keyframes sv-stars-in {
+  from {
+    opacity: 0;
+  }
 }
 .sv-hero {
   display: grid;
@@ -872,4 +885,18 @@
 body.recruiter-mode .sv *,
 body.recruiter-mode .asst-mark i {
   animation: none !important;
+}
+
+/* Texto pequeno direto sobre as estrelas */
+body:not(.recruiter-mode) :is(.sv-hero__lead, .sv-how__head p, .sv-steps p) {
+  color: #dfe3f0;
+  text-shadow:
+    0 0 6px #05060d,
+    0 0 14px #05060d,
+    0 0 22px #05060d;
+}
+@media (max-width: 860px) {
+  .sv-stars {
+    opacity: 0.45;
+  }
 }

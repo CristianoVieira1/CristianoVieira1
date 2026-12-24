@@ -33,6 +33,20 @@ export const BIO = {
   ],
 };
 
+/** A mesma história, contada para quem quer contratar. */
+export const CLIENT_BIO = {
+  pt: [
+    'Sou Cristiano Borges Vieira, desenvolvedor de software sênior, com mais de 7 anos de experiência. Crio sites, sistemas e aplicativos para Android e iOS.',
+    'Já trabalhei em produtos de empresas, startups e projetos independentes, em áreas como varejo, finanças e operação em campo.',
+    'No seu projeto, você fala direto comigo, do primeiro contato à publicação. Moro em Porto Alegre e atendo todo o Brasil a distância.',
+  ],
+  en: [
+    'I am Cristiano Borges Vieira, a senior software developer with more than 7 years of experience. I build websites, systems and apps for Android and iOS.',
+    'I have worked on products for companies, startups and independent projects, in areas such as retail, finance and field operations.',
+    'On your project you talk directly to me, from first contact to launch. I live in Porto Alegre and work remotely across Brazil.',
+  ],
+};
+
 export const STATS = [
   { value: '7+', label: { pt: 'anos criando produtos', en: 'years building products' } },
   { value: '12', label: { pt: 'produtos no portfólio', en: 'products in the portfolio' } },

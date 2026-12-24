@@ -7,7 +7,10 @@ import {
 } from '@tabler/icons-react';
 import CineTitle from '@/components/core/CineTitle';
 import AvatarPortrait from '@/components/common/AvatarPortrait';
-import { BIO } from '@/data/profile';
+import OfferLinks from '@/components/services/OfferLinks';
+import { useAssistant } from '@/components/assistant/assistantContext';
+import { useUIMode } from '@/components/core/uiModeContext';
+import { BIO, CLIENT_BIO } from '@/data/profile';
 import { SKILLS } from '@/data/skills';
 import { EXPERIENCE, EDUCATION } from '@/data/experience';
 import { RECOMMENDATIONS } from '@/data/recommendations';
@@ -16,6 +19,8 @@ import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 
 const About = () => {
+  const { client } = useUIMode();
+  const { openAssistant } = useAssistant();
   const t = useT();
   const showCreds = RECOMMENDATIONS.length > 0 || CERTIFICATIONS.length > 0;
   return (
@@ -41,7 +46,7 @@ const About = () => {
         </div>
 
         <div className="about-bio">
-          {t(BIO).map((p, i) => (
+          {t(client ? CLIENT_BIO : BIO).map((p, i) => (
             <p key={i} className="about-bio__p" data-reveal data-reveal-delay={i * 80}>
               {p}
             </p>
@@ -60,28 +65,39 @@ const About = () => {
         </article>
       </section>
 
-      {/* Skills */}
-      <section className="section container">
-        <div className="section-head">
-          <div>
-            <span className="section-index" data-reveal>
-              {t(copy.about.skillsIndex)}
-            </span>
-            <h2 className="section-title" data-reveal data-reveal-delay={80}>
-              {t(copy.about.skillsTitle)}
-            </h2>
-          </div>
-        </div>
+      {client && (
+        <section className="section container">
+          <h2 className="section-title" style={{ marginBottom: '2.5rem' }} data-reveal>
+            {t(copy.services.offersTitle)}
+          </h2>
+          <OfferLinks onPick={type => openAssistant({ preset: { type } })} />
+        </section>
+      )}
 
-        <div className="skills">
-          {SKILLS.map((group, i) => (
-            <article className="skill-group" key={group.title.pt} data-reveal data-reveal-delay={(i % 2) * 90}>
-              <h3>{t(group.title)}</h3>
-              <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </section>
+      {/* Skills */}
+      {!client && (
+        <section className="section container">
+          <div className="section-head">
+            <div>
+              <span className="section-index" data-reveal>
+                {t(copy.about.skillsIndex)}
+              </span>
+              <h2 className="section-title" data-reveal data-reveal-delay={80}>
+                {t(copy.about.skillsTitle)}
+              </h2>
+            </div>
+          </div>
+
+          <div className="skills">
+            {SKILLS.map((group, i) => (
+              <article className="skill-group" key={group.title.pt} data-reveal data-reveal-delay={(i % 2) * 90}>
+                <h3>{t(group.title)}</h3>
+                <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Experience */}
       <section className="section container">
@@ -160,35 +176,37 @@ const About = () => {
       )}
 
       {/* Education */}
-      <section className="section container">
-        <div className="section-head">
-          <div>
-            <span className="section-index" data-reveal>
-              {t(copy.about.eduIndex)}
-            </span>
-            <h2 className="section-title" data-reveal data-reveal-delay={80}>
-              {t(copy.about.eduTitle)}
-            </h2>
-          </div>
-        </div>
-
-        <div className="edu">
-          {EDUCATION.map(e => (
-            <div className="edu__item" key={e.school} data-reveal>
-              <span className="edu__icon">
-                <IconSchool size={24} />
+      {!client && (
+        <section className="section container">
+          <div className="section-head">
+            <div>
+              <span className="section-index" data-reveal>
+                {t(copy.about.eduIndex)}
               </span>
-              <div className="edu__body">
-                <h3 className="edu__degree">{t(e.degree)}</h3>
-                <p className="edu__school">{e.school}</p>
-                <p className="edu__meta">
-                  <IconMapPin size={14} /> {t(e.location)} &nbsp;·&nbsp; {t(e.date)}
-                </p>
-              </div>
+              <h2 className="section-title" data-reveal data-reveal-delay={80}>
+                {t(copy.about.eduTitle)}
+              </h2>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+
+          <div className="edu">
+            {EDUCATION.map(e => (
+              <div className="edu__item" key={e.school} data-reveal>
+                <span className="edu__icon">
+                  <IconSchool size={24} />
+                </span>
+                <div className="edu__body">
+                  <h3 className="edu__degree">{t(e.degree)}</h3>
+                  <p className="edu__school">{e.school}</p>
+                  <p className="edu__meta">
+                    <IconMapPin size={14} /> {t(e.location)} &nbsp;·&nbsp; {t(e.date)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <style>{`
         .about-head {

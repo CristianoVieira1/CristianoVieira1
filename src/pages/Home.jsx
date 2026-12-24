@@ -5,11 +5,11 @@ import CinematicStage from '@/components/home/CinematicStage';
 import RecruiterHero from '@/components/home/RecruiterHero';
 import GitHubActivity from '@/components/home/GitHubActivity';
 import ProjectCard from '@/components/projects/ProjectCard';
+import OfferLinks from '@/components/services/OfferLinks';
 import Marquee from '@/components/common/Marquee';
 import { useGetProjects } from '@/hooks/useGetProjects';
 import { useUIMode } from '@/components/core/uiModeContext';
 import { MARQUEE_TECH } from '@/data/skills';
-import { OFFERS } from '@/data/services';
 import { RECOMMENDATIONS } from '@/data/recommendations';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
@@ -49,20 +49,7 @@ const Home = () => {
               <IconArrowUpRight size={17} />
             </Link>
           </div>
-          <div>
-            {OFFERS.map((offer, i) => (
-              <Link
-                key={offer.id}
-                to="/servicos"
-                className="home-offer"
-                data-reveal
-                data-reveal-delay={i * 80}
-              >
-                <span className="home-offer__name display">{t(offer.name)}</span>
-                <IconArrowUpRight size={26} />
-              </Link>
-            ))}
-          </div>
+          <OfferLinks />
         </section>
       )}
 
@@ -159,33 +146,6 @@ const Home = () => {
 
       <style>{`
         .home-offers { padding-bottom: 0; }
-        .home-offer {
-          position: relative;
-          display: grid;
-          grid-template-columns: 1fr 26px;
-          align-items: center;
-          gap: 1.5rem;
-          padding: 1.7rem 0;
-          border-top: 1px solid var(--line-strong);
-        }
-        .home-offer:last-child { border-bottom: 1px solid var(--line-strong); }
-        .home-offer::before {
-          content: '';
-          position: absolute;
-          inset: -1px calc(var(--gutter) * -0.5);
-          border-radius: 18px;
-          background: var(--grad-ice);
-          clip-path: inset(50% 0 50% 0 round 18px);
-          transition: clip-path 0.45s var(--ease-out);
-        }
-        .home-offer > * { position: relative; transition: transform 0.45s var(--ease-out), color 0.3s ease; }
-        .home-offer__name { font-size: clamp(1.5rem, 4vw, 2.8rem); }
-        .home-offer:hover::before, .home-offer:focus-visible::before { clip-path: inset(0 0 0 0 round 18px); }
-        .home-offer:hover > *, .home-offer:focus-visible > * { color: #07080d; }
-        .home-offer:hover .home-offer__name { transform: translateX(10px); }
-        @media (max-width: 640px) {
-          .home-offer { grid-template-columns: 1fr 26px; gap: 1rem; }
-        }
 
         .voice {
           display: flex;

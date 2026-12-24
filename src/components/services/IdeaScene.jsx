@@ -1,5 +1,12 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { resolveAssetPath } from '@/components/utils/paths';
 import { useUIMode } from '@/components/core/uiModeContext';
 import { projects } from '@/data/projects';
@@ -32,11 +39,14 @@ const Column = ({ items, index, progress }) => {
  * Plano-sequência preso à rolagem: um ponto de luz se abre como a íris de uma
  * câmera, sobrevoa os projetos e termina de frente para eles.
  */
-const Scene = () => {
+const Scene = ({ onCover }) => {
   const t = useT();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.4 });
+
+  // Com a íris toda aberta, o que está atrás da cena não aparece.
+  useMotionValueEvent(p, 'change', value => onCover?.(value > 0.45 && value < 0.98));
 
   const iris = useTransform(p, [0.08, 0.42], [0, 76]);
   const clipPath = useTransform(iris, r => `circle(${r}% at 50% 56%)`);
@@ -94,11 +104,11 @@ const Scene = () => {
   );
 };
 
-const IdeaScene = () => {
+const IdeaScene = ({ onCover }) => {
   const { recruiter } = useUIMode();
   const reduced = useReducedMotion();
   // Quem pediu menos movimento vê os mesmos projetos na seção mais abaixo.
-  return reduced || recruiter ? null : <Scene />;
+  return reduced || recruiter ? null : <Scene onCover={onCover} />;
 };
 
 export default IdeaScene;

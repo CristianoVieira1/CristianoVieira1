@@ -15,6 +15,10 @@ export default function UIModeProvider({ children }) {
     }
   });
 
+  // Visitors who came for a project: every page sells, and home is /servicos.
+  const [wantsProject, setClient] = useState(false);
+  const client = wantsProject && !recruiter;
+
   // The 3D stage waits for this, so visitors who pick another path never load it.
   const [entered, setEntered] = useState(false);
   const enter = useCallback(() => setEntered(true), []);
@@ -35,14 +39,21 @@ export default function UIModeProvider({ children }) {
     }
   }, []);
 
-  const toggleRecruiter = useCallback(
-    () => setRecruiter(!recruiter),
-    [recruiter, setRecruiter]
-  );
+  const toggleRecruiter = useCallback(() => setRecruiter(!recruiter), [recruiter, setRecruiter]);
 
   const value = useMemo(
-    () => ({ recruiter, setRecruiter, toggleRecruiter, entered, enter, revealed, reveal }),
-    [recruiter, setRecruiter, toggleRecruiter, entered, enter, revealed, reveal]
+    () => ({
+      recruiter,
+      setRecruiter,
+      toggleRecruiter,
+      client,
+      setClient,
+      entered,
+      enter,
+      revealed,
+      reveal,
+    }),
+    [recruiter, setRecruiter, toggleRecruiter, client, entered, enter, revealed, reveal]
   );
   return <UIModeContext.Provider value={value}>{children}</UIModeContext.Provider>;
 }

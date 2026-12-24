@@ -11,6 +11,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import GameProvider from '@/components/game/GameProvider';
 import UIModeProvider from '@/components/core/UIModeProvider';
+import { useUIMode } from '@/components/core/uiModeContext';
 import PlayMode from '@/components/game/PlayMode';
 import CheatCode from '@/components/game/CheatCode';
 import CinemaCut from '@/components/core/CinemaCut';
@@ -40,6 +41,9 @@ const Page = ({ children }) => (
   </motion.div>
 );
 
+/** Quem quer um projeto tem a página de vendas como início. */
+const Start = () => (useUIMode().client ? <Navigate to="/servicos" replace /> : <Home />);
+
 const AnimatedRoutes = () => {
   const location = useLocation();
   useScrollReveal();
@@ -48,7 +52,7 @@ const AnimatedRoutes = () => {
     <AnimatePresence mode="wait">
       <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Page><Home /></Page>} />
+          <Route path="/" element={<Page><Start /></Page>} />
           <Route path="/servicos" element={<Page><Services /></Page>} />
           <Route path="/services" element={<Navigate to="/servicos" replace />} />
           <Route path="/projects" element={<Page><Projects /></Page>} />

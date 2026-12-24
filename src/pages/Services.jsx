@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { IconArrowUp, IconArrowUpRight, IconCheck } from '@tabler/icons-react';
 import CineTitle from '@/components/core/CineTitle';
+import StarField from '@/components/services/StarField';
 import IdeaScene from '@/components/services/IdeaScene';
 import SiteBuilder from '@/components/services/SiteBuilder';
 import OfferScene from '@/components/services/OfferScene';
@@ -85,6 +86,7 @@ const Services = () => {
   const navigate = useNavigate();
   const { openAssistant } = useAssistant();
   const { projects } = useGetProjects();
+  const [covered, setCovered] = useState(false);
   const [demo, setDemo] = useState(0);
   const selectDemo = useCallback(i => setDemo(i), []);
   const shown = useMemo(
@@ -94,6 +96,7 @@ const Services = () => {
 
   return (
     <div className="sv">
+      <StarField paused={covered} />
       <div className="aurora" aria-hidden="true" />
 
       <section className="sv-hero container">
@@ -122,7 +125,7 @@ const Services = () => {
         <SiteBuilder index={demo} onSelect={selectDemo} />
       </section>
 
-      <IdeaScene />
+      <IdeaScene onCover={setCovered} />
 
       <section className="section container">
         <h2 className="section-title sv-h2" data-reveal>

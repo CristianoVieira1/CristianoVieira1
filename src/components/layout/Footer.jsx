@@ -8,6 +8,7 @@ import {
   IconTerminal2,
 } from '@tabler/icons-react';
 import Magnetic from '@/components/core/Magnetic';
+import { useAssistant } from '@/components/assistant/assistantContext';
 import { useUIMode } from '@/components/core/uiModeContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
@@ -15,7 +16,8 @@ import { PERSON, ROLE } from '@/data/profile';
 
 const Footer = () => {
   const year = new Date().getFullYear();
-  const { recruiter } = useUIMode();
+  const { recruiter, client } = useUIMode();
+  const { openAssistant } = useAssistant();
   const t = useT();
 
   const socials = [
@@ -36,10 +38,21 @@ const Footer = () => {
             <span className="gradient-text">{t(copy.footer.titleB)}</span>
           </h2>
           <Magnetic strength={0.3}>
-            <Link to="/contact" className="btn btn--primary btn--lg">
-              <span>{t(copy.footer.cta)}</span>
-              <IconArrowUpRight size={19} />
-            </Link>
+            {client ? (
+              <button
+                type="button"
+                className="btn btn--primary btn--lg"
+                onClick={() => openAssistant()}
+              >
+                <span>{t(copy.nav.quote)}</span>
+                <IconArrowUpRight size={19} />
+              </button>
+            ) : (
+              <Link to="/contact" className="btn btn--primary btn--lg">
+                <span>{t(copy.footer.cta)}</span>
+                <IconArrowUpRight size={19} />
+              </Link>
+            )}
           </Magnetic>
         </div>
 
@@ -73,7 +86,7 @@ const Footer = () => {
                 <Icon size={20} />
               </a>
             ))}
-            {!recruiter && (
+            {!recruiter && !client && (
               <Link
                 to="/terminal"
                 className="footer__social"
