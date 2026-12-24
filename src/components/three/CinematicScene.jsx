@@ -100,7 +100,7 @@ function useIsCompact() {
 }
 
 /* The persistent canvas. `progress` is a ref (0..1) driven by the page scroll. */
-const CinematicScene = ({ progress, paused = false }) => {
+const CinematicScene = ({ progress, paused = false, glow }) => {
   const pointer = useRef({ x: 0, y: 0 });
   const wrapRef = useRef(null);
   const [visible, setVisible] = useState(true);
@@ -155,7 +155,7 @@ const CinematicScene = ({ progress, paused = false }) => {
           <pointLight position={[-5, -3, 2]} intensity={35} color="#ffb26b" />
           <pointLight position={[0, -4, -4]} intensity={28} color="#ffb26b" />
 
-          {q.shader && <AuroraBackdrop pointer={pointer} reduced={prefersReduced} />}
+          {q.shader && <AuroraBackdrop pointer={pointer} reduced={prefersReduced} glow={glow} />}
           <ParticleOrb progress={progress} compact={isCompact} count={q.orb} />
           <Particles count={q.particles} />
           <Rig pointer={pointer} progress={progress} compact={isCompact} />

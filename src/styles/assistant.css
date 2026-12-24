@@ -245,7 +245,7 @@
   font: inherit;
 }
 .asst__form input::placeholder {
-  color: #8c94ab;
+  color: #a4acc2;
 }
 .asst__form input:focus {
   outline: none;

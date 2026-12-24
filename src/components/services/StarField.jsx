@@ -18,7 +18,8 @@ const StarField = ({ paused }) => {
   return (
     <div className="sv-stars" aria-hidden="true">
       <Suspense fallback={null}>
-        <CinematicScene progress={progress} paused={paused} />
+        {/* Brilho baixo: aqui há texto pequeno sobre o fundo em toda a página. */}
+        <CinematicScene progress={progress} paused={paused} glow={0.09} />
       </Suspense>
     </div>
   );

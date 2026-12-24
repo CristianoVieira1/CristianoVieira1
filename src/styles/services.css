@@ -69,7 +69,7 @@
   font: inherit;
 }
 .sv-prompt input::placeholder {
-  color: #8c94ab;
+  color: #a4acc2;
 }
 .sv-prompt button {
   display: grid;

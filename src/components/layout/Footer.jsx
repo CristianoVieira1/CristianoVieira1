@@ -105,7 +105,8 @@ const Footer = () => {
       <style>{`
         .footer {
           position: relative;
-          padding-block: clamp(4rem, 10vw, 7rem) 2.5rem;
+          /* Embaixo sobra espaço para o botão flutuante do assistente. */
+          padding-block: clamp(4rem, 10vw, 7rem) 7rem;
           margin-top: 4rem;
           border-top: 1px solid var(--line);
           background: linear-gradient(180deg, transparent, rgba(255, 178, 107, 0.05));
@@ -118,6 +119,10 @@ const Footer = () => {
           gap: 1.5rem;
           padding-block: clamp(2rem, 6vw, 4rem);
         }
+        .footer .eyebrow {
+          color: #dfe3f0;
+          text-shadow: 0 0 5px #05060d, 0 0 10px #05060d, 0 0 18px #05060d;
+        }
         .footer__big {
           font-size: clamp(2.4rem, 8vw, 5.5rem);
           line-height: 0.98;
@@ -126,7 +131,8 @@ const Footer = () => {
           max-width: 64ch;
           margin: 2rem auto 0;
           text-align: center;
-          color: var(--ink-mute);
+          color: #dfe3f0;
+          text-shadow: 0 0 5px #05060d, 0 0 10px #05060d, 0 0 18px #05060d;
           font-size: 0.9rem;
           line-height: 1.6;
         }
@@ -150,7 +156,8 @@ const Footer = () => {
         }
         .footer__role {
           font-size: 0.85rem;
-          color: var(--ink-mute);
+          color: #dfe3f0;
+          text-shadow: 0 0 5px #05060d, 0 0 10px #05060d, 0 0 18px #05060d;
         }
         .footer__socials {
           display: flex;
@@ -174,7 +181,8 @@ const Footer = () => {
         }
         .footer__copy {
           font-size: 0.82rem;
-          color: var(--ink-mute);
+          color: #dfe3f0;
+          text-shadow: 0 0 5px #05060d, 0 0 10px #05060d, 0 0 18px #05060d;
           font-family: var(--font-mono);
         }
       `}</style>

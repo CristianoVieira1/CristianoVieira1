@@ -27,6 +27,7 @@ const fragmentShader = /* glsl */ `
   uniform vec3  uColorMid; // periwinkle
   uniform vec3  uColorB;   // amber
   uniform vec3  uBase;     // near-black
+  uniform float uGlow;
 
   float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -80,13 +81,13 @@ const fragmentShader = /* glsl */ `
     col *= smoothstep(0.95, 0.2, d) * 0.9 + 0.1;
 
     // Global dim so the crystal and headline stay dominant.
-    col *= 0.62;
+    col *= uGlow;
 
     gl_FragColor = vec4(col, 1.0);
   }
 `;
 
-export default function AuroraBackdrop({ pointer, reduced = false }) {
+export default function AuroraBackdrop({ pointer, reduced = false, glow = 0.62 }) {
   const matRef = useRef();
 
   const uniforms = useMemo(
@@ -97,8 +98,9 @@ export default function AuroraBackdrop({ pointer, reduced = false }) {
       uColorMid: { value: new THREE.Color('#ffb26b') },
       uColorB: { value: new THREE.Color('#ffb26b') },
       uBase: { value: new THREE.Color('#05060d') },
+      uGlow: { value: glow },
     }),
-    []
+    [glow]
   );
 
   useFrame((_, delta) => {
