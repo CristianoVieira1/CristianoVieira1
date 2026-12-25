@@ -62,6 +62,7 @@ export const copy = {
     edit: L('Corrigir', 'Edit'),
     whatsapp: L('Enviar pelo WhatsApp', 'Send on WhatsApp'),
     email: L('Enviar por e-mail', 'Send by email'),
+    direct: L('Falar direto no WhatsApp', 'Chat directly on WhatsApp'),
   },
   projects: {
     eyebrow: L('Portfólio', 'Portfolio'),

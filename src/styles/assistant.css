@@ -284,3 +284,20 @@
     padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Atalho para quem prefere não responder às perguntas. */
+.asst__direct {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: #4ade80;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.asst__direct:hover {
+  background: rgba(74, 222, 128, 0.08);
+}

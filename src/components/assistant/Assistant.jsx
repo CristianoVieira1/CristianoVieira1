@@ -133,6 +133,18 @@ const Assistant = () => {
               </button>
             </header>
 
+            {!(done || chat.handoff) && (
+              <a
+                className="asst__direct"
+                href={whatsappLink(chat.answers, lang)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconBrandWhatsapp size={18} />
+                {t(copy.assistant.direct)}
+              </a>
+            )}
+
             <div
               className="asst__log"
               ref={logRef}
