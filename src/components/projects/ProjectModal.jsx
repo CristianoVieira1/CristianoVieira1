@@ -1,11 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  IconX,
-  IconArrowUpRight,
-  IconArrowLeft,
-  IconArrowRight,
-} from '@tabler/icons-react';
+import { IconX, IconArrowUpRight, IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 import { resolveAssetPath } from '@/components/utils/paths';
 import { pauseSmoothScroll, resumeSmoothScroll } from '@/components/core/SmoothScroll';
 import { useAssistant } from '@/components/assistant/assistantContext';
@@ -19,8 +14,7 @@ const pad = n => String(n).padStart(2, '0');
 const Stage = ({ project }) => {
   const [err, setErr] = useState(false);
   const ref = useRef(null);
-  const img =
-    err || !project.image ? project.fallbackImage : resolveAssetPath(project.image);
+  const img = err || !project.image ? project.fallbackImage : resolveAssetPath(project.image);
 
   const tilt = e => {
     if (e.pointerType !== 'mouse') return;
@@ -142,42 +136,44 @@ const ProjectModal = ({ project, projects = [], onSelect, onClose }) => {
             <Stage project={project} />
 
             <div className="case__info">
-              <p className="case__meta">
-                <span>{t(copy.projects.cats[project.category]) || project.category}</span>
-                {project.date && <span>{project.date}</span>}
-              </p>
+              <div className="case__text">
+                <p className="case__meta">
+                  <span>{t(copy.projects.cats[project.category]) || project.category}</span>
+                  {project.date && <span>{project.date}</span>}
+                </p>
 
-              <h2 className="case__title display">
-                {project.title.split(' ').map((word, i) => (
-                  <span key={`${word}-${i}`} style={{ '--i': i }}>
-                    {word}{' '}
-                  </span>
-                ))}
-              </h2>
+                <h2 className="case__title display">
+                  {project.title.split(' ').map((word, i) => (
+                    <span key={`${word}-${i}`} style={{ '--i': i }}>
+                      {word}{' '}
+                    </span>
+                  ))}
+                </h2>
 
-              <p className="case__desc">{project.longDescription || project.description}</p>
+                <p className="case__desc">{project.longDescription || project.description}</p>
 
-              {project.features?.length > 0 && (
-                <>
-                  <span className="case__label">{t(copy.projects.highlights)}</span>
-                  <ol className="case__features">
-                    {project.features.map((f, i) => (
-                      <li key={f} style={{ '--i': i }}>
-                        <em>{pad(i + 1)}</em>
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </>
-              )}
+                {project.features?.length > 0 && (
+                  <>
+                    <span className="case__label">{t(copy.projects.highlights)}</span>
+                    <ol className="case__features">
+                      {project.features.map((f, i) => (
+                        <li key={f} style={{ '--i': i }}>
+                          <em>{pad(i + 1)}</em>
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
 
-              <ul className="case__tech">
-                {(project.technologies || []).map((tech, i) => (
-                  <li key={tech} style={{ '--i': i }}>
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+                <ul className="case__tech">
+                  {(project.technologies || []).map((tech, i) => (
+                    <li key={tech} style={{ '--i': i }}>
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               <div className="case__actions">
                 <button

@@ -191,10 +191,17 @@
 
 /* ---- Ficha ---- */
 .case__info {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-block: 1.5rem 0.5rem;
+}
+/* Só o texto rola: o botão de pedido fica sempre à vista abaixo dele. */
+.case__text {
+  flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-top: 1.5rem;
 }
 .case__meta {
   display: flex;
@@ -284,15 +291,11 @@
   animation: case-rise 0.6s calc(1.2s + var(--i) * 0.08s) var(--ease-out) both;
 }
 .case__actions {
+  flex: none;
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
-  /* O botão de pedido fica sempre à vista no rodapé da ficha. */
-  position: sticky;
-  bottom: 0;
-  padding-block: 1.4rem 1rem;
-  margin-top: -1.4rem;
-  background: radial-gradient(70% 90% at 30% 70%, rgba(5, 6, 13, 0.9), transparent);
+  padding-block: 0.4rem 0.6rem;
   animation: case-rise 0.7s 1.35s var(--ease-out) both;
 }
 
@@ -346,8 +349,11 @@
     max-height: calc(42dvh - 3rem);
   }
   .case__info {
+    display: block;
+    padding-block: 0.5rem 1.5rem;
+  }
+  .case__text {
     overflow: visible;
-    padding-top: 0.5rem;
   }
   .case__actions .btn {
     flex: 1;
