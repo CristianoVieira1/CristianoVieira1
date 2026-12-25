@@ -1,26 +1,30 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { IconArrowUp, IconArrowUpRight, IconCheck } from '@tabler/icons-react';
 import CineTitle from '@/components/core/CineTitle';
 import StarField from '@/components/services/StarField';
 import IdeaScene from '@/components/services/IdeaScene';
-import SiteBuilder from '@/components/services/SiteBuilder';
+import HeroStage from '@/components/home/HeroStage';
+import { useTypedHint } from '@/components/home/useTypedHint';
+import { HINTS } from '@/data/home';
 import OfferScene from '@/components/services/OfferScene';
-import ProjectCard from '@/components/projects/ProjectCard';
+import Manifesto from '@/components/home/Manifesto';
+import Tidy from '@/components/home/Tidy';
+import Reel from '@/components/home/Reel';
+import { Faq, Finale } from '@/components/home/Closing';
 import { useAssistant } from '@/components/assistant/assistantContext';
-import { useGetProjects } from '@/hooks/useGetProjects';
 import { DEMOS, OFFERS, STEPS } from '@/data/services';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 import '@/styles/services.css';
-
-const SHOWN_PROJECTS = ['jobtto', 'otica', 'apotiguar'];
+import '@/styles/home.css';
 
 const Prompt = ({ id }) => {
   const t = useT();
   const { openAssistant } = useAssistant();
   const [text, setText] = useState('');
+  const hints = useMemo(() => HINTS.map(t), [t]);
+  const hint = useTypedHint(hints, t(copy.services.promptHint));
 
   const submit = e => {
     e.preventDefault();
@@ -36,7 +40,7 @@ const Prompt = ({ id }) => {
           id={id}
           value={text}
           onChange={e => setText(e.target.value)}
-          placeholder={t(copy.services.promptHint)}
+          placeholder={hint}
           maxLength={600}
           autoComplete="off"
         />
@@ -81,49 +85,42 @@ const Steps = () => {
 
 const Services = () => {
   const t = useT();
-  const navigate = useNavigate();
   const { openAssistant } = useAssistant();
-  const { projects } = useGetProjects();
   const [covered, setCovered] = useState(false);
   const [demo, setDemo] = useState(0);
   const selectDemo = useCallback(i => setDemo(i), []);
-  const shown = useMemo(
-    () => SHOWN_PROJECTS.map(id => projects.find(p => p.id === id)).filter(Boolean),
-    [projects]
-  );
 
   return (
     <div className="sv">
       <StarField paused={covered} />
       <div className="aurora" aria-hidden="true" />
 
-      <section className="sv-hero container">
-        <div className="sv-hero__copy">
-          <h1 className="display">
-            <span className="sv-hero__first">
-              <CineTitle>{t(copy.services.titleA)}</CineTitle>
-            </span>{' '}
-            <CineTitle className="gradient-text" after={t(copy.services.titleA)}>
-              {t(copy.services.titleB)}
-            </CineTitle>
-          </h1>
-          <p className="sv-hero__lead">{t(copy.services.lead)}</p>
-          <Prompt id="sv-prompt-top" />
-          <button
-            type="button"
-            className="sv-link"
-            onClick={() =>
-              openAssistant({ preset: { type: 'site', business: t(DEMOS[demo].label) } })
-            }
-          >
-            {t(copy.services.likeThis)} {t(DEMOS[demo].label).toLowerCase()}
-            <IconArrowUpRight size={17} />
-          </button>
-        </div>
-        <SiteBuilder index={demo} onSelect={selectDemo} />
-      </section>
+      <HeroStage demo={demo} onSelect={selectDemo}>
+        <h1 className="display">
+          <span className="sv-hero__first">
+            <CineTitle>{t(copy.services.titleA)}</CineTitle>
+          </span>{' '}
+          <CineTitle className="gradient-text" after={t(copy.services.titleA)}>
+            {t(copy.services.titleB)}
+          </CineTitle>
+        </h1>
+        <p className="sv-hero__lead">{t(copy.services.lead)}</p>
+        <Prompt id="sv-prompt-top" />
+        <button
+          type="button"
+          className="sv-link"
+          onClick={() =>
+            openAssistant({ preset: { type: 'site', business: t(DEMOS[demo].label) } })
+          }
+        >
+          {t(copy.services.likeThis)} {t(DEMOS[demo].label).toLowerCase()}
+          <IconArrowUpRight size={17} />
+        </button>
+      </HeroStage>
 
+      <Manifesto />
       <IdeaScene onCover={setCovered} />
+      <Tidy />
 
       <section className="section container">
         <h2 className="section-title sv-h2" data-reveal>
@@ -162,6 +159,8 @@ const Services = () => {
         </div>
       </section>
 
+      <Reel />
+
       <section className="section container sv-how">
         <div className="sv-how__head">
           <h2 className="section-title" data-reveal>
@@ -174,32 +173,8 @@ const Services = () => {
         <Steps />
       </section>
 
-      <section className="section container">
-        <div className="section-head">
-          <h2 className="section-title" data-reveal>
-            {t(copy.services.workTitle)}
-          </h2>
-          <button
-            type="button"
-            className="btn btn--ghost"
-            onClick={() => navigate('/projects')}
-            data-reveal
-          >
-            <span>{t(copy.home.allProjects)}</span>
-            <IconArrowUpRight size={17} />
-          </button>
-        </div>
-        <div className="sv-work">
-          {shown.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onOpen={p => navigate(`/projects?project=${p.id}`)}
-            />
-          ))}
-        </div>
-      </section>
+      <Faq />
+      <Finale />
     </div>
   );
 };
