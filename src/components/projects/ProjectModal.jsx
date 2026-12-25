@@ -1,112 +1,185 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   IconX,
-  IconBrandGithub,
   IconArrowUpRight,
-  IconCheck,
+  IconArrowLeft,
+  IconArrowRight,
 } from '@tabler/icons-react';
 import { resolveAssetPath } from '@/components/utils/paths';
 import { pauseSmoothScroll, resumeSmoothScroll } from '@/components/core/SmoothScroll';
 import { useAssistant } from '@/components/assistant/assistantContext';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
+import '@/styles/showcase.css';
 
-const ProjectModal = ({ project, onClose }) => {
+const pad = n => String(n).padStart(2, '0');
+
+/** Palco: a imagem inteira, numa moldura que inclina com o mouse e é varrida por luz. */
+const Stage = ({ project }) => {
   const [err, setErr] = useState(false);
+  const ref = useRef(null);
+  const img =
+    err || !project.image ? project.fallbackImage : resolveAssetPath(project.image);
+
+  const tilt = e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
+    el.style.setProperty('--rx', `${-((e.clientY - r.top) / r.height - 0.5) * 7}deg`);
+  };
+  const rest = () => {
+    ref.current?.style.setProperty('--rx', '0deg');
+    ref.current?.style.setProperty('--ry', '0deg');
+  };
+
+  return (
+    <div className="case__stage" onPointerMove={tilt} onPointerLeave={rest}>
+      <div className="case__rings" aria-hidden="true">
+        <i />
+        <i />
+      </div>
+      <figure className="case__frame" ref={ref}>
+        <img
+          src={img}
+          alt={project.imageAlt || project.title}
+          decoding="async"
+          onError={() => setErr(true)}
+        />
+        <span className="case__scan" aria-hidden="true" />
+        <span className="case__corners" aria-hidden="true" />
+      </figure>
+    </div>
+  );
+};
+
+const ProjectModal = ({ project, projects = [], onSelect, onClose }) => {
   const { openAssistant } = useAssistant();
   const t = useT();
+  const touch = useRef(null);
+  const open = Boolean(project);
+
+  const total = projects.length;
+  const index = project ? projects.findIndex(p => p.id === project.id) : -1;
+  const step = dir => {
+    if (total < 2 || index < 0) return;
+    onSelect?.(projects[(index + dir + total) % total]);
+  };
+
+  // Guarda as funções mais recentes sem religar o efeito a cada renderização.
+  const handlers = useRef({});
+  handlers.current = { onClose, step };
 
   useEffect(() => {
-    setErr(false);
-  }, [project]);
-
-  useEffect(() => {
-    const onKey = e => e.key === 'Escape' && onClose();
-    if (project) {
-      document.addEventListener('keydown', onKey);
-      document.body.style.overflow = 'hidden';
-      pauseSmoothScroll();
-    }
+    if (!open) return undefined;
+    const onKey = e => {
+      if (e.key === 'Escape') handlers.current.onClose();
+      if (e.key === 'ArrowRight') handlers.current.step(1);
+      if (e.key === 'ArrowLeft') handlers.current.step(-1);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    pauseSmoothScroll();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
       resumeSmoothScroll();
     };
-  }, [project, onClose]);
+  }, [open]);
 
-  const img = project
-    ? err
-      ? project.fallbackImage
-      : project.image
-        ? resolveAssetPath(project.image)
-        : project.fallbackImage
-    : null;
+  const swipeEnd = e => {
+    const start = touch.current;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    touch.current = null;
+  };
+
+  const bg = project?.image ? resolveAssetPath(project.image) : project?.fallbackImage;
 
   return (
     <AnimatePresence>
       {project && (
         <motion.div
-          className="pm"
+          className="case"
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.title}
           data-lenis-prevent
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: [0.25, 1, 0.5, 1] }}
-          onClick={onClose}
+          initial={{ clipPath: 'inset(50% 0% 50% 0%)', opacity: 0 }}
+          animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+          exit={{ clipPath: 'inset(50% 0% 50% 0%)', opacity: 0 }}
+          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          onTouchStart={e => {
+            touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }}
+          onTouchEnd={swipeEnd}
         >
-          <motion.div
-            className="pm__panel glass"
-            data-lenis-prevent
-            initial={{ opacity: 0, y: 60, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.97 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            onClick={e => e.stopPropagation()}
-          >
-            <button className="pm__close" onClick={onClose} aria-label={t(copy.projects.close)}>
+          <div className="case__backdrop" key={`bg-${project.id}`} aria-hidden="true">
+            <img src={bg} alt="" />
+          </div>
+          <div className="case__floor" aria-hidden="true" />
+
+          <header className="case__top">
+            <span className="case__hud">
+              <b>{t(copy.projects.caseStudy)}</b>
+              {index >= 0 && ` ${pad(index + 1)} / ${pad(total)}`}
+            </span>
+            <button
+              type="button"
+              className="case__round"
+              onClick={onClose}
+              aria-label={t(copy.projects.close)}
+              autoFocus
+            >
               <IconX size={22} />
             </button>
+          </header>
 
-            <div className="pm__media">
-              <img src={img} alt={project.imageAlt || project.title} decoding="async" onError={() => setErr(true)} />
-            </div>
+          <div className="case__scroll" key={project.id} data-lenis-prevent>
+            <Stage project={project} />
 
-            <div className="pm__body">
-              <div className="pm__tags">
-                {project.category && (
-                  <span className="tag tag--accent">
-                    {t(copy.projects.cats[project.category]) || project.category}
-                  </span>
-                )}
-                {project.date && <span className="tag">{project.date}</span>}
-              </div>
+            <div className="case__info">
+              <p className="case__meta">
+                <span>{t(copy.projects.cats[project.category]) || project.category}</span>
+                {project.date && <span>{project.date}</span>}
+              </p>
 
-              <h2 className="pm__title display">{project.title}</h2>
-              <p className="pm__desc">{project.longDescription || project.description}</p>
-
-              {project.features?.length > 0 && (
-                <div className="pm__features">
-                  <span className="eyebrow">{t(copy.projects.highlights)}</span>
-                  <ul>
-                    {project.features.map(f => (
-                      <li key={f}>
-                        <IconCheck size={16} /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="pm__tech">
-                {(project.technologies || []).map(t => (
-                  <span key={t} className="pcard__chip">
-                    {t}
+              <h2 className="case__title display">
+                {project.title.split(' ').map((word, i) => (
+                  <span key={`${word}-${i}`} style={{ '--i': i }}>
+                    {word}{' '}
                   </span>
                 ))}
-              </div>
+              </h2>
 
-              <div className="pm__actions">
+              <p className="case__desc">{project.longDescription || project.description}</p>
+
+              {project.features?.length > 0 && (
+                <>
+                  <span className="case__label">{t(copy.projects.highlights)}</span>
+                  <ol className="case__features">
+                    {project.features.map((f, i) => (
+                      <li key={f} style={{ '--i': i }}>
+                        <em>{pad(i + 1)}</em>
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+
+              <ul className="case__tech">
+                {(project.technologies || []).map((tech, i) => (
+                  <li key={tech} style={{ '--i': i }}>
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="case__actions">
                 <button
                   type="button"
                   className="btn btn--primary"
@@ -125,133 +198,48 @@ const ProjectModal = ({ project, onClose }) => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--primary"
-                  >
-                    <span>Live demo</span>
-                    <IconArrowUpRight size={17} />
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="btn btn--ghost"
                   >
-                    <IconBrandGithub size={17} />
-                    <span>{t(copy.projects.github)}</span>
+                    <span>{t(copy.projects.live)}</span>
+                    <IconArrowUpRight size={17} />
                   </a>
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <style>{`
-            .pm {
-              position: fixed;
-              inset: 0;
-              z-index: 9500;
-              display: grid;
-              place-items: center;
-              padding: 1.2rem;
-              background: rgba(4, 5, 8, 0.7);
-              backdrop-filter: blur(8px);
-              overflow: hidden;
-              overscroll-behavior: none;
-            }
-            .pm__panel {
-              position: relative;
-              width: min(860px, 100%);
-              max-height: min(90vh, 100%);
-              min-height: 0;
-              overflow-y: auto;
-              overscroll-behavior: contain;
-              border-radius: var(--radius-lg);
-            }
-            .pm__panel::-webkit-scrollbar { width: 8px; }
-            .pm__close {
-              position: absolute;
-              top: 1rem;
-              right: 1rem;
-              z-index: 2;
-              width: 42px;
-              height: 42px;
-              display: grid;
-              place-items: center;
-              border-radius: 50%;
-              background: rgba(6, 7, 11, 0.6);
-              color: var(--ink);
-              transition: all 0.7s var(--ease-power3-out);
-            }
-            .pm__close:hover {
-              background: var(--pink);
-              color: #07080d;
-            }
-            .pm__media {
-              aspect-ratio: 16 / 8;
-              overflow: hidden;
-            }
-            .pm__media img {
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-            }
-            .pm__body {
-              padding: clamp(1.5rem, 4vw, 2.6rem);
-            }
-            .pm__tags {
-              display: flex;
-              gap: 0.5rem;
-              margin-bottom: 1rem;
-            }
-            .pm__title {
-              font-size: clamp(2rem, 5vw, 3rem);
-              margin-bottom: 1rem;
-            }
-            .pm__desc {
-              color: var(--ink-dim);
-              font-size: 1.02rem;
-              line-height: 1.7;
-              margin-bottom: 1.8rem;
-            }
-            .pm__features {
-              margin-bottom: 1.8rem;
-            }
-            .pm__features ul {
-              display: grid;
-              grid-template-columns: 1fr 1fr;
-              gap: 0.7rem;
-              margin-top: 0.9rem;
-            }
-            .pm__features li {
-              display: flex;
-              align-items: flex-start;
-              gap: 0.5rem;
-              color: var(--ink-dim);
-              font-size: 0.92rem;
-            }
-            .pm__features li svg {
-              color: var(--cyan);
-              flex-shrink: 0;
-              margin-top: 3px;
-            }
-            .pm__tech {
-              display: flex;
-              flex-wrap: wrap;
-              gap: 0.5rem;
-              margin-bottom: 2rem;
-            }
-            .pm__actions {
-              display: flex;
-              gap: 0.9rem;
-              flex-wrap: wrap;
-            }
-            @media (max-width: 560px) {
-              .pm__features ul {
-                grid-template-columns: 1fr;
-              }
-            }
-          `}</style>
+          {total > 1 && index >= 0 && (
+            <nav className="case__nav">
+              <button
+                type="button"
+                className="case__round"
+                onClick={() => step(-1)}
+                aria-label={t(copy.projects.prev)}
+              >
+                <IconArrowLeft size={20} />
+              </button>
+              <div className="case__track">
+                {projects.map((p, i) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={i === index ? 'is-on' : undefined}
+                    onClick={() => onSelect?.(p)}
+                    aria-label={p.title}
+                    aria-current={i === index}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className="case__round"
+                onClick={() => step(1)}
+                aria-label={t(copy.projects.next)}
+              >
+                <IconArrowRight size={20} />
+              </button>
+            </nav>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

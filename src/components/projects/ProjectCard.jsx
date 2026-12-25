@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { IconArrowUpRight, IconBrandGithub } from '@tabler/icons-react';
+import { IconArrowUpRight } from '@tabler/icons-react';
 import { resolveAssetPath } from '@/components/utils/paths';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
@@ -47,13 +47,16 @@ const ProjectCard = ({ project, index = 0, onOpen }) => {
     >
       <div className="pcard__inner">
         <div className="pcard__media">
+          <img className="pcard__glow" src={img} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <img
+            className="pcard__shot"
             src={img}
             alt={project.imageAlt || project.title}
             loading="lazy"
             decoding="async"
             onError={() => setErr(true)}
           />
+          <div className="pcard__beam" />
           <div className="pcard__shine" />
           <div className="pcard__badges">
             {project.featured && <span className="tag tag--accent">{t(copy.projects.featured)}</span>}
@@ -77,18 +80,9 @@ const ProjectCard = ({ project, index = 0, onOpen }) => {
           </div>
 
           <div className="pcard__foot">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pcard__link"
-                onClick={e => e.stopPropagation()}
-                aria-label="GitHub"
-              >
-                <IconBrandGithub size={18} /> {t(copy.projects.github)}
-              </a>
-            )}
+            <span className="pcard__link">
+              {t(copy.projects.present)} <IconArrowUpRight size={16} />
+            </span>
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -97,7 +91,7 @@ const ProjectCard = ({ project, index = 0, onOpen }) => {
                 className="pcard__link pcard__link--accent"
                 onClick={e => e.stopPropagation()}
               >
-                Live <IconArrowUpRight size={16} />
+                {t(copy.projects.live)} <IconArrowUpRight size={16} />
               </a>
             )}
           </div>
@@ -136,13 +130,44 @@ const ProjectCard = ({ project, index = 0, onOpen }) => {
           overflow: hidden;
         }
         .pcard__media img {
+          position: absolute;
+          inset: 0;
           width: 100%;
           height: 100%;
+        }
+        .pcard__glow {
           object-fit: cover;
+          filter: blur(28px) brightness(0.55);
+          transform: scale(1.25);
+        }
+        .pcard__shot {
+          object-fit: contain;
+          padding: 0.9rem;
           transition: transform 0.7s var(--ease-out);
         }
-        .pcard:hover .pcard__media img {
-          transform: scale(1.07);
+        .pcard:hover .pcard__shot {
+          transform: scale(1.06);
+        }
+        .pcard__beam {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: -30%;
+          height: 28%;
+          background: linear-gradient(transparent, rgba(255, 178, 107, 0.3));
+          border-bottom: 1px solid var(--accent-warm);
+          opacity: 0;
+          pointer-events: none;
+        }
+        .pcard:hover .pcard__beam {
+          animation: pcard-beam 1.6s var(--ease-sine-in-out) infinite;
+        }
+        @keyframes pcard-beam {
+          0% { top: -30%; opacity: 1; }
+          100% { top: 105%; opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pcard:hover .pcard__beam { animation: none; }
         }
         .pcard__shine {
           position: absolute;
@@ -165,6 +190,9 @@ const ProjectCard = ({ project, index = 0, onOpen }) => {
           left: 1rem;
           display: flex;
           gap: 0.5rem;
+        }
+        .pcard__badges .tag {
+          background: rgba(6, 7, 11, 0.82);
         }
         .pcard__open {
           position: absolute;

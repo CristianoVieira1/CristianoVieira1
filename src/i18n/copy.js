@@ -85,7 +85,11 @@ export const copy = {
     open: L('Abrir', 'Open'),
     highlights: L('Destaques', 'Highlights'),
     close: L('Fechar', 'Close'),
-    github: L('GitHub', 'GitHub'),
+    caseStudy: L('Estudo de caso', 'Case study'),
+    present: L('Ver apresentação', 'View presentation'),
+    live: L('Ver no ar', 'Live demo'),
+    prev: L('Projeto anterior', 'Previous project'),
+    next: L('Próximo projeto', 'Next project'),
     role: L('Participação', 'Role'),
   },
   about: {

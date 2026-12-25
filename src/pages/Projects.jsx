@@ -115,7 +115,12 @@ const Projects = () => {
         )}
       </section>
 
-      <ProjectModal project={active} onClose={closeProject} />
+      <ProjectModal
+        project={active}
+        projects={filtered.some(p => p.id === active?.id) ? filtered : projects}
+        onSelect={openProject}
+        onClose={closeProject}
+      />
 
       <style>{`
         .page-top {
