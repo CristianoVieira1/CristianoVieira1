@@ -301,23 +301,3 @@
 .asst__direct:hover {
   background: rgba(74, 222, 128, 0.08);
 }
-
-/* Botão fixo do WhatsApp, no canto oposto ao do assistente. */
-.wa-float {
-  position: fixed;
-  left: clamp(1rem, 2.5vw, 2rem);
-  bottom: clamp(1rem, 2.5vw, 2rem);
-  z-index: 9400;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #04210f;
-  box-shadow: 0 14px 34px -10px rgba(37, 211, 102, 0.7);
-  transition: transform 0.3s var(--ease-out);
-}
-.wa-float:hover {
-  transform: translateY(-3px) scale(1.05);
-}

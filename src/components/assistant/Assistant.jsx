@@ -93,19 +93,6 @@ const Assistant = () => {
   return (
     <>
       {!open && (
-        <a
-          className="wa-float"
-          href={whatsappLink({}, lang)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t(copy.assistant.direct)}
-          title={t(copy.assistant.direct)}
-        >
-          <IconBrandWhatsapp size={30} />
-        </a>
-      )}
-
-      {!open && (
         <button
           ref={launcherRef}
           type="button"
