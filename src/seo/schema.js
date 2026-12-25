@@ -15,7 +15,7 @@ export function personJsonLd() {
     description:
       'Desenvolvimento de aplicativos web e mobile. Especialização em React Native e React.',
     email: `mailto:${PERSON.email}`,
-    telephone: '+555189036158',
+    telephone: '+5551989036158',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'BR',
