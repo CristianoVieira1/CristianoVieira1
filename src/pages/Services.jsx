@@ -10,6 +10,7 @@ import { HINTS } from '@/data/home';
 import OfferScene from '@/components/services/OfferScene';
 import Manifesto from '@/components/home/Manifesto';
 import Tidy from '@/components/home/Tidy';
+import Demos from '@/components/home/Demos';
 import Reel from '@/components/home/Reel';
 import { Faq, Finale } from '@/components/home/Closing';
 import { useAssistant } from '@/components/assistant/assistantContext';
@@ -119,9 +120,6 @@ const Services = () => {
       </HeroStage>
 
       <Manifesto />
-      <IdeaScene onCover={setCovered} />
-      <Tidy />
-
       <section className="section container">
         <h2 className="section-title sv-h2" data-reveal>
           {t(copy.services.offersTitle)}
@@ -158,6 +156,11 @@ const Services = () => {
           ))}
         </div>
       </section>
+
+      <Demos />
+
+      <IdeaScene onCover={setCovered} />
+      <Tidy />
 
       <Reel />
 

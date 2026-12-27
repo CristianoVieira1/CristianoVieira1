@@ -26,7 +26,7 @@ export const TIDY = {
       at: [350, 6, 7],
       text: L('Encomenda da Dona Lia', 'Order for Mrs. Lia'),
     },
-    { kind: 'sheet', col: 2, row: 0, at: [650, 60, -5], text: L('João · 51 9…', 'John · 51 9…') },
+    { kind: 'sheet', col: 2, row: 0, at: [650, 60, -5], text: L('João · pedido', 'John · order') },
     {
       kind: 'sheet',
       col: 1,
@@ -68,6 +68,52 @@ export const TIDY = {
       row: 2,
       at: [560, 370, -10],
       text: L('Entrega sexta', 'Friday delivery'),
+    },
+  ],
+};
+
+export const DEMO_SITES = {
+  title: L('Teste você mesmo', 'Try it yourself'),
+  lead: L(
+    'Demonstrações que eu fiz. Abra, peça uma pizza, marque um horário, encha a sacola. A sua pode ser assim, com a sua marca.',
+    'Demos I built. Open them, order a pizza, book a time, fill the bag. Yours can look like this, with your brand.'
+  ),
+  open: L('Abrir demonstração', 'Open demo'),
+  back: L('Voltar ao site', 'Back to site'),
+  loading: L('Carregando demonstração…', 'Loading demo…'),
+  note: L('Marcas e produtos fictícios. Os textos das demonstrações estão em português.', 'Fictional brands and products. Demo content is in Portuguese.'),
+  items: [
+    {
+      id: 'fornalha',
+      name: 'Fornalha Pizzaria',
+      text: L(
+        'Pizzaria animada com cardápio completo, meio a meio e pedido.',
+        'Animated pizzeria with full menu, half-and-half and ordering.'
+      ),
+    },
+    {
+      id: 'dombento',
+      name: 'Dom Bento Barbearia',
+      text: L(
+        'Barbearia com serviços, galeria e agendamento de horário.',
+        'Barbershop with services, gallery and time booking.'
+      ),
+    },
+    {
+      id: 'uruca',
+      name: 'Urucá',
+      text: L(
+        'Loja de maquiagem com produtos em 3D, busca, sacola e pedido.',
+        'Makeup store with 3D products, search, bag and order.'
+      ),
+    },
+    {
+      id: 'jabu',
+      name: 'Jabu',
+      text: L(
+        'Página de bebida com a lata em 3D, troca de sabor e pedido.',
+        'Drink page with a 3D can, flavour switching and ordering.'
+      ),
     },
   ],
 };

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Jabu energético</title>
+<meta name="claude:search" content="Página de lançamento de um energético fictício de frutas roxas, em português. Uma lata 3D gira com a rolagem, frutas e gelo caem pela tela, o rótulo se desenrola para leitura e a lata estoura quando é agitada. Termina em uma loja com montador de caixa e carrinho. Fundo roxo, letras arredondadas grandes e detalhes verde-limão.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jabu, energético gaseificado de jabuticaba, açaí e amora. Monte sua caixa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#loja">Ir para a loja</a>
+<div id="fundo" aria-hidden="true"></div>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header id="topo">
+  <a class="marca" href="#inicio" aria-label="Jabu, início">Jabu</a>
+  <nav aria-label="Principal">
+    <a href="#bebida">A bebida</a><a href="#rotulo">O rótulo</a><a href="#agite">Agite</a><a href="#sabores">Sabores</a>
+  </nav>
+  <button id="abrir-carrinho" class="bt claro" type="button">Carrinho <b id="conta">0</b></button>
+</header>
+
+<main>
+<section id="inicio">
+  <p class="palavra" aria-hidden="true">JABU</p>
+  <div class="txt pe">
+    <h1>Energético de fruta que nasce no tronco</h1>
+    <div>
+      <p>Jabuticaba, açaí e amora, com gás e cafeína de guaraná. Lata de 269 ml.</p>
+      <p class="acoes"><a class="bt limao" href="#loja">Montar minha caixa</a><a class="bt linha" href="#agite">Agitar a lata</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="bebida">
+  <div class="bloco" id="b1"><div class="txt">
+    <h2>Casca escura, polpa branca, muito gás</h2>
+    <p>A jabuticaba entra inteira na prensa. É a casca que dá a cor e aquele final levemente seco, então o açúcar pode ficar baixo.</p>
+    <dl class="nums"><div><dt>de suco de fruta</dt><dd>18%</dd></div><div><dt>de cafeína por lata</dt><dd>80 mg</dd></div><div><dt>calorias por lata</dt><dd>62</dd></div></dl>
+  </div></div>
+  <div class="bloco dir" id="b2"><div class="txt">
+    <h2>Sirva a 3 graus, com gelo grande</h2>
+    <p>Gelo grande derrete devagar e segura o gás. Uma rodela de limão puxa o lado ácido da amora.</p>
+    <ol class="passos"><li>Duas horas na geladeira, ou vinte minutos no gelo com sal.</li><li>Copo alto, três cubos, lata inclinada.</li><li>Beba antes de o gelo virar água.</li></ol>
+  </div></div>
+</section>
+
+<section id="rotulo"><div class="fixo"><div class="txt">
+  <h2>Leia o rótulo inteiro</h2>
+  <p>Continue rolando: ele sai da lata, abre e volta para o lugar.</p>
+</div></div></section>
+
+<section id="agite"><div class="fixo">
+  <div id="palco" aria-hidden="true"></div>
+  <div class="txt">
+    <h2 id="ag-t">Agite até estourar</h2>
+    <p id="ag-p">Segure a lata e sacuda de um lado para o outro. Ou use o botão.</p>
+    <div class="medidor"><div id="barra" role="progressbar" aria-label="Pressão na lata" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><output id="pct">0%</output></div>
+    <p class="acoes"><button id="sacudir" class="bt limao" type="button">Agitar</button><button id="som" class="bt linha" type="button" aria-pressed="true">Som ligado</button></p>
+  </div>
+</div></section>
+
+<section id="sabores"><div class="txt">
+  <div><h2>Três sabores</h2><div id="lista" role="radiogroup" aria-label="Sabor"></div></div>
+  <div id="ficha" aria-live="polite"><p id="f-desc"></p><dl id="f-notas"></dl><p><button id="f-add" class="bt limao" type="button">Colocar na caixa</button></p></div>
+</div></section>
+</main>
+
+<div class="opaco">
+<section id="loja"><div class="larg">
+  <h2>Monte sua caixa</h2>
+  <div class="grade">
+    <div class="montar">
+      <fieldset id="tamanhos"><legend>Tamanho</legend></fieldset>
+      <div id="linhas"></div>
+      <p class="acoes"><button id="completar" class="bt linha" type="button">Completar por mim</button><button id="esvaziar" class="bt linha" type="button">Esvaziar</button></p>
+    </div>
+    <div class="caixa">
+      <div id="vagas" role="img"></div>
+      <div class="fecho"><p><strong id="preco"></strong><span id="unid"></span></p><button id="adicionar" class="bt limao" type="button"></button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="duvidas"><div class="larg">
+  <h2>Antes de abrir</h2>
+  <div>
+    <details open><summary>Tem quanta cafeína?</summary><p>80 mg por lata de 269 ml, vinda do guaraná. Uma xícara de café coado tem perto disso.</p></details>
+    <details><summary>Quem deve evitar?</summary><p>Crianças, gestantes, lactantes, idosos, portadores de enfermidades e pessoas sensíveis à cafeína devem consultar o médico antes. Não misture com bebida alcoólica.</p></details>
+    <details><summary>Precisa de geladeira?</summary><p>Fechada, não. Guarde em lugar fresco e sem sol. Depois de aberta, beba no mesmo dia.</p></details>
+    <details><summary>Posso misturar sabores na caixa?</summary><p>Pode, em qualquer proporção, nas caixas de 6, 12 e 24 latas.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="larg"><p class="palavra" aria-hidden="true">JABU</p>
+  <div><nav aria-label="Rodapé"><a href="#bebida">A bebida</a><a href="#rotulo">O rótulo</a><a href="#sabores">Sabores</a><a href="#loja">Loja</a><a href="#duvidas">Dúvidas</a></nav>
+  <p>Marca, preços e dados nutricionais fictícios, criados para demonstração.</p></div>
+</div></footer>
+</div>
+
+<dialog id="carrinho" aria-labelledby="c-t">
+  <div class="cab"><h2 id="c-t">Carrinho</h2><button id="fechar" class="bt linha" type="button">Fechar</button></div>
+  <div id="itens"></div>
+  <div id="total"></div>
+</dialog>
+<p id="aviso" role="status"></p>
+
+<script src="vendor/three-0.170.0.min.js"></script>
+<script src="dados.js"></script>
+<script src="loja.js"></script>
+<script src="cena.js"></script>
+<a href="/#teste" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;padding:10px 16px;border-radius:99px;background:#05060d;color:#ffb26b;border:1px solid #ff8a3d;font:600 14px system-ui,sans-serif;text-decoration:none">← Voltar ao site do Cristiano</a></body>
+</html>

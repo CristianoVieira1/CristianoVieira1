@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dom Bento Barbearia (demonstração)</title>
+<style>
+@font-face{font-family:T;src:url(titulo.woff2)}@font-face{font-family:B;src:url(texto.woff2)}@font-face{font-family:B;font-weight:700;src:url(forte.woff2)}
+:root{--preto:#0e0f10;--couro:#17181a;--latao:#d7a85a;--osso:#f2ede3;--verm:#b3302a;--azul:#1f4f8f}
+*{box-sizing:border-box;margin:0}html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--preto);color:var(--osso);font:400 16px/1.55 B,system-ui,sans-serif}
+h1,h2,h3,.t{font-family:T,sans-serif;font-weight:400;line-height:.98;letter-spacing:.015em}
+a{color:inherit;text-decoration:none}button{font:700 .95rem B,system-ui;cursor:pointer;border:0;color:inherit;background:none}
+.btn{display:inline-block;background:var(--latao);color:#16100a;padding:13px 26px;font-weight:700;border-radius:4px;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--latao)}.btn:disabled{opacity:.35;pointer-events:none}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;padding:12px 5vw;background:rgba(14,15,16,.8);backdrop-filter:blur(10px)}
+.logo{font-family:T;font-size:1.9rem;letter-spacing:.08em;margin-right:auto}.logo b{color:var(--latao);font-weight:400}
+header nav{display:flex;gap:22px}header .btn{padding:8px 16px}
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:100px 5vw 90px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 30%;animation:zoom 18s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.14)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0e0f10cc 20%,#0e0f1000 75%),linear-gradient(transparent 60%,#0e0f10)}
+.hero>div{position:relative;z-index:1}.hero>.poste{position:absolute}
+.hero h1{font-size:clamp(4.2rem,12vw,11rem)}.hero h1 span{display:block;clip-path:inset(0 100% 0 0);animation:revela .9s cubic-bezier(.7,0,.2,1) .2s forwards}.hero h1 span+span{color:var(--latao);animation-delay:.55s}@keyframes revela{to{clip-path:inset(0 0 0 0)}}
+.hero p{max-width:28em;margin:14px 0 26px}
+.poste{position:absolute;z-index:1;right:7vw;top:18vh;width:46px;height:52vh;border-radius:30px;border:6px solid #cfd2d6;background:repeating-linear-gradient(135deg,var(--verm) 0 16px,#fff 16px 32px,var(--azul) 32px 48px,#fff 48px 64px);background-size:100% 90.5px;animation:poste 1.4s linear infinite;box-shadow:inset 10px 0 14px #0005,inset -10px 0 14px #0007,0 20px 50px #000a}
+@keyframes poste{to{background-position:0 90.5px}}
+.poste::before,.poste::after{content:'';position:absolute;left:-12px;right:-12px;height:22px;background:linear-gradient(90deg,#8a8d92,#fff,#8a8d92);border-radius:8px}.poste::before{top:-22px}.poste::after{bottom:-22px}
+.faixa{overflow:hidden;white-space:nowrap;background:var(--latao);color:#16100a;padding:10px 0}.faixa div{display:inline-block;font-family:T;font-size:1.7rem;letter-spacing:.08em;animation:corre 24s linear infinite}@keyframes corre{to{transform:translateX(-50%)}}
+section.s{padding:90px 5vw;max-width:1200px;margin:auto}h2{font-size:clamp(3rem,7vw,5.6rem);margin-bottom:24px}
+.serv{border-top:1px solid #ffffff22}
+.serv button{position:relative;display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:20px 10px;border-bottom:1px solid #ffffff22;overflow:hidden;font-weight:400;isolation:isolate}
+.serv button::before{content:'';position:absolute;inset:0;background:var(--latao);translate:-101%;transition:translate .35s;z-index:-1}.serv button:hover::before,.serv button:focus-visible::before{translate:0}.serv button:hover,.serv button:focus-visible{color:#16100a}
+.serv .t{font-size:2.1rem;flex:1}.serv small{display:block;font:400 .9rem B;opacity:.75}.serv em{font-style:normal;font-family:T;font-size:2rem;white-space:nowrap}
+.galeria{height:300vh;position:relative}.galeria .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.galeria h2{padding:0 5vw}
+.rolo{display:flex;gap:20px;padding:0 5vw;width:max-content}.rolo figure{position:relative;width:min(80vw,520px);height:58vh;overflow:hidden;border-radius:6px}.rolo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55);transition:.6s}.rolo figure:hover img{filter:none;transform:scale(1.06)}
+.rolo figcaption{position:absolute;left:14px;bottom:12px;font-family:T;font-size:1.9rem;background:var(--preto);padding:4px 14px 0}
+.agenda{background:var(--couro);border:1px solid #d7a85a44;border-radius:10px;padding:clamp(18px,4vw,44px)}
+.agenda h3{font-size:1.7rem;margin:24px 0 10px;color:var(--latao)}
+.opc{display:flex;flex-wrap:wrap;gap:10px}.opc button{border:1px solid #ffffff30;border-radius:4px;padding:11px 16px;transition:.2s}.opc button:hover{border-color:var(--latao)}.opc button[aria-pressed=true]{background:var(--latao);color:#16100a;border-color:var(--latao)}.opc button:disabled{opacity:.28;text-decoration:line-through;cursor:default}
+.resumo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:30px;padding-top:22px;border-top:1px dashed #ffffff40}
+.ok{position:fixed;inset:0;z-index:30;background:#000c;display:none;place-items:center;padding:20px}.ok.on{display:grid}
+.ok div{background:var(--osso);color:#16100a;border-radius:10px;padding:34px;max-width:420px;text-align:center;animation:carimbo .5s cubic-bezier(.2,1.6,.4,1)}@keyframes carimbo{from{transform:scale(1.8) rotate(-12deg);opacity:0}}
+.ok h3{font-size:3rem}.ok p{margin:12px 0 20px}
+.casa{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}.casa img{width:100%;border-radius:6px}.casa dl{display:grid;grid-template-columns:auto auto;gap:8px 20px;margin-top:20px}.casa dd{text-align:right;color:var(--latao)}
+footer{text-align:center;padding:60px 5vw 100px;border-top:1px solid #ffffff18}footer small{display:block;opacity:.6;margin-top:18px}
+.ver{opacity:0;transform:translateY(40px);transition:.7s}.ver.on{opacity:1;transform:none}
+@media(max-width:800px){header nav{display:none}.casa{grid-template-columns:1fr}.poste{width:26px;right:5vw;top:12vh;height:30vh;border-width:4px}.serv .t{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ver{opacity:1;transform:none}.hero h1 span{clip-path:none}}
+</style></head><body>
+<header><a class="logo" href="#topo">DOM <b>BENTO</b></a><nav><a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#casa">A casa</a></nav><a class="btn" href="#agendar">Agendar</a></header>
+<div class="hero" id="topo"><img src="hero.webp" alt="Barbeiro aparando a barba de um cliente"><div class="poste" aria-hidden="true"></div><div><h1><span>Corte bom,</span><span>hora certa</span></h1><p>Cabelo, barba e toalha quente. Escolha o serviço, o barbeiro e o horário sem mandar uma mensagem.</p><a class="btn" href="#agendar">Agendar horário</a></div></div>
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
+<section class="s" id="servicos"><h2 class="ver">Serviços</h2><div class="serv" id="serv"></div></section>
+<div class="galeria" id="cortes"><div class="pin"><h2>Na cadeira</h2><div class="rolo" id="rolo"><figure><img src="corte.webp" alt="Corte com máquina"><figcaption>Degradê</figcaption></figure><figure><img src="tesoura.webp" alt="Corte na tesoura"><figcaption>Tesoura</figcaption></figure><figure><img src="barba.webp" alt="Barba com espuma"><figcaption>Barba na navalha</figcaption></figure><figure><img src="classico.webp" alt="Acabamento da barba"><figcaption>Acabamento</figcaption></figure></div></div></div>
+<section class="s" id="agendar"><h2 class="ver">Agende agora</h2><div class="agenda"><h3>1. Serviço</h3><div class="opc" id="oS"></div><h3>2. Barbeiro</h3><div class="opc" id="oB"></div><h3>3. Dia</h3><div class="opc" id="oD"></div><h3>4. Horário</h3><div class="opc" id="oH"></div><div class="resumo"><p id="res" role="status">Escolha as quatro opções.</p><button class="btn" id="conf" disabled>Confirmar horário</button></div></div></section>
+<section class="s casa" id="casa"><img class="ver" src="salao.webp" alt="Salão com três cadeiras de barbeiro" loading="lazy"><div class="ver"><h2>A casa</h2><p>Três cadeiras, café passado e conversa sem pressa.</p><dl><dt>Terça a sexta</dt><dd>9h às 20h</dd><dt>Sábado</dt><dd>9h às 18h</dd><dt>Domingo e segunda</dt><dd>Fechado</dd></dl></div></section>
+<footer><h2>Sua vez chegou</h2><a class="btn" href="#agendar">Agendar horário</a><small>Demonstração. Marca, equipe e preços fictícios. Nenhum horário é reservado.</small></footer>
+<div class="ok" id="ok" role="dialog" aria-modal="true" aria-label="Horário marcado"><div><h3>Horário marcado!</h3><p id="okt"></p><button class="btn" id="okf">Fechar</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const serv=[['Corte','Tesoura ou máquina, com lavagem',45,'40 min'],['Barba','Toalha quente e navalha',35,'30 min'],['Corte e barba','O combo da casa',70,'1h10'],['Sobrancelha','Desenho na navalha',20,'15 min'],['Pigmentação','Barba ou cabelo',40,'30 min'],['Dia do noivo','Corte, barba, limpeza de pele',160,'2h']];
+const eq=['Bento','Rafa','Téo'];
+const esc={};
+serv.forEach(([n,d,v,t])=>{const b=document.createElement('button');b.innerHTML=`<span class="t">${n}<small>${d} · ${t}</small></span><em>R$ ${v}</em>`;b.onclick=()=>{escolher('S',n);$('#agendar').scrollIntoView()};$('#serv').append(b)});
+const dias=[];for(let d=new Date(),i=1;dias.length<6;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()>1)dias.push(x.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.',''))}
+function grupo(k,lista){const c=$('#o'+k);c.innerHTML='';lista.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',esc[k]===n);b.onclick=()=>escolher(k,n);if(k=='H'){const s=[...(n+(esc.B||'')+(esc.D||''))].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);if(s%4==0){b.disabled=true;if(esc.H===n)delete esc.H}}c.append(b)})}
+function escolher(k,v){esc[k]=v;pintar()}
+function pintar(){grupo('S',serv.map(s=>s[0]));grupo('B',eq);grupo('D',dias);grupo('H',['09:00','10:00','11:00','13:30','14:30','15:30','16:30','17:30']);const ok=esc.S&&esc.B&&esc.D&&esc.H,p=serv.find(s=>s[0]===esc.S);$('#res').textContent=ok?`${esc.S} com ${esc.B}, ${esc.D} às ${esc.H}. R$ ${p[2]}.`:'Escolha as quatro opções.';$('#conf').disabled=!ok}
+pintar();
+$('#conf').onclick=()=>{$('#okt').textContent=$('#res').textContent+' Numa barbearia de verdade, a confirmação iria para o seu WhatsApp.';$('#ok').classList.add('on');$('#okf').focus()};
+$('#okf').onclick=()=>$('#ok').classList.remove('on');
+$('#faixa').textContent='Cabelo ✂ Barba ✂ Toalha quente ✂ Hora marcada ✂ '.repeat(8);
+function rolar(){const g=$('#cortes'),r=$('#rolo'),p=Math.min(1,Math.max(0,-g.getBoundingClientRect().top/(g.offsetHeight-innerHeight)));r.style.transform=`translateX(${-p*Math.max(0,r.scrollWidth-document.documentElement.clientWidth)}px)`}
+addEventListener('scroll',rolar,{passive:true});addEventListener('resize',rolar);rolar();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});document.querySelectorAll('.ver').forEach(e=>io.observe(e));
+</script></body></html>
