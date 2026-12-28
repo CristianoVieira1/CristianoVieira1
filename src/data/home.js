@@ -95,6 +95,16 @@ export const DEMO_SITES = {
   ),
   items: [
     {
+      id: 'avatar',
+      // Export do Next.js: abre pela pasta.
+      src: '/demos/avatar/',
+      name: 'Avatar vivo',
+      text: L(
+        'Página de abertura com o meu avatar: ele segue o mouse, pisca, faz caretas e estica quando você puxa.',
+        'Opening page with my avatar: it follows the mouse, blinks, makes faces and stretches when you pull it.'
+      ),
+    },
+    {
       id: 'academia',
       // Export do Next.js: abre pela pasta, como a de advocacia.
       src: '/demos/academia/',
