@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { IconArrowLeft, IconArrowRight, IconPlayerPlayFilled } from '@tabler/icons-react';
+import { reelFlow } from '@/components/three/reelFlow';
 import { PERSON } from '@/data/profile';
 import { DEMO_SITES } from '@/data/home';
 import { useT } from '@/i18n/LanguageContext';
@@ -72,6 +73,7 @@ const DemoReel = ({ paused, onScreenChange }) => {
     };
 
     const draw = () => {
+      reelFlow.offset = s.offset / 1440;
       const cx = width / 2;
       const w = 176 * u;
       const h = 300 * u;
@@ -161,10 +163,14 @@ const DemoReel = ({ paused, onScreenChange }) => {
   }, []);
 
   useEffect(() => {
-    const seen = new IntersectionObserver(([entry]) => onScreenChange?.(entry.isIntersecting));
+    const seen = new IntersectionObserver(([entry]) => {
+      reelFlow.box = entry.isIntersecting ? entry.target : null;
+      onScreenChange?.(entry.isIntersecting);
+    });
     seen.observe(wrap.current);
     return () => {
       seen.disconnect();
+      reelFlow.box = null;
       onScreenChange?.(false);
     };
   }, [onScreenChange]);

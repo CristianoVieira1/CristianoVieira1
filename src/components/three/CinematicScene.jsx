@@ -99,8 +99,31 @@ function useIsCompact() {
   return compact;
 }
 
-/* The persistent canvas. `progress` is a ref (0..1) driven by the page scroll. */
-const CinematicScene = ({ progress, paused = false, glow }) => {
+/* Desenha a cena `fps` vezes por segundo, em vez de a cada quadro da tela. */
+function Ticker({ fps }) {
+  const invalidate = useThree(state => state.invalidate);
+  useEffect(() => {
+    let raf = 0;
+    let last = 0;
+    const tick = now => {
+      raf = requestAnimationFrame(tick);
+      // A folga evita pular um quadro por arredondamento.
+      if (now - last < 1000 / fps - 4) return;
+      last = now;
+      invalidate();
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [fps, invalidate]);
+  return null;
+}
+
+/*
+ * The persistent canvas. `progress` is a ref (0..1) driven by the page scroll.
+ * `light`: só a esfera, sem brilho nem névoa e a 30 quadros, para não pesar
+ * enquanto o carrossel de demonstrações anda por cima.
+ */
+const CinematicScene = ({ progress, paused = false, light = false, glow }) => {
   const pointer = useRef({ x: 0, y: 0 });
   const wrapRef = useRef(null);
   const [visible, setVisible] = useState(true);
@@ -134,7 +157,7 @@ const CinematicScene = ({ progress, paused = false, glow }) => {
     <div className="cine-canvas" aria-hidden="true" ref={wrapRef}>
       <Canvas
         dpr={q.dpr}
-        frameloop={visible && !paused ? 'always' : 'never'}
+        frameloop={!visible || paused ? 'never' : light ? 'demand' : 'always'}
         camera={{ position: [0, 0, 6], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
@@ -150,13 +173,14 @@ const CinematicScene = ({ progress, paused = false, glow }) => {
         fallback={null}
       >
         <Suspense fallback={null}>
+          {light && <Ticker fps={30} />}
           <ambientLight intensity={0.4} />
           <pointLight position={[5, 5, 5]} intensity={45} color="#ff8a3d" />
           <pointLight position={[-5, -3, 2]} intensity={35} color="#ffb26b" />
           <pointLight position={[0, -4, -4]} intensity={28} color="#ffb26b" />
 
-          {q.shader && <AuroraBackdrop pointer={pointer} reduced={prefersReduced} glow={glow} />}
-          <ParticleOrb progress={progress} compact={isCompact} count={q.orb} />
+          {q.shader && !light && <AuroraBackdrop pointer={pointer} reduced={prefersReduced} glow={glow} />}
+          <ParticleOrb progress={progress} compact={isCompact} count={q.orb} light={light} />
           <Particles count={q.particles} />
           <Rig pointer={pointer} progress={progress} compact={isCompact} />
 
@@ -169,7 +193,7 @@ const CinematicScene = ({ progress, paused = false, glow }) => {
           </Environment>
 
           {q.bloom && (
-            <EffectComposer disableNormalPass>
+            <EffectComposer enabled={!light} disableNormalPass>
               <Bloom intensity={1.15} luminanceThreshold={0.12} luminanceSmoothing={0.85} mipmapBlur />
             </EffectComposer>
           )}

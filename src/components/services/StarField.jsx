@@ -5,7 +5,7 @@ import { useOpened } from '@/components/core/openingContext';
 const CinematicScene = lazy(() => import('@/components/three/CinematicScene'));
 
 /** As estrelas da home, fixas atrás da página inteira e movidas pela rolagem. */
-const StarField = ({ paused }) => {
+const StarField = ({ paused, light }) => {
   const opened = useOpened();
   const [ready, setReady] = useState(false);
   const reduced = useReducedMotion();
@@ -28,7 +28,7 @@ const StarField = ({ paused }) => {
     <div className="sv-stars" aria-hidden="true">
       <Suspense fallback={null}>
         {/* Brilho baixo: aqui há texto pequeno sobre o fundo em toda a página. */}
-        <CinematicScene progress={progress} paused={paused} glow={0.09} />
+        <CinematicScene progress={progress} paused={paused} light={light} glow={0.09} />
       </Suspense>
     </div>
   );
