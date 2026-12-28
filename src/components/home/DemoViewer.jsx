@@ -23,11 +23,13 @@ const DemoViewer = ({ demo, onClose }) => {
     pauseSmoothScroll();
     closeRef.current?.focus({ preventScroll: true });
     root.inert = true;
+    root.style.visibility = 'hidden'; // o site por trás não gasta nada enquanto isso
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
       document.body.classList.remove('demo-open');
       root.inert = false;
+      root.style.visibility = '';
       resumeSmoothScroll();
       previousFocus?.focus?.({ preventScroll: true });
     };

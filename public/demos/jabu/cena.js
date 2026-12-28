@@ -222,9 +222,17 @@ function inicia() {
   const P = (x, y, s, rx, ry, rz, q, tx = 9, suco = 0, pe = 0, dois = 0) => ({ x, y, s, rx, ry, rz, q, tx, suco, pe, dois });
   let chaves = [], VW = 10, movel = false, alt = 1, H = 1;
   const topo = e => e.getBoundingClientRect().top + scrollY;
+  // resolução que se ajusta à máquina: se os quadros atrasam, desenha com menos pixels
+  let escala = Math.min(devicePixelRatio || 1, 1.5), somaQ = 0, piorQ = 0, nQ = 0;
+  function fluidez(dt) {
+    if (dt > 1000) { somaQ = piorQ = nQ = 0; return; }
+    somaQ += dt; piorQ = Math.max(piorQ, dt); if (++nQ < 6 || somaQ < 500) return;
+    const media = (somaQ - piorQ) / (nQ - 1); somaQ = piorQ = nQ = 0; // sem o pior quadro, que costuma ser um tranco isolado
+    if (media > 22 && escala > .75) { escala = Math.max(.75, media > 60 ? 0 : escala * .75); mede(); }
+  }
   function mede() {
     const w = document.documentElement.clientWidth; H = tela.clientHeight || innerHeight; alt = innerHeight; movel = w < 760;
-    rend.setPixelRatio(Math.min(devicePixelRatio || 1, movel ? 2 : 1.75)); rend.setSize(w, H, false); cam.aspect = w / H; cam.updateProjectionMatrix(); VW = 5 * w / H;
+    rend.setPixelRatio(escala); rend.setSize(w, H, false); cam.aspect = w / H; cam.updateProjectionMatrix(); VW = 5 * w / H;
     const m = movel, meio = e => topo(e) + e.offsetHeight / 2 - alt / 2, fimDe = e => m ? topo(e) + e.offsetHeight - alt : meio(e), e = m ? .62 : 1, k = Math.min(1, VW / 7), ag = $('agite'), ro = $('rotulo');
     chaves = [
       [0, P(0, m ? .45 : .35, m ? .92 : 1.3 * Math.min(1, k * 1.25), .16, -.3, -.24, 1, 9, 1, 1)],
@@ -289,6 +297,7 @@ function inicia() {
   const Q = new T.Quaternion, E = new T.Euler, bico = new V3, dir = new V3, m4 = new T.Matrix4;
   function quadro(ms) {
     laco = requestAnimationFrame(quadro);
+    if (ant && !calmo) fluidez(ms - ant);
     const dt = Math.min(.05, (ms - ant) / 1000 || .016); ant = ms;
     const alvo = scrollY, fim = chaves[chaves.length - 1][0];
     if (alvo > fim + 40 && sy > fim) { sy = alvo; return; } // a loja cobre a cena inteira
