@@ -88,12 +88,14 @@ const Services = () => {
   const t = useT();
   const { openAssistant } = useAssistant();
   const [covered, setCovered] = useState(false);
+  // As estrelas em 3D são o que mais pesa: ficam paradas enquanto o carrossel anda.
+  const [reel, setReel] = useState(false);
   const [demo, setDemo] = useState(0);
   const selectDemo = useCallback(i => setDemo(i), []);
 
   return (
     <div className="sv">
-      <StarField paused={covered} />
+      <StarField paused={covered || reel} />
       <div className="aurora" aria-hidden="true" />
 
       <HeroStage demo={demo} onSelect={selectDemo}>
@@ -157,7 +159,7 @@ const Services = () => {
         </div>
       </section>
 
-      <Demos />
+      <Demos onReel={setReel} />
 
       <IdeaScene onCover={setCovered} />
       <Tidy />

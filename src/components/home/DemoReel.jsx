@@ -21,7 +21,7 @@ const scale = width => (width <= 820 ? width / 400 : Math.min(width / 1440, 1.35
 // duas voltas das demonstrações: o bastante para cobrir telas largas sem buraco
 const CARDS = [...DEMO_SITES.items, ...DEMO_SITES.items];
 
-const DemoReel = ({ paused }) => {
+const DemoReel = ({ paused, onScreenChange }) => {
   const t = useT();
   const wrap = useRef(null);
   const state = useRef({
@@ -159,6 +159,15 @@ const DemoReel = ({ paused }) => {
       box.removeEventListener('wheel', onWheel);
     };
   }, []);
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => onScreenChange?.(entry.isIntersecting));
+    seen.observe(wrap.current);
+    return () => {
+      seen.disconnect();
+      onScreenChange?.(false);
+    };
+  }, [onScreenChange]);
 
   const onPointerDown = e => {
     if (e.button !== 0) return;

@@ -4,7 +4,7 @@ import DemoViewer from '@/components/home/DemoViewer';
 import { DEMO_SITES } from '@/data/home';
 import { useT } from '@/i18n/LanguageContext';
 
-const Demos = () => {
+const Demos = ({ onReel }) => {
   const t = useT();
   // A demonstração aberta fica no endereço: o "voltar" do navegador a fecha.
   const [params, setParams] = useSearchParams();
@@ -32,7 +32,7 @@ const Demos = () => {
           {t(DEMO_SITES.lead)}
         </p>
       </div>
-      <DemoReel paused={Boolean(active)} />
+      <DemoReel paused={Boolean(active)} onScreenChange={onReel} />
       <p className="hm-demos__note">{t(DEMO_SITES.note)}</p>
       {active && <DemoViewer key={active.id} demo={active} onClose={close} />}
     </section>
