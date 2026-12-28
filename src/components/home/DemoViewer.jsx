@@ -59,7 +59,7 @@ const DemoViewer = ({ demo, onClose }) => {
         {!ready && <p role="status">{t(DEMO_SITES.loading)}</p>}
         <iframe
           className={ready ? 'is-ready' : undefined}
-          src={`/demos/${demo.id}/index.html`}
+          src={demo.src ?? `/demos/${demo.id}/index.html`}
           title={demo.name}
           onLoad={onLoad}
         />

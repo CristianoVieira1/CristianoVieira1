@@ -84,6 +84,16 @@ export const DEMO_SITES = {
   note: L('Marcas e produtos fictícios. Os textos das demonstrações estão em português.', 'Fictional brands and products. Demo content is in Portuguese.'),
   items: [
     {
+      id: 'advocacia',
+      // Site de várias páginas: abre pela pasta, não pelo index.html.
+      src: '/demos/advocacia/',
+      name: 'Peristilo Advocacia',
+      text: L(
+        'Site para escritório de advocacia, com entrada cinematográfica, balança em 3D e contato.',
+        'Law firm website with a cinematic opening, a 3D scale and contact.'
+      ),
+    },
+    {
       id: 'fornalha',
       name: 'Fornalha Pizzaria',
       text: L(

@@ -1,0 +1,30 @@
+2:"$Sreact.fragment"
+3:"/demos/advocacia/_next/static/chunks/3h5n94a4aotvz.js"
+4:"/demos/advocacia/_next/static/chunks/1xmkqqdizvv-p.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"/demos/advocacia/_next/static/chunks/06jjj6cv4rv74.js"
+c:I[376,["$3","$4","$b"],"Abertura"]
+d:I[55936,["$3","$4","$b"],"ListaArtigos"]
+e:I[60779,["$3","$4","$b"],"Revelar"]
+f:I[22016,["$3","$4","$b"],""]
+10:I[97367,["$3","$4"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3","$4"],"$16"]
+18:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Lc",null,{"chapeu":"Artigos","titulo":"Conteúdo para entender antes de decidir","imagem":{"src":"/demos/advocacia/images/artigo-manuscrito.webp","largura":1800,"altura":1440,"alt":"Livro de registros aberto com anotações manuscritas"},"migalhas":[{"nome":"Artigos"}]}],["$","p",null,{"className":"margem pt-10 text-sm suave","children":"Artigos de exemplo, ainda sem revisão de um advogado responsável."}],["$","$Ld",null,{"artigos":[{"slug":"inventario-judicial-ou-em-cartorio","titulo":"Inventário judicial ou em cartório: como entender a diferença","resumo":"O que muda entre os dois caminhos, quais documentos costumam ser pedidos e por que o prazo merece atenção.","area":"Direito de Família e Sucessões","data":"14 de dezembro de 2026","leitura":"4 min","imagem":"/demos/advocacia/images/area-civil.webp"},{"slug":"documentos-antes-de-comprar-um-imovel","titulo":"O que verificar antes de comprar um imóvel","resumo":"Matrícula, certidões e contrato: um roteiro para entender o que cada documento informa antes da assinatura.","area":"Direito Imobiliário","data":"7 de dezembro de 2026","leitura":"3 min","imagem":"/demos/advocacia/images/area-imobiliario.webp"},{"slug":"modalidades-de-rescisao-do-contrato-de-trabalho","titulo":"Fim do contrato de trabalho: conheça as modalidades","resumo":"Pedido de demissão, dispensa sem justa causa, justa causa e acordo: o que cada forma de encerramento significa.","area":"Direito Trabalhista","data":"30 de novembro de 2026","leitura":"4 min","imagem":"/demos/advocacia/images/area-trabalhista.webp"},{"slug":"lgpd-para-pequenas-empresas","titulo":"LGPD em pequenas empresas: por onde começar","resumo":"Cinco pontos de partida para organizar o uso de dados pessoais em negócios de menor porte.","area":"Direito Empresarial","data":"23 de novembro de 2026","leitura":"3 min","imagem":"/demos/advocacia/images/area-empresarial.webp"}]}],["$","section",null,{"className":"respiro margem border-t fio degrade-claro","children":[["$","$Le",null,{"como":"h2","tipo":"linhas","className":"titulo-2 max-w-[18ch]","children":"Vamos conversar sobre o seu caso com reserva e atenção."}],["$","$Le",null,{"className":"mt-10","children":["$","$Lf",null,{"href":"/contato","className":"botao","children":"Entre em contato"}]}]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Início\",\"item\":\"http://localhost:3000/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Artigos\",\"item\":\"http://localhost:3000/artigos\"}]}"}}]],[["$","script","script-0",{"src":"/demos/advocacia/_next/static/chunks/06jjj6cv4rv74.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$9"}}]]
+1:[["children",{"s":"artigos","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#070d0b"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Artigos jurídicos | Peristilo Advocacia"}],["$","meta","1",{"name":"description","content":"Conteúdos informativos sobre família, imóveis, trabalho, proteção de dados e outros temas."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"http://localhost:3000/artigos/"}],["$","meta","4",{"property":"og:title","content":"Artigos jurídicos | Peristilo Advocacia"}],["$","meta","5",{"property":"og:description","content":"Conteúdos informativos sobre família, imóveis, trabalho, proteção de dados e outros temas."}],["$","meta","6",{"property":"og:url","content":"http://localhost:3000/artigos/"}],["$","meta","7",{"property":"og:site_name","content":"Peristilo Advocacia"}],["$","meta","8",{"property":"og:locale","content":"pt_BR"}],["$","meta","9",{"property":"og:image","content":"http://localhost:3000/demos/advocacia/images/compartilhamento.jpg"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Artigos jurídicos | Peristilo Advocacia"}],["$","meta","13",{"name":"twitter:description","content":"Conteúdos informativos sobre família, imóveis, trabalho, proteção de dados e outros temas."}],["$","meta","14",{"name":"twitter:image","content":"http://localhost:3000/demos/advocacia/images/compartilhamento.jpg"}],["$","link","15",{"rel":"icon","href":"/demos/advocacia/icon.svg?icon.2y74xeno14i4o.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"c7oI35WowFv2sfpk7otWO"}
+12:null
+1a:true
+9:300
+9:C
+7:"$undefined"
+19:"$undefined"
+13:"$undefined"

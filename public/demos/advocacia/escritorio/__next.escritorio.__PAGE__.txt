@@ -1,0 +1,31 @@
+2:"$Sreact.fragment"
+3:"/demos/advocacia/_next/static/chunks/3h5n94a4aotvz.js"
+4:"/demos/advocacia/_next/static/chunks/1xmkqqdizvv-p.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+b:"/demos/advocacia/_next/static/chunks/3vhuow13ile21.js"
+c:I[376,["$3","$4","$b"],"Abertura"]
+d:I[60779,["$3","$4","$b"],"Revelar"]
+e:I[47816,["$3","$4","$b"],"Visita"]
+f:I[55021,["$3","$4","$b"],"Fotografia"]
+10:I[22016,["$3","$4","$b"],""]
+11:I[97367,["$3","$4"],"OutletBoundary"]
+12:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$3","$4"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3","$4"],"$17"]
+19:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","$Lc",null,{"chapeu":"O escritório","titulo":"Um lugar para conversar com calma","imagem":{"src":"/demos/advocacia/images/escritorio-marmore.webp","largura":1600,"altura":1707,"alt":"Sala com parede de mármore escuro e poltronas de couro"},"migalhas":[{"nome":"O escritório"}]}],["$","section",null,{"className":"grid gap-12 margem respiro lg:grid-cols-12","children":[["$","$Ld",null,{"como":"p","tipo":"desfoque","className":"font-titulo text-[clamp(1.8rem,3vw,3rem)] leading-snug lg:col-span-7","children":"Reserva no atendimento, silêncio para o estudo e tempo para ouvir. Os ambientes foram pensados para isso."}],["$","p",null,{"className":"self-end text-sm suave lg:col-span-4 lg:col-start-9","children":"Fotografias ilustrativas de banco de imagens. Serão substituídas pelas fotos do escritório."}]]}],["$","$Le",null,{"comLink":false}],["$","section",null,{"className":"grid gap-6 margem respiro md:grid-cols-12","children":[["$","$Lf",null,{"imagem":{"src":"/demos/advocacia/images/escritorio-recepcao.webp","largura":1600,"altura":1760,"alt":"Balcão de recepção em mármore preto com detalhes de latão","foco":"60% 50%"},"sizes":"(min-width: 768px) 40vw, 100vw","className":"aspect-[4/5] md:col-span-5"}],["$","$Lf",null,{"imagem":{"src":"/demos/advocacia/images/escritorio-detalhe.webp","largura":2200,"altura":1467,"alt":"Escadaria oval vista de cima"},"sizes":"(min-width: 768px) 60vw, 100vw","className":"aspect-[3/2] self-end md:col-span-7","mascara":"lado"}]]}],["$","section",null,{"className":"respiro margem border-t fio degrade-claro","children":[["$","$Ld",null,{"como":"h2","tipo":"linhas","className":"titulo-2 max-w-[18ch]","children":"Agende uma conversa, presencial ou a distância."}],["$","$Ld",null,{"className":"mt-10","children":["$","$L10",null,{"href":"/contato","className":"botao","children":"Entre em contato"}]}]]}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Início\",\"item\":\"http://localhost:3000/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"O escritório\",\"item\":\"http://localhost:3000/escritorio\"}]}"}}]],[["$","script","script-0",{"src":"/demos/advocacia/_next/static/chunks/3vhuow13ile21.js","async":true}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":"$@14","v":null,"s":"$9"}}]]
+1:[["children",{"s":"escritorio","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#070d0b"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"O escritório | Peristilo Advocacia"}],["$","meta","1",{"name":"description","content":"Os ambientes de atendimento, reunião e estudo do escritório."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"http://localhost:3000/escritorio/"}],["$","meta","4",{"property":"og:title","content":"O escritório | Peristilo Advocacia"}],["$","meta","5",{"property":"og:description","content":"Os ambientes de atendimento, reunião e estudo do escritório."}],["$","meta","6",{"property":"og:url","content":"http://localhost:3000/escritorio/"}],["$","meta","7",{"property":"og:site_name","content":"Peristilo Advocacia"}],["$","meta","8",{"property":"og:locale","content":"pt_BR"}],["$","meta","9",{"property":"og:image","content":"http://localhost:3000/demos/advocacia/images/compartilhamento.jpg"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"O escritório | Peristilo Advocacia"}],["$","meta","13",{"name":"twitter:description","content":"Os ambientes de atendimento, reunião e estudo do escritório."}],["$","meta","14",{"name":"twitter:image","content":"http://localhost:3000/demos/advocacia/images/compartilhamento.jpg"}],["$","link","15",{"rel":"icon","href":"/demos/advocacia/icon.svg?icon.2y74xeno14i4o.svg","sizes":"any","type":"image/svg+xml"}],["$","$L19","16",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"u":"$@1b","b":"c7oI35WowFv2sfpk7otWO"}
+13:null
+1b:true
+9:300
+9:C
+7:"$undefined"
+1a:"$undefined"
+14:"$undefined"
