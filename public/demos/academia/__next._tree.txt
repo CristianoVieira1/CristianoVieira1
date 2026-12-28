@@ -1,0 +1,5 @@
+:HL["/demos/academia/_next/static/chunks/2cmokxn1ypvxz.css","style"]
+:HL["/demos/academia/_next/static/media/Montserrat-s.p.1dqa_6e_ad4sj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demos/academia/_next/static/media/Outfit-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"RVbgzeviai6ueUN4XmwLE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

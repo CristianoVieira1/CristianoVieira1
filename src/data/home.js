@@ -84,6 +84,16 @@ export const DEMO_SITES = {
   note: L('Marcas e produtos fictícios. Os textos das demonstrações estão em português.', 'Fictional brands and products. Demo content is in Portuguese.'),
   items: [
     {
+      id: 'academia',
+      // Export do Next.js: abre pela pasta, como a de advocacia.
+      src: '/demos/academia/',
+      name: 'Copperline Gym',
+      text: L(
+        'Academia em que a rolagem leva você pelo espaço, mostra os planos e termina na vista de cima.',
+        'Gym website where scrolling takes you through the space, shows the plans and ends with a top view.'
+      ),
+    },
+    {
       id: 'advocacia',
       // Site de várias páginas: abre pela pasta, não pelo index.html.
       src: '/demos/advocacia/',
