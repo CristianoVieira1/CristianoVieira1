@@ -78,10 +78,21 @@ export const DEMO_SITES = {
     'Demonstrações que eu fiz. Abra, peça uma pizza, marque um horário, encha a sacola. A sua pode ser assim, com a sua marca.',
     'Demos I built. Open them, order a pizza, book a time, fill the bag. Yours can look like this, with your brand.'
   ),
+  badge: L('demonstrações para testar agora', 'demos to try right now'),
   open: L('Abrir demonstração', 'Open demo'),
+  cta: L('Quero um assim', 'I want one like this'),
+  message: L(
+    'Olá, Cristiano! Vi as demonstrações no seu site e quero um site assim.',
+    'Hi Cristiano! I saw the demos on your website and I want one like these.'
+  ),
+  previous: L('Demonstração anterior', 'Previous demo'),
+  next: L('Próxima demonstração', 'Next demo'),
   back: L('Voltar ao site', 'Back to site'),
   loading: L('Carregando demonstração…', 'Loading demo…'),
-  note: L('Marcas e produtos fictícios. Os textos das demonstrações estão em português.', 'Fictional brands and products. Demo content is in Portuguese.'),
+  note: L(
+    'Marcas e produtos fictícios. Os textos das demonstrações estão em português.',
+    'Fictional brands and products. Demo content is in Portuguese.'
+  ),
   items: [
     {
       id: 'academia',
