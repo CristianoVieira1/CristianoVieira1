@@ -134,7 +134,8 @@ const CinematicScene = ({ progress, paused = false, glow }) => {
     <div className="cine-canvas" aria-hidden="true" ref={wrapRef}>
       <Canvas
         dpr={q.dpr}
-        frameloop={visible && !paused ? 'always' : 'never'}
+        // parada, desenha só quando precisa: quem abre a página já parada não fica sem as estrelas
+        frameloop={!visible ? 'never' : paused ? 'demand' : 'always'}
         camera={{ position: [0, 0, 6], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
