@@ -102,6 +102,153 @@ export const LANDINGS = [
       REMOTE,
     ],
   },
+  {
+    slug: 'site-para-advogados',
+    offer: 'site',
+    name: L('Site para advogados', 'Law firm websites'),
+    title: L(
+      'Criação de site para advogados e escritórios de advocacia | Cristiano Borges',
+      'Website design for lawyers and law firms | Cristiano Borges'
+    ),
+    description: L(
+      'Site para advogado e escritório de advocacia com visual elegante, áreas de atuação, equipe e contato fácil. Veja a demonstração e peça o seu.',
+      'Elegant websites for lawyers and law firms with practice areas, team and easy contact. Try the demo.'
+    ),
+    intro: L(
+      'Um site sóbrio e elegante para quem pesquisa o seu nome entender em que você atua e saber como falar com o escritório.',
+      'A sober, elegant site so people who search your name understand your practice and how to reach you.'
+    ),
+    items: [
+      L('Uma página para cada área de atuação', 'One page for each practice area'),
+      L('Apresentação da equipe e do escritório', 'Team and office presentation'),
+      L('Textos informativos e discretos, sem promessa de resultado', 'Informative, discreet copy with no promises of results'),
+      L('Formulário de contato com aviso de privacidade', 'Contact form with a privacy notice'),
+    ],
+    demo: 'advocacia',
+    faq: [
+      faq(
+        L('O site respeita as regras da OAB?', 'Does the site follow the Brazilian Bar rules?'),
+        L(
+          'O texto é informativo, sem captação agressiva nem promessa de resultado. A aprovação final do conteúdo é do advogado responsável, conforme o Provimento 205/2021 da OAB.',
+          'The copy is informative, with no aggressive solicitation or promised results. Final approval belongs to the responsible lawyer.'
+        )
+      ),
+      faq(
+        L('Dá para publicar artigos?', 'Can we publish articles?'),
+        L(
+          'Sim. Posso publicar os artigos para você ou criar um painel com login para o próprio escritório escrever.',
+          'Yes. I can publish them for you or build a login panel so the firm can write them.'
+        )
+      ),
+      PRICE,
+      REMOTE,
+    ],
+  },
+  {
+    slug: 'site-para-barbearia',
+    offer: 'site',
+    name: L('Site para barbearia', 'Barbershop websites'),
+    title: L(
+      'Site para barbearia com agendamento de horário | Cristiano Borges',
+      'Barbershop website with booking | Cristiano Borges'
+    ),
+    description: L(
+      'Site para barbearia com serviços, galeria de cortes e pedido de horário pelo celular. Veja a demonstração funcionando e peça o seu.',
+      'Barbershop website with services, gallery and booking from the phone. Try the demo.'
+    ),
+    intro: L(
+      'O cliente vê os serviços, olha os cortes e pede o horário sem precisar perguntar tudo por mensagem.',
+      'Customers see services and cuts and book a time without asking everything by message.'
+    ),
+    items: [
+      L('Lista de serviços da sua barbearia', 'Your list of services'),
+      L('Galeria de cortes e do ambiente', 'Gallery of cuts and the shop'),
+      L('Escolha de horário pensada para o celular', 'Time picking designed for phones'),
+      L('Botão de WhatsApp e endereço', 'WhatsApp button and address'),
+    ],
+    demo: 'dombento',
+    faq: [
+      faq(
+        L('O agendamento funciona de verdade?', 'Does booking really work?'),
+        L(
+          'Na demonstração ele é simulado. No seu site, o pedido chega no WhatsApp ou em uma agenda com painel, como você preferir.',
+          'In the demo it is simulated. On your site it reaches WhatsApp or a calendar with a panel, as you prefer.'
+        )
+      ),
+      PRICE,
+      REMOTE,
+    ],
+  },
+  {
+    slug: 'site-para-pizzaria',
+    offer: 'site',
+    name: L('Cardápio digital para pizzaria', 'Pizzeria menus'),
+    title: L(
+      'Site e cardápio digital para pizzaria com pedido | Cristiano Borges',
+      'Pizzeria website and digital menu with ordering | Cristiano Borges'
+    ),
+    description: L(
+      'Cardápio digital para pizzaria com fotos, meio a meio e pedido pelo celular. Veja a demonstração funcionando e peça o seu.',
+      'Digital pizzeria menu with photos, half-and-half and ordering from the phone. Try the demo.'
+    ),
+    intro: L(
+      'Um cardápio bonito, com o seu nome, em que o cliente monta o pedido e você recebe tudo organizado.',
+      'A good-looking menu with your name, where customers build the order and you receive it organised.'
+    ),
+    items: [
+      L('Cardápio completo com fotos', 'Full menu with photos'),
+      L('Pizza meio a meio', 'Half-and-half pizzas'),
+      L('Pedido organizado para o WhatsApp', 'Organised order to WhatsApp'),
+      L('Link próprio para a bio e o balcão', 'Your own link for bio and counter'),
+    ],
+    demo: 'fornalha',
+    faq: [
+      faq(
+        L('Preciso pagar comissão por pedido?', 'Is there a commission per order?'),
+        L(
+          'O site é seu e eu não cobro comissão por pedido. Se houver pagamento on-line, a operadora cobra as taxas dela.',
+          'The site is yours and I charge no commission per order. Online payment providers charge their own fees.'
+        )
+      ),
+      PRICE,
+      REMOTE,
+    ],
+  },
+  {
+    slug: 'loja-virtual',
+    offer: 'site',
+    name: L('Loja virtual', 'Online stores'),
+    title: L(
+      'Criação de loja virtual sob medida para o seu negócio | Cristiano Borges',
+      'Custom online store development | Cristiano Borges'
+    ),
+    description: L(
+      'Loja virtual com a sua marca: vitrine, busca, sacola e pedido pelo celular. Veja a demonstração com produtos em 3D e peça a sua.',
+      'Online store with your brand: showcase, search, bag and ordering. Try the 3D demo.'
+    ),
+    intro: L(
+      'Sua vitrine aberta o dia todo, com a sua marca e os seus produtos, para o cliente escolher e pedir.',
+      'Your showcase open all day, with your brand and products, so customers can choose and order.'
+    ),
+    items: [
+      L('Vitrine com busca, categorias e favoritos', 'Showcase with search, categories and favourites'),
+      L('Sacola e pedido organizado', 'Bag and organised order'),
+      L('Visual próprio, pensado primeiro para o celular', 'Its own look, designed for phones first'),
+      L('Pagamento on-line quando o projeto pedir', 'Online payment when the project needs it'),
+    ],
+    demo: 'uruca',
+    faq: [
+      faq(
+        L('O cliente paga pelo site?', 'Can customers pay on the site?'),
+        L(
+          'Pode. A loja começa com o pedido pelo WhatsApp, e o pagamento on-line entra no escopo se você quiser.',
+          'They can. The store can start with WhatsApp orders, and online payment can be added to the scope.'
+        )
+      ),
+      PRICE,
+      REMOTE,
+    ],
+  },
 ];
 
 export const landingPath = item => `/servicos/${item.slug}`;

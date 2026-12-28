@@ -33,7 +33,8 @@ function body(path, page) {
   let extra = '';
   if (landing) {
     const offer = OFFERS.find(o => o.id === landing.offer);
-    extra = `<p>${esc(landing.intro.pt)}</p><ul>${offer.items.map(i => `<li>${esc(i.pt)}</li>`).join('')}</ul>${landing.faq.map(f => `<h2>${esc(f.q.pt)}</h2><p>${esc(f.a.pt)}</p>`).join('')}`;
+    const demo = landing.demo ? `<p><a href="/?demo=${landing.demo}" style="color:inherit">Abrir demonstração</a></p>` : '';
+    extra = `<p>${esc(landing.intro.pt)}</p>${demo}<ul>${(landing.items ?? offer.items).map(i => `<li>${esc(i.pt)}</li>`).join('')}</ul>${landing.faq.map(f => `<h2>${esc(f.q.pt)}</h2><p>${esc(f.a.pt)}</p>`).join('')}`;
   } else if (path === '/') {
     extra = OFFERS.map(o => `<h2>${esc(o.name.pt)}</h2><p>${esc(o.lead.pt)}</p>`).join('');
   }
@@ -85,4 +86,25 @@ for (const [to, from] of Object.entries(moved)) {
     count += 1;
   }
 }
+// Telas que existem no site mas ficam fora do Google.
+for (const path of ['/certifications', '/recommendations']) {
+  const page = pageFor(path, 'pt');
+  let html = swap(template, /(<title>)[^<]*(<\/title>)/, esc(page.title));
+  html = swap(html, /(<meta name="robots" content=")[^"]*(")/, 'noindex, follow');
+  html = html.replace(/\s*<link rel="canonical"[^>]*>/, '');
+  save(path, html);
+}
+
+// Página para endereços que não existem (o servidor responde 404 com ela).
+let missing = swap(template, /(<title>)[^<]*(<\/title>)/, 'Página não encontrada | Cristiano Borges');
+missing = swap(missing, /(<meta name="robots" content=")[^"]*(")/, 'noindex, follow');
+missing = missing.replace(/\s*<link rel="canonical"[^>]*>/, '');
+writeFileSync('dist/404.html', missing);
+
+// Redirecionamentos definitivos (301) para o Caddy.
+const rules = Object.entries(moved)
+  .map(([to, from], i) => `@antigo${i} path ${from.flatMap(f => [f, `${f}/`]).join(' ')}\nredir @antigo${i} ${slash(to)} 301`)
+  .join('\n');
+writeFileSync('deploy/caddy-redirects.caddy', `${rules}\n`);
+
 console.log(`SEO: ${INDEXABLE.length} páginas, sitemap e ${count} redirecionamentos.`);

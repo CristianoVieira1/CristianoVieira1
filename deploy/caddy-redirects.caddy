@@ -1,0 +1,14 @@
+@antigo0 path /servicos /servicos/ /services /services/ /terminal /terminal/ /en /en/ /en/services /en/services/ /en/service-areas/canela-gramado /en/service-areas/canela-gramado/
+redir @antigo0 / 301
+@antigo1 path /en/services/professional-websites /en/services/professional-websites/
+redir @antigo1 /servicos/criacao-de-sites/ 301
+@antigo2 path /servicos/desenvolvimento-saas /servicos/desenvolvimento-saas/ /en/services/web-systems /en/services/web-systems/ /en/services/saas-development /en/services/saas-development/ /en/services/consulting-and-modernization /en/services/consulting-and-modernization/
+redir @antigo2 /servicos/desenvolvimento-de-sistemas/ 301
+@antigo3 path /servicos/react-native /servicos/react-native/ /en/services/react-native /en/services/react-native/ /en/services/mobile-app-development /en/services/mobile-app-development/
+redir @antigo3 /servicos/desenvolvimento-de-aplicativos/ 301
+@antigo4 path /projetos /projetos/ /projetos/topotronics /projetos/topotronics/ /projetos/otica-house /projetos/otica-house/ /projetos/bateponto-pontotel /projetos/bateponto-pontotel/ /projetos/sistema-siga /projetos/sistema-siga/ /projetos/parceiro-da-construcao /projetos/parceiro-da-construcao/ /projetos/jobtto /projetos/jobtto/ /projetos/gazin-bank /projetos/gazin-bank/ /projetos/colombo-bank /projetos/colombo-bank/ /projetos/mais-negocio-vibra /projetos/mais-negocio-vibra/ /en/projects /en/projects/ /en/projects/topotronics /en/projects/topotronics/ /en/projects/pontotel /en/projects/pontotel/ /en/projects/siga-system /en/projects/siga-system/ /en/projects/jobtto /en/projects/jobtto/ /en/projects/gazin-bank /en/projects/gazin-bank/ /en/projects/colombo-bank /en/projects/colombo-bank/ /en/projects/mais-negocio-vibra /en/projects/mais-negocio-vibra/ /en/projects/parceiro-da-construcao /en/projects/parceiro-da-construcao/ /laboratorio /laboratorio/ /laboratorio/vitrine-e-estoque /laboratorio/vitrine-e-estoque/ /laboratorio/mesas-e-cozinha /laboratorio/mesas-e-cozinha/ /laboratorio/delivery /laboratorio/delivery/ /en/lab /en/lab/ /en/lab/delivery /en/lab/delivery/ /en/lab/tables-and-kitchen /en/lab/tables-and-kitchen/
+redir @antigo4 /projects/ 301
+@antigo5 path /orcamento /orcamento/ /en/quote /en/quote/
+redir @antigo5 /contact/ 301
+@antigo6 path /carreira /carreira/ /en/career /en/career/
+redir @antigo6 /curriculo/ 301

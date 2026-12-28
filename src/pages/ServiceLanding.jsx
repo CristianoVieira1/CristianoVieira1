@@ -5,6 +5,7 @@ import CineTitle from '@/components/core/CineTitle';
 import { useAssistant } from '@/components/assistant/assistantContext';
 import { LANDINGS, landingPath } from '@/data/landing';
 import { OFFERS, STEPS } from '@/data/services';
+import { DEMO_SITES } from '@/data/home';
 import { useT } from '@/i18n/LanguageContext';
 import { copy } from '@/i18n/copy';
 
@@ -33,8 +34,14 @@ const ServiceLanding = () => {
           <IconArrowUpRight size={19} />
         </button>
 
+        {page.demo && (
+          <Link to={`/?demo=${page.demo}`} className="btn btn--ghost btn--lg landing__demo">
+            {t(DEMO_SITES.open)}
+          </Link>
+        )}
+
         <ul className="landing__items">
-          {offer.items.map(item => (
+          {(page.items ?? offer.items).map(item => (
             <li key={item.pt}>
               <IconCheck size={18} stroke={2.5} />
               {t(item)}
@@ -72,6 +79,8 @@ const ServiceLanding = () => {
         .landing h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1; }
         .landing h2 { margin: 3.5rem 0 1.25rem; font-size: clamp(1.6rem, 4vw, 2.2rem); }
         .landing__intro { margin: 1.5rem 0 2rem; font-size: 1.15rem; line-height: 1.7; color: var(--ink-dim); }
+        .landing__demo { margin-left: 0.8rem; }
+        @media (max-width: 560px) { .landing__demo { margin: 0.8rem 0 0; } }
         .landing__items { display: grid; gap: 0.8rem; margin-top: 2.5rem; }
         .landing__items li { display: flex; gap: 0.7rem; align-items: center; }
         .landing__items svg { flex: none; color: var(--amber); }

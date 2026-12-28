@@ -3,11 +3,11 @@ import { LANDINGS, landingPath } from '@/data/landing';
 
 const home = {
   title: {
-    pt: 'Sites, aplicativos e sistemas sob medida | Cristiano Borges',
+    pt: 'Criação de sites, sistemas e aplicativos | Cristiano Borges',
     en: 'Custom websites, apps and software | Cristiano Borges',
   },
   description: {
-    pt: 'Criação de sites, aplicativos e sistemas com Cristiano Borges. Atendimento remoto em todo o Brasil.',
+    pt: 'Criação de sites profissionais, lojas virtuais, sistemas e aplicativos sob medida. Veja as demonstrações e peça seu orçamento. Atendimento em todo o Brasil.',
     en: 'Custom websites, mobile apps and software by Cristiano Borges. Remote delivery across Brazil.',
   },
 };
