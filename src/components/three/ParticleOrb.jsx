@@ -134,9 +134,11 @@ const ParticleOrb = ({ progress, compact, count, light = false }) => {
     if (box) {
       const rect = box.getBoundingClientRect();
       const middle = 1 - ((rect.top + rect.height / 2) / window.innerHeight) * 2;
-      targetX = 0;
-      targetY = middle * Math.tan(THREE.MathUtils.degToRad(19)) * state.camera.position.z;
+      const halfHeight = Math.tan(THREE.MathUtils.degToRad(19)) * state.camera.position.z;
       targetScale = compact ? 0.66 : 0.82;
+      // À direita, com cerca de um quarto da esfera passando da borda da tela.
+      targetX = halfHeight * state.viewport.aspect - targetScale * 1.8 * 0.5;
+      targetY = middle * halfHeight;
     }
     ref.current.position.x = damp(ref.current.position.x, targetX, 4, delta);
     ref.current.position.y = damp(ref.current.position.y, targetY, 4, delta);
